@@ -1,0 +1,38 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Fetcher staging and reference copies (docs/09 §4.2)
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+backend/app/static/
+
+# Large offline models (optional profile only; fetched by scripts/fetch_assets.sh)
+models/
+*.onnx
+
+# Local data
+*.sqlite
+*.db
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json
+
+# e2e artefacts
+e2e/test-results/
+e2e/playwright-report/
