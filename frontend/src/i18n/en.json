@@ -1,0 +1,12 @@
+{
+  "mic_label": "Tell me by voice",
+  "mic_hint": "Press the mic and say your problem",
+  "tiles_heading": "Or tap a picture",
+  "tile_pension": "Pension",
+  "tile_lpg": "Gas cylinder",
+  "tile_pm_kisan": "Kisan ka paisa",
+  "switch_lang": "हिंदी",
+  "status_loading": "Checking…",
+  "status_error": "Could not reach the server",
+  "coming_soon": "This will work in the next phase"
+}

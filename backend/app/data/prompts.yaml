@@ -1,0 +1,17 @@
+# prompts.yaml — every line the app speaks/shows (docs/02 §7.2, docs/08 §10).
+# OWNER: dialogue-engineer from Phase 1 (docs/09 §1). Seeded in Phase 0 by
+# platform-engineer with only the keys the Phase-0 stub needs.
+# Placeholders: {productNameHi} / {productName} are filled from shared/brand.json
+# at load time. Voice persona is female ("karungi", "karti hoon").
+greet:
+  hi: "Namaste! Main {productNameHi} hoon. Sarkari paisa ruk gaya hai? Apni pareshani boliye."
+  en: "Namaste! I am {productName}. Has your government money stopped? Tell me your problem."
+consent:
+  hi: "Main aapki baat sunkar madad karungi. Poora Aadhaar ya bank number mat boliye. Shuru karein?"
+  en: "I will listen and help you. Please do not say your full Aadhaar or bank number. Shall we start?"
+consent_yes:
+  hi: "Haan, shuru karein"
+  en: "Yes, start"
+consent_no:
+  hi: "Nahi"
+  en: "No"
