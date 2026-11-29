@@ -26,6 +26,10 @@ def _int(value: str | None, default: int) -> int:
         return default
 
 
+def _bool(value: str | None) -> bool:
+    return (value or "").lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Settings:
     port: int = 3000
@@ -35,6 +39,8 @@ class Settings:
     session_ttl_hours: int = 24
     session_db: str | None = None
     debug: bool = False
+    gemini_model: str = "gemini-2.5-flash-lite"
+    trust_proxy: bool = False      # use X-Forwarded-For for the rate limit (behind an HTTPS proxy)
 
     @property
     def has_sarvam(self) -> bool:
@@ -53,5 +59,7 @@ def load_settings() -> Settings:
         log_level=(_env("LOG_LEVEL", "info") or "info").lower(),
         session_ttl_hours=_int(_env("SESSION_TTL_HOURS"), 24),
         session_db=_env("SESSION_DB"),
-        debug=(_env("DEBUG", "") or "").lower() in {"1", "true", "yes", "on"},
+        debug=_bool(_env("DEBUG")),
+        gemini_model=_env("GEMINI_MODEL", "gemini-2.5-flash-lite") or "gemini-2.5-flash-lite",
+        trust_proxy=_bool(_env("TRUST_PROXY")),
     )

@@ -1,0 +1,67 @@
+# sources.yaml — global source list (docs/04 §0). OWNER: knowledge-curator.
+# id: {title, url}. title and url are user-facing (slip footer); keep caveats in YAML comments.
+# url: null only where no page could be found; URLs not in docs/04 were added on 29 Nov from opened pages
+# (see docs/VERIFICATION_LOG.md). Never invent one.
+S_PFMS:
+  title: "CGA, PFMS Validation/Payment Rejection Remedies"
+  url: "https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf"
+S_RBI:
+  title: "RBI circular RBI/2024-25/91 (DoS.CO.PPG.SEC.12/11.01.005/2024-25), 2 Dec 2024: Inoperative Accounts / Unclaimed Deposits in banks"
+  url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12750&Mode=0"   # the PDF link in docs/04 now redirects to the RBI home page
+S_I4I:
+  title: "Ideas for India, 23 Aug 2019: Consent to nothing: Aadhaar-based payment systems in welfare"
+  url: "https://www.ideasforindia.in/topics/governance/consent-to-nothing-aadhaar-based-payment-systems-in-welfare.html"
+S_RTIWIKI:
+  title: "RTI Wiki: NSAP payment stuck — five root causes (updated 7 Nov 2026)"   # third-party, user-edited
+  url: "https://righttoinformation.wiki/check-status/nsap-payment-stuck"
+S_PRINT_RAJ:
+  title: "ThePrint, 8 Nov 2024: Rajasthan's elderly are victims of 'digital murder' — eKYC gaps leave lakhs without pension"
+  url: "https://theprint.in/ground-reports/rajasthans-elderly-are-victims-of-digital-murder-ekyc-gaps-leave-lakhs-without-pension/2347032"
+S_WIRE_BIO:
+  title: "The Wire, 6 Jan 2026: No match — Rajasthan's push for facial authentication on pensioners leaves many behind"   # cited for face 69.11% / fingerprint 76.27%; figures not re-confirmed 29 Nov (body did not load)
+  url: "https://thewire.in/rights/no-match-rajasthans-push-for-facial-authentication-on-pensioners-leaves-many-behind"
+S_101_ODISHA:
+  title: "101Reporters, 9 Sep 2026: Odisha's pension disruption leaves elderly beneficiaries in limbo"
+  url: "https://101reporters.com/article/civic/Odishas_pension_disruption_leaves_elderly_beneficiaries_in_limbo"
+S_LS_PMK:
+  title: "Lok Sabha Unstarred Question 2707, 5 Aug 2025 (PM-KISAN: land seeding, Aadhaar-based payment and eKYC mandatory)"
+  url: "https://eparlib.sansad.in/bitstream/123456789/2994453/1/AU2707_9wqkqP.pdf"
+S_PMK_PORTAL:
+  title: "PM-KISAN portal 'Know Your Status' (Land Seeding, e-KYC Status, Aadhaar Bank Account Seeding Status)"
+  url: "https://pmkisan.gov.in/"   # portal address as printed in the official e-KYC note (S_PMK_EKYC_NOTE)
+S_LPG_PRINT:
+  title: "ThePrint/PTI, 19 Sep 2026: LPG subsidy — Aadhaar biometric authentication mandatory for subsidised refills from Oct 1"
+  url: "https://theprint.in/economy/lpg-subsidy-aadhaar-biometric-authentication-mandatory-for-subsidised-refills-from-oct-1/3047670/"
+S_LPG_GR:
+  title: "GoodReturns, 17 Aug 2026: LPG e-KYC deadline over — Indane, HP Gas, Bharat Gas users face app failures, what next?"
+  url: "https://www.goodreturns.in/lw/wealth/companies/lpg-ekyc-deadline-passed-ekyc-failed-not-working-indane-hp-gas-bharat-gas-what-to-do-1528809.html"
+S_LPG_SHRIRAM:
+  title: "Shriram Finance, 29 May 2026: How to check your Bharat Gas subsidy status — and what to do when a credit is missing"
+  url: "https://www.shriramfinance.in/articles/bbps/2026/how-to-check-your-bharat-gas-subsidy-status"
+S_LPG_PATRIKA:
+  title: "Patrika, 3 Oct 2026: Dhamtari — 18,000+ LPG connections locked for incomplete biometric eKYC"
+  url: "https://www.patrika.com/en/dhamtari-news/chhattisgarh-lpg-ekyc-not-done-gas-connection-locked-dhamtari-20954892"
+S_LPG_AIR:
+  title: "News On AIR, 17 Mar 2026: PMUY — authenticate once per financial year for the 8th/9th refill subsidy"
+  url: null
+S_NPCI_FAQ:
+  title: "NPCI NACH / Aadhaar Payment Bridge customer FAQ"
+  url: "https://npci.org.in/what-we-do/nach/faqs/customers"
+S_BANK_FORMS:
+  title: "Banks' Aadhaar seeding consent forms (layout reference; e.g. IndusInd, Indian Bank)"
+  url: "https://www.indusind.com/content/dam/indusind-corporate/request-forms/English/consent-form-aadhaar-seeding.pdf"
+S_SIH25059:
+  title: "Smart India Hackathon 2025 problem statement 25059 (MoSJE): Aadhaar-linked vs DBT-seeded account confusion (secondary mirror)"
+  url: null
+S_ORISSAPOST_OD_NOV2026:
+  title: "OrissaPOST, 10 Nov 2026: Odisha expands social security pension scheme, adds over 5 lakh beneficiaries (NSAP delay status)"
+  url: "https://www.orissapost.com/?p=906164"
+S_OUTLOOK_OD_SEP2026:
+  title: "Outlook Money, 27 Sep 2026: Odisha pension dues — 20.33 lakh beneficiaries to get pending payments by October"
+  url: "https://www.outlookmoney.com/retirement/pension/odisha-pension-dues-2033-lakh-beneficiaries-to-get-pending-payments-by-october"
+S_ORISSAPOST_KALAHANDI:
+  title: "OrissaPOST, 29 May 2026: Pension delay leaves 6,000 beneficiaries struggling in Kalahandi"
+  url: "https://www.orissapost.com/pension-delay-leaves-6000-beneficiaries-struggling-in-kalahandi/"
+S_PMK_EKYC_NOTE:
+  title: "PM-KISAN (MoA&FW): Note on modes and processes of e-KYC in PM-KISAN (OTP, biometric at CSC/SSK, face authentication)"
+  url: "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf"

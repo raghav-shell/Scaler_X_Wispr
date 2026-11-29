@@ -1,31 +1,25 @@
 from __future__ import annotations
 
-import hashlib
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
+from app.api.deps import get_knowledge
 from app.contracts import Health
+from app.knowledge import knowledge_version as _kn_version
 
-VERSION = "0.1.0"
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+VERSION = "0.2.0"
 
 router = APIRouter()
 
 
 @lru_cache(maxsize=1)
-def knowledge_version(data_dir: Path = DATA_DIR) -> str:
-    files = sorted(data_dir.glob("*.yaml"))
-    if not files:
-        return "none"
-    h = hashlib.sha256()
-    for f in files:
-        h.update(f.name.encode())
-        h.update(f.read_bytes())
-    return h.hexdigest()[:12]
+def knowledge_version(data_dir: Path) -> str:
+    """Kept for tests/test_knowledge.py; /api/health reports the loaded Knowledge.version."""
+    return _kn_version(data_dir)
 
 
 @router.get("/health", response_model=Health)
-def health() -> Health:
-    return Health(ok=True, version=VERSION, knowledge_version=knowledge_version())
+def health(kn=Depends(get_knowledge)) -> Health:
+    return Health(ok=True, version=VERSION, knowledge_version=kn.version)

@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { VitePWA } from "vite-plugin-pwa";
 
 // The product name lives only in shared/brand.json (CLAUDE.md §3).
 const brandPath = fileURLToPath(new URL("../shared/brand.json", import.meta.url));
@@ -22,7 +23,52 @@ function brandHtml(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), brandHtml()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    brandHtml(),
+    // PWA (docs/scout/vite-pwa.md): precache the shell + bundled fonts; audio is cached on
+    // first use (CacheFirst, range requests for Safari); /api is never served from cache.
+    VitePWA({
+      registerType: "autoUpdate",
+      injectRegister: "auto",
+      devOptions: { enabled: false },
+      includeAssets: ["icon.svg", "fonts/*.ttf"],
+      manifest: {
+        name: brand.productName,
+        short_name: brand.productName,
+        description: brand.tagline,
+        lang: "hi",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#fbf8f2",
+        theme_color: "#0f3d3e",
+        icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }],
+      },
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,svg,png,ttf,woff2,webmanifest}"],
+        globIgnores: ["audio/**"],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        navigateFallback: "/index.html",
+        navigateFallbackDenylist: [/^\/api\//, /^\/audio\//],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith("/audio/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "audio",
+              expiration: { maxEntries: 400 },
+              rangeRequests: true,
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          { urlPattern: ({ url }) => url.pathname.startsWith("/api/"), handler: "NetworkOnly" },
+        ],
+      },
+    }),
+  ],
   server: {
     port: 5173,
     fs: { allow: [".."] },

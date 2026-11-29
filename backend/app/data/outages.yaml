@@ -1,0 +1,13 @@
+# outages.yaml — known department-side payment failures (docs/02 §10.2, docs/04 §2b). OWNER: knowledge-curator.
+# Every entry needs a source (id in sources.yaml) and a last_verified date.
+# Only an `active` entry with last_verified within 30 days overrides to STATE_SIDE_BLOCK; stale entries never override.
+# Add entries only from a news report or an official notice. Evidence for each status: docs/VERIFICATION_LOG.md.
+- id: OD_NSAP_TREASURY_2026
+  state: odisha
+  schemes: [pension_*]
+  since: "2026-04"            # statewide NSAP disruption Apr–Jun 2026 (101Reporters, 9 Sep 2026; OrissaPOST, 29 May 2026)
+  summary_hi: "ओडिशा में अप्रैल 2026 से सरकारी भुगतान सिस्टम बदलने की दिक्कत से कई महीने पेंशन रुकी थी।"
+  summary_en: "Odisha NSAP pensions were disrupted from April 2026 by a state DBT payment-platform integration problem (SNA-SPARSH / IFMS)."
+  source: S_101_ODISHA        # newer evidence: S_ORISSAPOST_OD_NOV2026 (10 Nov 2026: ~19 of 20.36 lakh resolved; rest attributed to individual e-KYC issues)
+  status: resolved            # set 29 Nov 2026 on evidence; see VERIFICATION_LOG. Re-check before the demo.
+  last_verified: "2026-11-29"

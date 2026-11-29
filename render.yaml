@@ -1,0 +1,24 @@
+# Optional live link (HTTPS, needed for the microphone in browsers). Not part of the
+# hackathon gate: `docker compose up` stays the way to run the app.
+# Render Blueprint (https://render.com/docs/blueprint-spec), free Docker web service.
+# Render terminates HTTPS and forwards to the port the server binds (PORT=3000 here).
+# Keys are optional; leave them empty for the keyless demo. Never put real keys in this file.
+services:
+  - type: web
+    runtime: docker
+    name: app
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: TRUST_PROXY
+        value: "1"          # rate limit by the client IP from X-Forwarded-For
+      - key: LOG_LEVEL
+        value: info
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

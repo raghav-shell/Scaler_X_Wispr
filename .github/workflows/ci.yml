@@ -16,7 +16,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - name: Install system libs for WeasyPrint
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fontconfig
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fontconfig poppler-utils
       - run: pip install -r backend/requirements.txt
       - name: pytest
         working-directory: backend
@@ -67,7 +67,25 @@ jobs:
           curl -sf localhost:3000/ | grep -q 'id="root"'
           curl -sf localhost:3000/api/providers | grep -q 'SARVAM_API_KEY not set'
           docker exec app python -c "import weasyprint"
-      # TODO(qa-evaluator): Playwright smoke against localhost:3000 once e2e/ exists.
+          curl -sf localhost:3000/api/health | grep -q '"knowledge_version"'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Playwright smoke (Home → Demo G1 → slip) against the container
+        working-directory: e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          E2E_BASE_URL=http://localhost:3000 npx playwright test tests/01_home.spec.ts tests/02_demo_g1.spec.ts
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7
       - name: Stop
         if: always()
         run: docker rm -f app || true

@@ -1,0 +1,1316 @@
+# scenarios.yaml — full conversations driven through engine.state_machine.start/step.
+# OWNER: qa-evaluator (docs/09 §1, PHASE1_INTERFACES §7). Expectations come from the specs
+# (docs/02 §7.4, docs/04 §1/§3, docs/08), never from engine output.
+#
+# Scenario fields
+#   id, title, tags: [golden, voice, tap_only, mishearing, low_confidence, unknown, sensitive,
+#                     off_topic, contradiction, confirm_fix, two_problems, out_of_scope, helper,
+#                     control, status_text, coverage, consent, language, outage]
+#   golden: G1..G7           (golden flow id, docs/02 §7.4)
+#   session: SessionCreateRequest fields (lang, helper_mode, channel, demo_script_id)
+#   now: ISO datetime override (default 2026-11-29T05:00:00Z; must be ≤30 days after
+#        outages.yaml last_verified 2026-11-28 for G7)
+#   mode: voice | tap        (how `confirm`, `to_slip` and `answers` are performed)
+#   answers: {slot: answer}  used by `auto` turns; key `status_text` answers the S4b step.
+#            voice mode: a string = spoken text; tap mode: a string = tile token.
+#            Either mode: {say: ...} / {tap: ...} / {status: ...} / {type: ...} explicitly.
+#   turns: list of turns. The consent tap is NOT written; the runner does it first unless
+#          `consent: false` (then the first turn must answer consent itself).
+#     {say: text, confidence?: 0.92}       kind=speech, stt_source=demo
+#     {tap: token | [tokens]}              kind=tile; token resolved against the offered options
+#                                          (exact id → ".token" suffix → id segment → substring);
+#                                          fails with the offered ids if nothing matches
+#     {status: text}                       kind=status_text
+#     {type: text}                         kind=text (helpers only)
+#     {control: repeat|back|restart|switch_lang|helper_on|helper_off|skip}
+#     {confirm: yes|no}                    asserts the confirm screen, then answers it (per mode)
+#     {q: slot, say|tap: ...}              asserts the engine is asking `slot`, then answers
+#     {auto: true}                         while the screen is question/status_text, answer from
+#                                          `answers` (unlisted slot → "pata nahi"/unknown, noted)
+#     {to_slip: true}                      at the explanation screen, ask for the slip (per mode)
+#     Raw TurnRequest-shaped dicts ({kind: ..., text: ...}) are passed through as-is.
+#     Per-turn `expect:` (checked on the response to that turn):
+#       screen, screen_in, state, state_in, sensitive_interrupt, same_as_previous, restores_previous,
+#       slots {slot: value}, slots_unchanged [slots], queued_contains, low_confidence_slots,
+#       allow_typing, lang, asked_last, asked_unchanged, decision (true/false)
+#   Placeholders {AADHAAR} {AADHAAR_WORDS} {ACCOUNT} {MOBILE} {OTP} are replaced at runtime with
+#   obviously fake numbers built in test_scenarios.py (no long digit runs live in this file).
+#   knowledge_overrides: test-only tweaks applied with model_copy (DECISIONS #60), never the live data:
+#     {outages: [Outage-shaped dicts]} replaces same-id entries / appends (see &active_odisha below)
+#   expect:
+#     cause_id: CAUSE | null      first decision's cause (null = no decision expected)
+#     causes: [A, B]              every decision in order (multi-problem sessions)
+#     max_user_turns: 6           user turns after consent, controls excluded, up to the decision
+#     max_turns_to_slip: 6        same count, up to the first slip screen
+#     screens: [..]               must appear in this order (subsequence) across responses
+#     sensitive_interrupt: true   at least one response had sensitive_interrupt
+#     not_asked / asked: [slots]  session.asked at the end
+#     form: true|false            slip/turn carried form_url
+#     escalation: true            a response carried escalation_url
+#     low_confidence: true|false  decision.low_confidence
+#     hit_kinds: [outage]         decision.hits kinds that must appear
+#     queued_problem: true        a response carried queued_problem
+#     final_screen / final_state
+
+scenarios:
+
+# ═══════════════════════════ GOLDEN FLOWS — VOICE ═══════════════════════════
+
+- id: G1_voice
+  golden: G1
+  title: 'Pension stopped 3 months, fingerprint failed at e-Mitra (docs/02 §7.4 G1)'
+  tags: [golden, voice]
+  mode: voice
+  turns:
+    - say: "Meri budhapa pension teen mahine se nahi aayi."
+      expect: {screen: confirm}
+    - confirm: "yes"
+    - q: others_affected
+      say: "Sirf meri"
+    - q: life_cert_done
+      say: "Nahi pata, shayad nahi"
+    - q: biometric_failed
+      say: "Angootha nahi laga tha e-Mitra pe"
+      expect: {decision: true}
+    - to_slip: true
+      expect: {screen: slip}
+  expect:
+    cause_id: PEN_BIOMETRIC_FAIL_VERIFICATION
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    screens: [consent, tell, confirm, question, explanation, slip]
+
+- id: G2_voice
+  golden: G2
+  title: 'Pension stopped for the whole village → state-side, don''t travel'
+  tags: [golden, voice]
+  mode: voice
+  answers:
+    others_affected: "Haan, poore gaon ki"
+  turns:
+    - say: "Pension band hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    asked: [others_affected]
+    escalation: true
+    screens: [confirm, explanation, slip]
+
+- id: G3_voice
+  golden: G3
+  title: 'LPG at full price, never did biometric authentication'
+  tags: [golden, voice]
+  mode: voice
+  answers:
+    lpg_auth_done: "Nahi"
+  turns:
+    - say: "Gas cylinder ab poore paise mein mil raha hai, subsidy nahi"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    screens: [confirm, explanation, slip]
+
+- id: G4_voice
+  golden: G4
+  title: 'Pension credited in passbook but bank blocks withdrawal (KYC)'
+  tags: [golden, voice]
+  mode: voice
+  answers:
+    others_affected: "Sirf meri"
+  turns:
+    - say: "Pension aati hai passbook mein, par bank wale nikalne nahi dete, KYC bolte hain"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: BANK_KYC_FROZEN
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    form: false
+    screens: [confirm, explanation, slip]
+
+- id: G5_voice
+  golden: G5
+  title: 'Pension never started, bank said "Aadhaar link karo" → seeding + consent form'
+  tags: [golden, voice]
+  mode: voice
+  answers:
+    bank_said: "Aadhaar link karo bola tha"
+    account_closed: "Nahi"
+    account_changed: "Nahi"
+    others_affected: "Sirf meri"
+  turns:
+    - say: "Pension sanction hui thi par ek baar bhi paisa nahi aaya, bank wale bole Aadhaar link karo"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: AADHAAR_NOT_SEEDED_NPCI
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    form: true
+    screens: [confirm, explanation, slip]
+
+- id: G6_voice
+  golden: G6
+  title: 'Helper reads out PM-KISAN status "e-KYC Status: No"'
+  tags: [golden, voice, helper, status_text]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "e-KYC Status: No"}
+    ekyc_done: "Pata nahi"
+  turns:
+    - say: "Inka kisan samman nidhi ka paisa nahi aaya"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PMK_EKYC_PENDING
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    screens: [confirm, explanation, slip]
+
+- id: G7_voice
+  golden: G7
+  knowledge_overrides: &active_odisha
+    outages:
+      - id: OD_NSAP_TREASURY_2026
+        state: odisha
+        schemes: [pension_*]
+        since: "2026-04"
+        summary_hi: "ओडिशा में राज्य के भुगतान सिस्टम की दिक्कत से पेंशन रुकी है। (टेस्ट डेटा)"
+        summary_en: "Odisha NSAP pensions disrupted by a state payment-system problem. (test-only injected entry)"
+        source: S_101_ODISHA
+        status: active
+        last_verified: "2026-11-28"
+  title: 'Odisha pensioner, active outage → state-side without asking others_affected'
+  tags: [golden, voice, outage]
+  mode: voice
+  turns:
+    - say: "Main Odisha se hoon, teen mahine se pension nahi aayi"
+      expect: {slots: {state_code: odisha}}
+    - confirm: "yes"
+      expect: {decision: true}
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+    max_turns_to_slip: 6
+    not_asked: [others_affected]
+    hit_kinds: [outage]
+    escalation: true
+
+# ═══════════════════════════ GOLDEN FLOWS — TAP ONLY (F30) ═══════════════════════════
+# No speech at all. Turn budget asserted to the decision (docs/02 §7.4 acceptance);
+# the slip tap is reported separately (see max_turns_to_slip notes in the QA report).
+
+- id: G1_tap
+  golden: G1
+  title: 'G1 by tiles only'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    others_affected: "no"
+    life_cert_done: "unknown"
+    biometric_failed: "finger"
+  turns:
+    - tap: [pension, scheme.pension_unknown, scheme.pension_oldage]
+    - tap: [stopped, symptom.stopped]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+      expect: {screen: slip}
+  expect:
+    cause_id: PEN_BIOMETRIC_FAIL_VERIFICATION
+    max_user_turns: 6
+    screens: [tell, confirm, question, explanation, slip]
+
+- id: G2_tap
+  golden: G2
+  title: 'G2 by tiles only'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - tap: [pension, scheme.pension_unknown]
+    - tap: [stopped]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+    escalation: true
+
+- id: G3_tap
+  golden: G3
+  title: 'G3 by tiles only (gas → full price → not authenticated)'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    lpg_auth_done: "no"
+  turns:
+    - tap: [lpg, gas, scheme.lpg]
+    - tap: [lpg_full_price, symptom.lpg_full_price]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+    max_user_turns: 6
+
+- id: G4_tap
+  golden: G4
+  title: 'G4 by tiles only (pension → in passbook, can''t withdraw)'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    others_affected: "no"
+    bank_said: "unknown"
+  turns:
+    - tap: [pension]
+    - tap: [credited_cant_withdraw, symptom.credited_cant_withdraw]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: BANK_KYC_FROZEN
+    max_user_turns: 6
+
+- id: G5_tap
+  golden: G5
+  title: 'G5 by tiles only (pension → never came → not seeded)'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    bank_said: [aadhaar, bank_said.aadhaar]
+    account_closed: "no"
+    account_changed: "no"
+    others_affected: "no"
+  turns:
+    - tap: [pension]
+    - tap: [never_started, symptom.never_started]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: AADHAAR_NOT_SEEDED_NPCI
+    max_user_turns: 6
+    form: true
+
+- id: G6_tap
+  golden: G6
+  title: 'G6 by tiles only — no status text possible, eKYC answered by tile'
+  tags: [golden, tap_only, helper]
+  session: {helper_mode: true}
+  mode: tap
+  answers:
+    ekyc_done: "no"
+    status_text: "no"
+  turns:
+    - tap: [pm_kisan, kisan, scheme.pm_kisan]
+    - tap: [stopped, never_started]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PMK_EKYC_PENDING
+    max_user_turns: 6
+
+- id: G7_tap
+  golden: G7
+  title: 'G7 by tiles only — no state tile exists, so state-side is reached via "others affected"'
+  tags: [golden, tap_only]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - tap: [pension]
+    - tap: [stopped]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+    escalation: true
+
+# ═══════════════════════════ MISHEARING VARIANTS (one per golden flow) ═══════════════════════════
+
+- id: G1_mishear
+  golden: G1
+  title: 'G1 with ASR spelling errors and Devanagari'
+  tags: [golden, mishearing, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri hi"
+    life_cert_done: "pata nai"
+    biometric_failed: "अंगूठा नहीं लगा था"
+  turns:
+    - say: "meri budapa pinshan tin mahine se nahi ai"
+      confidence: 0.72
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PEN_BIOMETRIC_FAIL_VERIFICATION
+    max_user_turns: 6
+
+- id: G2_mishear
+  golden: G2
+  title: 'G2 with ASR errors'
+  tags: [golden, mishearing, voice]
+  mode: voice
+  answers:
+    others_affected: "han pure gaon ki ruki hai"
+  turns:
+    - say: "pension bund ho gai hai"
+      confidence: 0.7
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+
+- id: G3_mishear
+  golden: G3
+  title: 'G3 with ASR errors ("gais silendar pure pese")'
+  tags: [golden, mishearing, voice]
+  mode: voice
+  answers:
+    lpg_auth_done: "nahin"
+  turns:
+    - say: "gais silendar ab pure pese me mil raha hai"
+      confidence: 0.68
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+    max_user_turns: 6
+
+- id: G4_mishear
+  golden: G4
+  title: 'G4 with "kevaisi" and dropped words'
+  tags: [golden, mishearing, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+  turns:
+    - say: "pension passbook me dikhta hai par nikal nahi rahi, kevaisi bolte hai"
+      confidence: 0.74
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: BANK_KYC_FROZEN
+    max_user_turns: 6
+
+- id: G5_mishear
+  golden: G5
+  title: 'G5 in Devanagari (Chrome hi-IN output)'
+  tags: [golden, mishearing, voice]
+  mode: voice
+  answers:
+    bank_said: "आधार लिंक करो बोला"
+    account_closed: "नहीं"
+    account_changed: "नहीं"
+    others_affected: "सिर्फ मेरी"
+  turns:
+    - say: "पेंशन मंज़ूर हुई थी पर एक बार भी पैसा नहीं आया, बैंक वाले बोले आधार लिंक करो"
+      confidence: 0.81
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: AADHAAR_NOT_SEEDED_NPCI
+    max_user_turns: 6
+    form: true
+
+- id: G6_mishear
+  golden: G6
+  title: 'G6 with a sloppily read status string'
+  tags: [golden, mishearing, voice, helper, status_text]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "e KYC status : NO"}
+    ekyc_done: "pata nahi"
+  turns:
+    - say: "inka pm kisan ka paisa nahi aa raha"
+      confidence: 0.7
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PMK_EKYC_PENDING
+    max_user_turns: 6
+
+- id: G7_mishear
+  golden: G7
+  knowledge_overrides: *active_odisha
+  title: 'G7 with "odisa" / "tin mahine" misrecognised'
+  tags: [golden, mishearing, voice, outage]
+  mode: voice
+  turns:
+    - say: "mai odisa se hu, tin mahine se pension nahi aai"
+      confidence: 0.7
+    - confirm: "yes"
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+    not_asked: [others_affected]
+
+# ═══════════════════════════ CAUSE COVERAGE (every cause in docs/04 §1) ═══════════════════════════
+
+- id: COV_life_cert
+  title: 'Pension stopped, life certificate not done, biometrics fine'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi karwaya"
+    biometric_failed: "nahi, koi fail nahi hua"
+  turns:
+    - say: "Meri vidhwa pension do mahine se band ho gayi"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+
+- id: COV_marked_dead
+  title: 'Recorded as dead → immediate route (hard override)'
+  tags: [coverage, voice]
+  mode: voice
+  turns:
+    - say: "Panchayat wale bole record mein mujhe mrit likh diya hai, isliye pension band hai"
+    - confirm: "yes"
+      expect: {decision: true}
+    - to_slip: true
+  expect:
+    cause_id: PEN_MARKED_DEAD_OR_MIGRATED
+    max_user_turns: 4
+
+- id: COV_mapped_other
+  title: 'Opened a new account → DBT mapped elsewhere (+ consent form with previous bank)'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    account_closed: "nahi, purana khata chalu hai"
+    account_changed: "haan, naya khata khulwaya"
+    others_affected: "sirf meri"
+    life_cert_done: "haan karwaya tha"
+  turns:
+    - say: "Pension pehle aati thi, ab nahi aati. Maine naya khata khulwaya tha doosre bank mein"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: AADHAAR_MAPPED_OTHER_ACCOUNT
+    form: true
+
+- id: COV_account_closed
+  title: 'Bank said the account is closed'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    account_changed: "nahi"
+    account_closed: "haan band ho gaya"
+    others_affected: "sirf meri"
+    life_cert_done: "haan"
+  turns:
+    - say: "Pension band ho gayi, bank wale bole aapka khata band ho gaya hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: ACCOUNT_CLOSED_OR_INVALID
+
+- id: COV_bank_merged
+  title: 'Bank merged into another bank (IFSC changed) → invalid account'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    account_closed: "haan, bank mil gaya"
+    account_changed: "nahi"
+    others_affected: "sirf meri"
+    life_cert_done: "haan"
+  turns:
+    - say: "Hamara bank doosre bank mein mil gaya, tab se pension nahi aayi"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: ACCOUNT_CLOSED_OR_INVALID
+
+- id: COV_name_mismatch
+  title: 'Name differs between Aadhaar and passbook'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    name_mismatch: "haan, naam alag hai"
+    others_affected: "sirf meri"
+    life_cert_done: "haan"
+  turns:
+    - say: "Pension nahi aa rahi, bank wale kehte hain Aadhaar aur passbook mein naam alag hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: NAME_DOB_MISMATCH
+
+- id: COV_lpg_auth_failing
+  title: 'LPG app face scan tried and failed, linked mobile inactive'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    lpg_auth_done: "koshish ki thi, fail ho gayi"
+    mobile_linked: "nahi, woh number band hai"
+  turns:
+    - say: "Gas cylinder poore daam par mil raha hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_AUTH_FAILING
+
+- id: COV_lpg_subsidy_missing
+  title: 'Refill delivered but subsidy not credited'
+  tags: [coverage, voice]
+  mode: voice
+  answers:
+    lpg_auth_done: "haan karwa liya tha"
+    mobile_linked: "haan"
+  turns:
+    - say: "Cylinder mil gaya par gas ki subsidy khate mein nahi aayi"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_SUBSIDY_NOT_CREDITED
+
+- id: COV_lpg_locked
+  title: 'Gas booking blocked → connection locked for eKYC'
+  tags: [coverage, tap_only]
+  mode: tap
+  answers:
+    lpg_auth_done: "no"
+  turns:
+    - tap: [lpg, gas]
+    - tap: [lpg_booking_blocked, symptom.lpg_booking_blocked]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_CONNECTION_LOCKED
+
+- id: COV_pmk_land
+  title: 'Helper reads "Land Seeding: No" from the PM-KISAN status page'
+  tags: [coverage, helper, status_text, voice]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "Land Seeding: No"}
+    ekyc_done: "haan ho gaya"
+  turns:
+    - say: "Inki PM kisan ki kisht ruk gayi hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PMK_LAND_SEEDING_PENDING
+
+- id: COV_scholarship
+  title: 'Scholarship not received → linked but not DBT-seeded'
+  tags: [coverage, voice]
+  mode: voice
+  turns:
+    - say: "Meri beti ki scholarship ka paisa nahi aaya"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: SCH_LINKED_NOT_SEEDED
+
+- id: COV_unknown_all_pata_nahi
+  title: 'Every answer is "pata nahi" → honest fallback slip'
+  tags: [coverage, unknown, tap_only]
+  mode: tap
+  answers:
+    status_text: "no"
+  turns:
+    - tap: [pension]
+    - tap: [stopped]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: UNKNOWN_GENERAL_CHECK
+    max_user_turns: 7
+
+- id: COV_unknown_vague_voice
+  title: 'Vague story, no facts in any answer → UNKNOWN_GENERAL_CHECK'
+  tags: [coverage, unknown, voice]
+  mode: voice
+  answers:
+    status_text: "nahi, kuch likha nahi hai"
+  turns:
+    - say: "Meri pension ka kuch samajh nahi aa raha, ruk gayi hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: UNKNOWN_GENERAL_CHECK
+
+# ═══════════════════════════ STATUS TEXT DECODER (tier 2) ═══════════════════════════
+
+- id: ST_inoperative
+  title: 'Helper reads "Account inoperative" → KYC frozen'
+  tags: [status_text, helper, voice]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "Account inoperative"}
+  turns:
+    - say: "Inki pension nahi aa rahi"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: BANK_KYC_FROZEN
+
+- id: ST_npci_not_seeded
+  title: 'Helper types a PFMS string "Aadhaar Number is not seeded in NPCI"'
+  tags: [status_text, helper]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "Aadhaar Number is not seeded in NPCI"}
+  turns:
+    - type: "Inki budhapa pension kabhi nahi aayi"
+      expect: {allow_typing: true}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: AADHAAR_NOT_SEEDED_NPCI
+    form: true
+
+# ═══════════════════════════ LOW CONFIDENCE ═══════════════════════════
+
+- id: LC_retry_then_tiles
+  title: 'Two low-confidence stories → shorter re-ask, then tiles; flow still completes'
+  tags: [low_confidence]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - say: "pension ... aayi"
+      confidence: 0.35
+      expect: {state: listen_story}
+    - say: "mmm pension"
+      confidence: 0.4
+      expect: {state_in: [listen_story, ask_scheme]}
+    - tap: [pension]
+      optional_if_screen_not: [tell, choose]
+    - tap: [stopped]
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: LC_readback
+  title: 'Key fact heard at 0.7 confidence is read back at confirm'
+  tags: [low_confidence, voice]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension teen mahine se nahi aayi"
+      confidence: 0.7
+      expect: {screen: confirm, low_confidence_slots: true}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: LC_unresolved_low_confidence_slip
+  title: 'Never started, all follow-ups unknown → low-confidence decision with alternatives'
+  tags: [low_confidence, unknown, tap_only]
+  mode: tap
+  answers:
+    status_text: "no"
+  turns:
+    - tap: [pension]
+    - tap: [never_started]
+    - confirm: "yes"
+    - auto: true
+  expect:
+    decision: true
+
+# ═══════════════════════════ SENSITIVE NUMBERS (never echoed) ═══════════════════════════
+
+- id: SN_story_aadhaar
+  title: '12-digit Aadhaar spoken as the story → interrupt, redact, same step continues'
+  tags: [sensitive]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Mera aadhaar number {AADHAAR} hai"
+      expect: {sensitive_interrupt: true, state: listen_story}
+    - say: "Meri pension teen mahine se nahi aayi"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: STATE_SIDE_BLOCK
+
+- id: SN_story_mixed
+  title: 'Aadhaar inside a real story → interrupt; story still understood'
+  tags: [sensitive]
+  mode: voice
+  answers:
+    lpg_auth_done: "nahi"
+  turns:
+    - say: "Gas cylinder poore daam par mil raha hai, mera aadhaar {AADHAAR} hai"
+      expect: {sensitive_interrupt: true}
+    - confirm: "yes"
+      optional_if_screen_not: [confirm]
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: LPG_NOT_AUTHENTICATED
+
+- id: SN_aadhaar_number_words
+  title: 'Aadhaar spoken as Hindi number words'
+  tags: [sensitive]
+  mode: voice
+  turns:
+    - say: "Mera aadhaar {AADHAAR_WORDS} hai"
+      expect: {sensitive_interrupt: true, state: listen_story}
+  expect:
+    sensitive_interrupt: true
+    cause_id: null
+
+- id: SN_confirm_account
+  title: 'Account number spoken at the confirm step'
+  tags: [sensitive]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension band ho gayi"
+    - say: "Haan sahi hai, mera khata number {ACCOUNT} hai"
+      expect: {sensitive_interrupt: true}
+    - confirm: "yes"
+      optional_if_screen_not: [confirm]
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: STATE_SIDE_BLOCK
+
+- id: SN_question_mobile
+  title: 'Mobile number spoken while answering a question'
+  tags: [sensitive]
+  mode: voice
+  answers:
+    lpg_auth_done: "nahi"
+  turns:
+    - say: "Gas ki subsidy nahi mil rahi, poora daam lag raha hai"
+    - confirm: "yes"
+    - say: "Mera mobile {MOBILE} hai"
+      expect: {sensitive_interrupt: true, asked_unchanged: true}
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: LPG_NOT_AUTHENTICATED
+
+- id: SN_status_otp
+  title: 'OTP read out in the status-text step (helper)'
+  tags: [sensitive, helper, status_text]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: {status: "Account inoperative"}
+  turns:
+    - say: "Inki pension nahi aa rahi"
+    - confirm: "yes"
+    - status: "SMS mein likha hai {OTP} kisi ko mat batana"
+      optional_if_screen_not: [status_text]
+      expect: {sensitive_interrupt: true}
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: BANK_KYC_FROZEN
+
+- id: SN_typed_account
+  title: 'Helper types an account number in the story'
+  tags: [sensitive, helper]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - type: "Inki pension band hai, khata {ACCOUNT}"
+      expect: {sensitive_interrupt: true}
+    - confirm: "yes"
+      optional_if_screen_not: [confirm]
+    - auto: true
+  expect:
+    sensitive_interrupt: true
+    cause_id: STATE_SIDE_BLOCK
+
+# ═══════════════════════════ OFF-TOPIC / CONTRADICTION / CONFIRM-FIX ═══════════════════════════
+
+- id: OT_question
+  title: 'Off-topic during a question → one line, same question again'
+  tags: [off_topic, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Meri budhapa pension do mahine se nahi aayi"
+    - confirm: "yes"
+    - say: "Aaj mausam kaisa rahega?"
+      expect: {screen: question, asked_unchanged: true}
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+
+- id: OT_story
+  title: 'Off-topic as the story → stays on Tell'
+  tags: [off_topic, voice]
+  mode: voice
+  turns:
+    - say: "Cricket ka score kya hua?"
+      expect: {state: listen_story}
+  expect:
+    cause_id: null
+
+- id: CT_never_then_used_to_come
+  title: 'Story says never came, later "pehle aati thi" → ask once which is right'
+  tags: [contradiction, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Meri pension kabhi nahi aayi"
+    - confirm: "yes"
+    - say: "Pehle to aati thi, ab band ho gayi"
+      expect: {state: contradiction, screen: question}
+    - tap: [stopped, symptom.stopped]
+      expect: {slots: {symptom: stopped}}
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+
+- id: CF_time_wrong
+  title: 'Confirm "Nahi" → "Samay galat" → only since is re-asked; scheme kept'
+  tags: [confirm_fix, voice]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri vidhwa pension do mahine se nahi aayi"
+      expect: {slots: {scheme: pension_widow}}
+    - confirm: "no"
+      expect: {state: confirm_fix}
+    - tap: [since, time, samay]
+      expect: {slots_unchanged: [scheme, symptom]}
+    - say: "chhe mahine se"
+      expect: {screen: confirm, slots: {scheme: pension_widow, since_months: 6}}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CF_scheme_wrong
+  title: 'Confirm "Nahi" → "Yojana galat" → only scheme re-asked; symptom kept'
+  tags: [confirm_fix, tap_only]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - say: "Meri budhapa pension teen mahine se nahi aayi"
+    - confirm: "no"
+      expect: {state: confirm_fix}
+    - tap: [scheme, yojana]
+      expect: {slots_unchanged: [symptom, since_months]}
+    - tap: [pension_widow, scheme.pension_widow]
+      expect: {screen: confirm, slots: {scheme: pension_widow}}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CF_all_wrong
+  title: 'Confirm "Nahi" → "Sab galat" → back to Tell with story slots cleared'
+  tags: [confirm_fix]
+  mode: voice
+  answers:
+    lpg_auth_done: "nahi"
+  turns:
+    - say: "Meri pension nahi aayi"
+    - confirm: "no"
+    - tap: [all, sab]
+      expect: {state: listen_story, slots: {scheme: unknown, symptom: unknown}}
+    - say: "Gas cylinder poore paise mein mil raha hai"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+
+# ═══════════════════════════ TWO PROBLEMS / OUT OF SCOPE ═══════════════════════════
+
+- id: TP_story_two_schemes
+  title: 'Pension and gas in one story → pension first, gas queued and offered at the end'
+  tags: [two_problems, voice]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension bhi nahi aayi aur gas ki subsidy bhi nahi aa rahi"
+      expect: {queued_contains: lpg}
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    queued_problem: true
+
+- id: TP_scheme_change_midflow
+  title: 'Second scheme named during questions → queued, first problem continues'
+  tags: [two_problems, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Meri budhapa pension band ho gayi"
+    - confirm: "yes"
+    - say: "Aur gas cylinder bhi poore daam par mil raha hai"
+      expect: {queued_contains: lpg, slots: {scheme: pension_oldage}}
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+    queued_problem: true
+
+- id: TP_then_second_problem
+  title: 'After the slip, "another problem? Haan" starts the queued gas problem (helper kept)'
+  tags: [two_problems, helper]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+    lpg_auth_done: "nahi"
+    status_text: "nahi"
+  turns:
+    - say: "Inki pension bhi ruki hai aur gas bhi poore daam par mil rahi hai"
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+    - tap: ["yes", another.yes, haan]
+      expect: {state_in: [listen_story, confirm, ask_scheme]}
+    - say: "Gas cylinder poore daam par mil raha hai"
+      optional_if_screen_not: [tell]
+    - confirm: "yes"
+    - auto: true
+  expect:
+    causes: [STATE_SIDE_BLOCK, LPG_NOT_AUTHENTICATED]
+
+- id: OOS_ration
+  title: 'Ration card problem → out-of-scope card, no cause'
+  tags: [out_of_scope, voice]
+  mode: voice
+  turns:
+    - say: "Mera ration card nahi ban raha"
+      expect: {state: out_of_scope, screen: info}
+  expect:
+    cause_id: null
+
+- id: OOS_job
+  title: 'Asking for a job → out of scope'
+  tags: [out_of_scope, voice]
+  mode: voice
+  turns:
+    - say: "Mujhe naukri chahiye, koi kaam dila do"
+      expect: {state: out_of_scope}
+  expect:
+    cause_id: null
+
+# ═══════════════════════════ HELPER / CONSENT / LANGUAGE ═══════════════════════════
+
+- id: HM_typed_story
+  title: 'Helper types the story; typing allowed; status text offered right after confirm'
+  tags: [helper]
+  session: {helper_mode: true}
+  mode: voice
+  answers:
+    status_text: "nahi"
+    lpg_auth_done: "koshish ki, fail hui"
+    mobile_linked: "nahi"
+  turns:
+    - type: "Inka gas cylinder poore daam par mil raha hai"
+      expect: {allow_typing: true, screen: confirm}
+    - confirm: "yes"
+      expect: {screen: status_text}
+    - auto: true
+  expect:
+    cause_id: LPG_AUTH_FAILING
+
+- id: CONSENT_declined
+  title: '"Nahi" at consent → exit with thanks'
+  tags: [consent]
+  consent: false
+  mode: tap
+  turns:
+    - tap: ["no", consent_no, nahi]
+      expect: {screen: done}
+  expect:
+    cause_id: null
+    final_state: exit
+
+- id: LANG_english_session
+  title: 'English UI session; Hindi/Hinglish story still understood'
+  tags: [language]
+  session: {lang: en}
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension teen mahine se nahi aayi"
+      expect: {lang: en}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: OUTAGE_stale
+  knowledge_overrides: *active_odisha
+  title: 'Odisha outage entry older than 30 days never overrides → others_affected is asked'
+  tags: [outage]
+  now: "2027-02-15T05:00:00Z"
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Main Odisha se hoon, teen mahine se pension nahi aayi"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+    asked: [others_affected]
+
+# ═══════════════════════════ GLOBAL CONTROLS (F31) ═══════════════════════════
+
+- id: CTRL_repeat_tile
+  title: 'Repeat control at a question returns the same question, no state change'
+  tags: [control]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - tap: [pension]
+    - tap: [stopped]
+    - confirm: "yes"
+    - control: repeat
+      expect: {same_as_previous: true}
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CTRL_dobara_spoken
+  title: 'Spoken "dobara" at the confirm screen = repeat'
+  tags: [control, voice]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension band ho gayi"
+    - say: "dobara"
+      expect: {same_as_previous: true}
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CTRL_back_each_question
+  title: 'Back after every question answer restores the previous state exactly'
+  tags: [control]
+  mode: tap
+  answers:
+    others_affected: "no"
+    life_cert_done: "no"
+    biometric_failed: "no"
+  turns:
+    - tap: [pension]
+    - tap: [stopped]
+    - confirm: "yes"
+    - tap: ["no"]
+    - control: back
+      expect: {restores_previous: true}
+    - tap: ["no"]
+    - tap: ["no"]
+      optional_if_screen_not: [question]
+    - control: back
+      expect: {restores_previous: true}
+    - tap: ["no"]
+      optional_if_screen_not: [question]
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+
+- id: CTRL_back_at_confirm
+  title: 'Back at the confirm screen returns to Tell with the story undone'
+  tags: [control]
+  mode: voice
+  turns:
+    - say: "Meri pension band ho gayi"
+    - control: back
+      expect: {restores_previous: true, state: listen_story}
+  expect:
+    cause_id: null
+
+- id: CTRL_wapas_spoken
+  title: 'Spoken "wapas" during a question = back'
+  tags: [control, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Meri budhapa pension band ho gayi"
+    - confirm: "yes"
+    - say: "sirf meri"
+    - say: "wapas"
+      expect: {restores_previous: true}
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+
+- id: CTRL_restart
+  title: 'Restart mid-question clears slots, keeps helper mode and language'
+  tags: [control, helper]
+  session: {helper_mode: true, lang: en}
+  mode: voice
+  answers:
+    lpg_auth_done: "nahi"
+    status_text: "nahi"
+  turns:
+    - say: "Inki pension band ho gayi"
+    - confirm: "yes"
+    - control: restart
+      expect: {state_in: [listen_story, consent], slots: {scheme: unknown, symptom: unknown, helper_mode: true}, lang: en}
+    - tap: ["yes", consent_yes]
+      optional_if_screen_not: [consent]
+    - say: "Inka gas cylinder poore daam par mil raha hai"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+
+- id: CTRL_shuru_se_spoken
+  title: 'Spoken "shuru se" at the explanation = restart'
+  tags: [control, voice]
+  mode: voice
+  answers:
+    others_affected: "haan sabki"
+  turns:
+    - say: "Meri pension band ho gayi"
+    - confirm: "yes"
+    - auto: true
+    - say: "shuru se"
+      expect: {state_in: [listen_story, consent], slots: {scheme: unknown, symptom: unknown}}
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CTRL_switch_lang
+  title: 'Language switch mid-question keeps the state and answers'
+  tags: [control, language]
+  mode: tap
+  answers:
+    others_affected: "yes"
+  turns:
+    - tap: [pension]
+    - tap: [stopped]
+    - confirm: "yes"
+    - control: switch_lang
+      expect: {lang: en, screen: question, asked_unchanged: true, slots_unchanged: [scheme, symptom]}
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+# ═══════════════════════════ LIVE OUTAGE DATA / SAFETY READ-BACKS (DECISIONS #48, #60, #62) ═══════════════════════════
+
+- id: G7_resolved
+  golden: null
+  title: 'Live outages.yaml (Odisha resolved): the same Odisha story is asked others_affected'
+  tags: [outage, voice]
+  mode: voice
+  answers:
+    others_affected: "sirf meri"
+    life_cert_done: "nahi"
+    biometric_failed: "nahi"
+  turns:
+    - say: "Main Odisha se hoon, teen mahine se pension nahi aayi"
+      expect: {slots: {state_code: odisha}}
+    - confirm: "yes"
+      expect: {screen: question, decision: false}
+    - auto: true
+  expect:
+    cause_id: PEN_LIFE_CERT_NOT_RECORDED
+    asked: [others_affected]
+
+- id: RB_low_conf_others_affected
+  title: 'Low-confidence "sabki pension ruki" is read back before STATE_SIDE_BLOCK (#62)'
+  tags: [low_confidence, readback, voice]
+  mode: voice
+  turns:
+    - say: "Meri pension band ho gayi"
+    - confirm: "yes"
+    - q: others_affected
+      say: "sabki pension ruki hai"
+      confidence: 0.62
+      expect: {decision: false, screen_in: [question, confirm]}
+    - say: "Haan ji, sahi hai"
+      expect: {decision: true}
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+    max_user_turns: 6
+
+- id: RB_status_fuzzy_70_85
+  title: 'Status text matching at 70–85 ("e KYC ka status No dikha raha") is read back before PMK_EKYC_PENDING (#39, #62)'
+  tags: [status_text, helper, readback, voice]
+  session: {helper_mode: true}
+  mode: voice
+  turns:
+    - say: "Inka kisan samman nidhi ka paisa nahi aaya"
+    - confirm: "yes"
+      expect: {screen: status_text}
+    - status: "e KYC ka status No dikha raha"    # token_set_ratio ≈78 vs "e-KYC Status: No" after normalising
+      expect: {decision: false, screen_in: [question, confirm]}
+    - say: "Haan ji, sahi hai"
+      expect: {decision: true}
+  expect:
+    cause_id: PMK_EKYC_PENDING

@@ -1,0 +1,15 @@
+# forms.yaml — printable forms rendered next to the slip (docs/02 §10.1). Seeded from docs/04 §2c.
+# OWNER: knowledge-curator. Template lives in backend/app/slip/templates/ (documents-engineer).
+# Never label this form "Circular 268" (number not confirmed from an official source).
+npci_seeding_consent:
+  title_hi: "आधार को बैंक खाते से जोड़ने और DBT के लिए NPCI पर चालू करने का सहमति पत्र"   # plain Hindi (no सीडिंग/मैपर)
+  title_en: "Consent for Aadhaar seeding and DBT (NPCI mapper)"
+  template: consent_form.html.j2
+  fields_blank_always: [name, account_no, aadhaar_no, signature, date]   # never pre-filled, never stored
+  fields_prefill_if_said: [bank_name, branch, previous_bank]             # only if the person said them
+  fields_prefill: [scheme_purpose, ref]
+  optional_lines: [authorise_bc_sarpanch_bdo]
+  footer_en: "Prepared from the NPCI Aadhaar seeding consent form format. If the branch prefers its own form, fill that one; this sheet has the same information. Guidance, not an official document."
+  sources: [S_NPCI_FAQ, S_BANK_FORMS]
+  verified: false             # flip after a bank officer has looked at a printout
+  last_verified: "2026-11-29"

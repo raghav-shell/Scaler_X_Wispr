@@ -1,0 +1,132 @@
+# demo_scripts.yaml — scripted golden flows G1–G7 (docs/02 §7.4) for the judge demo player.
+# OWNER: dialogue-engineer. Shape: contracts.DemoScriptInfo; each turn is a contracts.DemoTurn
+# (the client adds session_id / turn_id / seq and posts it to /api/turn). Scripts run through the
+# REAL engine; tests/engine/test_demo_scripts.py replays every script and checks the cause.
+# `turns_misheard` = the "Simulate mishearing" variant: it recovers via a retry or confirm-fix.
+# All values are quoted strings so YAML never turns "yes"/"no" into booleans.
+
+- id: "G1"
+  title_hi: "पेंशन रुकी, अंगूठा नहीं लगा"
+  title_en: "Pension stopped, fingerprint failed"
+  description_en: "Old-age pension stopped 3 months ago; annual verification blocked because the fingerprint fails. Three short questions, then the block-office route."
+  expected_cause_id: "PEN_BIOMETRIC_FAIL_VERIFICATION"
+  turns:
+    - {kind: "speech", text: "Meri budhapa pension teen mahine se nahi aayi.", confidence: 0.92, caption_en: "My old-age pension hasn't come for three months."}
+    - {kind: "speech", text: "Haan ji, sahi hai", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "speech", text: "Sirf meri", confidence: 0.93, caption_en: "Only mine."}
+    - {kind: "speech", text: "Nahi pata, shayad nahi", confidence: 0.9, caption_en: "Don't know... probably not."}
+    - {kind: "speech", text: "Angootha nahi laga tha e-Mitra pe", confidence: 0.9, caption_en: "My thumb didn't work at e-Mitra."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "meri budapa ... nahi", confidence: 0.42, caption_en: "(noisy, low-confidence audio → the app asks again)"}
+    - {kind: "speech", text: "meri budapa pinshan tin mahine se nahi ai", confidence: 0.78, caption_en: "My old-age pension hasn't come for three months."}
+    - {kind: "speech", text: "Haan ji", confidence: 0.95, caption_en: "Yes."}
+    - {kind: "speech", text: "sirf meri hi", confidence: 0.9, caption_en: "Only mine."}
+    - {kind: "speech", text: "pata nai", confidence: 0.85, caption_en: "Don't know."}
+    - {kind: "speech", text: "अंगूठा नहीं लगा था", confidence: 0.88, caption_en: "My thumb didn't work."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G2"
+  title_hi: "पूरे गाँव की पेंशन रुकी"
+  title_en: "Whole village's pension stopped"
+  description_en: "Everyone in the village is affected: a department-side problem. The app says 'don't travel to the bank' and prepares the complaint letter."
+  expected_cause_id: "STATE_SIDE_BLOCK"
+  turns:
+    - {kind: "speech", text: "Pension band hai", confidence: 0.92, caption_en: "My pension has stopped."}
+    - {kind: "speech", text: "Haan ji", confidence: 0.95, caption_en: "Yes."}
+    - {kind: "speech", text: "Haan, poore gaon ki ruki hai", confidence: 0.92, caption_en: "Yes, the whole village's has stopped."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "Meri vidhwa pension band hai", confidence: 0.81, caption_en: "(misheard as 'widow pension')"}
+    - {kind: "tile", tile_id: "no", caption_en: "No, that's wrong"}
+    - {kind: "tile", tile_id: "fix.scheme", caption_en: "Wrong scheme"}
+    - {kind: "tile", tile_id: "scheme.pension_oldage", caption_en: "Old-age pension"}
+    - {kind: "tile", tile_id: "yes", caption_en: "Yes, correct"}
+    - {kind: "speech", text: "han pure gaon ki ruki hai", confidence: 0.8, caption_en: "Yes, the whole village's."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G3"
+  title_hi: "गैस पूरे दाम पर"
+  title_en: "Gas cylinder at full price"
+  description_en: "Since 1 Oct 2026 subsidised LPG needs Aadhaar biometric authentication; not done, so the full price is charged. Fix at the distributor."
+  expected_cause_id: "LPG_NOT_AUTHENTICATED"
+  turns:
+    - {kind: "speech", text: "Gas cylinder ab poore paise mein mil raha hai, subsidy nahi", confidence: 0.92, caption_en: "The gas cylinder now costs full price, no subsidy."}
+    - {kind: "speech", text: "Haan ji, sahi hai", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "speech", text: "Nahi", confidence: 0.93, caption_en: "No (never did the Aadhaar authentication)."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "gais ... pese", confidence: 0.4, caption_en: "(low-confidence audio → the app asks again)"}
+    - {kind: "speech", text: "gais silendar", confidence: 0.45, caption_en: "(still unclear → picture tiles)"}
+    - {kind: "tile", tile_id: "scheme.lpg", caption_en: "Gas cylinder"}
+    - {kind: "tile", tile_id: "symptom.lpg_full_price", caption_en: "Paying full price"}
+    - {kind: "tile", tile_id: "yes", caption_en: "Yes, correct"}
+    - {kind: "tile", tile_id: "lpg_auth_done.no", caption_en: "Not done"}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G4"
+  title_hi: "पासबुक में पैसा, निकल नहीं रहा"
+  title_en: "Money in passbook, can't withdraw"
+  description_en: "Pension is credited but the bank blocks withdrawal for pending KYC: re-KYC at the home branch."
+  expected_cause_id: "BANK_KYC_FROZEN"
+  turns:
+    - {kind: "speech", text: "Pension aati hai passbook mein, par bank wale nikalne nahi dete, KYC bolte hain", confidence: 0.9, caption_en: "Pension shows in the passbook but the bank won't let me withdraw; they say KYC."}
+    - {kind: "speech", text: "Haan ji", confidence: 0.95, caption_en: "Yes."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "pension passbook me dikhta hai das mahine se, par nikal nahi rahi, kevaisi bolte hai", confidence: 0.8, caption_en: "(misheard 'ten months')"}
+    - {kind: "speech", text: "Nahi, galat hai", confidence: 0.9, caption_en: "No, that's wrong."}
+    - {kind: "speech", text: "Samay galat", confidence: 0.9, caption_en: "The time is wrong."}
+    - {kind: "speech", text: "Do mahine se", confidence: 0.9, caption_en: "For two months."}
+    - {kind: "speech", text: "Haan ji, sahi hai", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G5"
+  title_hi: "पेंशन कभी नहीं आई, आधार नहीं जुड़ा"
+  title_en: "Pension never came, Aadhaar not seeded"
+  description_en: "Sanctioned but never paid; the bank said 'link Aadhaar'. Slip plus the pre-filled NPCI seeding consent form (Aadhaar box left blank)."
+  expected_cause_id: "AADHAAR_NOT_SEEDED_NPCI"
+  turns:
+    - {kind: "speech", text: "Pension sanction hui thi par ek baar bhi paisa nahi aaya, bank wale bole Aadhaar link karo", confidence: 0.9, caption_en: "My pension was sanctioned but never paid; the bank said link Aadhaar."}
+    - {kind: "speech", text: "Haan ji, sahi hai", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "पेंशन ... बैंक", confidence: 0.38, caption_en: "(low-confidence audio → the app asks again)"}
+    - {kind: "speech", text: "पेंशन मंज़ूर हुई थी पर एक बार भी पैसा नहीं आया, बैंक वाले बोले आधार लिंक करो", confidence: 0.81, caption_en: "Sanctioned but never paid; the bank said link Aadhaar (Devanagari transcript)."}
+    - {kind: "speech", text: "हाँ जी", confidence: 0.93, caption_en: "Yes."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G6"
+  title_hi: "पीएम-किसान: ई-केवाईसी बाकी"
+  title_en: "PM-KISAN: eKYC pending"
+  description_en: "A helper (CSC operator) reads the portal status 'e-KYC Status: No'; the decoder maps it to the eKYC cause and points to CSC / Kisan e-Mitra."
+  expected_cause_id: "PMK_EKYC_PENDING"
+  turns:
+    - {kind: "control", control: "helper_on", caption_en: "Helper mode on"}
+    - {kind: "speech", text: "Inka kisan samman nidhi ka paisa nahi aaya", confidence: 0.92, caption_en: "Their PM-KISAN money hasn't come."}
+    - {kind: "speech", text: "Haan ji", confidence: 0.95, caption_en: "Yes."}
+    - {kind: "status_text", text: "e-KYC Status: No", stt_source: "typed", caption_en: "Status screen: e-KYC Status: No"}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "control", control: "helper_on", caption_en: "Helper mode on"}
+    - {kind: "speech", text: "inka pm kisan ka paisa nahi aa raha", confidence: 0.7, caption_en: "Their PM-KISAN money isn't coming."}
+    - {kind: "speech", text: "Haan", confidence: 0.9, caption_en: "Yes."}
+    - {kind: "status_text", text: "e KYC status : NO", stt_source: "demo", caption_en: "Status read aloud, sloppily: 'e KYC status : NO'"}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+- id: "G7"
+  title_hi: "ओडिशा: राज्य की तरफ़ से भुगतान रुका"
+  title_en: "Odisha: payment held up by the state"
+  description_en: "An Odisha pensioner; payments held up on the department's side. With an active outage entry (outages.yaml, verified ≤30 days) the app decides at confirm and cites the source; otherwise one question ('others affected?') reaches the same answer."
+  expected_cause_id: "STATE_SIDE_BLOCK"
+  turns:
+    - {kind: "speech", text: "Main Odisha se hoon, teen mahine se pension nahi aayi", confidence: 0.92, caption_en: "I'm from Odisha; my pension hasn't come for three months."}
+    - {kind: "speech", text: "Haan ji, sahi hai", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "speech", text: "Haan, gaon mein sabki ruki hai", confidence: 0.92, caption_en: "Yes, everyone's in the village has stopped."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "mai odisa ... pension", confidence: 0.4, caption_en: "(low-confidence audio → the app asks again)"}
+    - {kind: "speech", text: "mai odisa se hu, tin mahine se pension nahi aai", confidence: 0.75, caption_en: "I'm from Odisha; pension hasn't come for three months."}
+    - {kind: "speech", text: "Haan", confidence: 0.9, caption_en: "Yes."}
+    - {kind: "speech", text: "han sabki ruki hai", confidence: 0.85, caption_en: "Yes, everyone's has stopped."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}

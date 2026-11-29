@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tabler/icons-react": "3.53.0",
+    "idb-keyval": "6.3.0",
+    "lucide-react": "1.83.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -22,6 +25,8 @@
     "openapi-typescript": "7.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "7.3.8"
+    "vite": "7.3.8",
+    "vite-plugin-pwa": "2.0.0",
+    "workbox-window": "7.4.1"
   }
 }

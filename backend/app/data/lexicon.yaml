@@ -1,0 +1,270 @@
+# lexicon.yaml — phrase → slot/tag table for the keyless extractor (engine/extract_rules.py).
+# OWNER: dialogue-engineer (docs/09 §1). docs/03 §4.2, DECISIONS #12, #39.
+#
+# Format: every leaf is ONE quoted string of phrases separated by "|" (avoids YAML 1.1 turning
+# yes/no into booleans). Keys "yes"/"no" are always quoted. Every phrase is normalised with
+# engine/normalize.py at load (aa→a, ee→i, w→v, nukta/vowel-length folds…), so list the
+# spellings ASR really returns, in Latin Hinglish AND Devanagari (Chrome hi-IN writes English
+# loanwords in Devanagari: बैंक, केवाईसी, पेंशन).
+#
+# Matching is longest-phrase-first over the whole table: once a span is used by a longer
+# phrase, shorter phrases inside it are ignored ("kabhi nahi aayi" ⊃ "nahi aayi").
+# The same phrase may appear under several targets (all of them fire).
+# Phrases ≥6 characters also match fuzzily (rapidfuzz ratio ≥ 88, confidence 0.7).
+version: 1
+
+# whole-token spelling variants → canonical token (applied to text and phrases)
+token_variants:
+  nahin: nahi
+  nhi: nahi
+  nahee: nahi
+  nehi: nahi
+  me: mein
+  mai: main
+  mujhko: mujhe
+  hamari: meri
+  hamara: mera
+  हमारी: मेरी
+  हमारा: मेरा
+  पैंशन: पेंशन
+  pinshan: pension
+  penshan: pension
+  pensan: pension
+  pension: pension
+  silendar: cylinder
+  silinder: cylinder
+  cilinder: cylinder
+  gais: gas
+  ges: gas
+  bund: band
+  gai: gayi
+  ai: aayi
+  aai: aayi
+  ayi: aayi
+  hu: hun
+  hoon: hun
+  pese: paise
+  pure: poore
+  pura: poora
+  kevaisi: kyc
+  kevaysi: kyc
+  केवाईसी: kyc
+  केवायसी: kyc
+  kyc: kyc
+  ekyc: ekyc
+  ईकेवाईसी: ekyc
+  आधार: aadhaar
+  adhar: aadhaar
+  aadhar: aadhaar
+  aadhaar: aadhaar
+  बैंक: bank
+  एसबीआई: sbi
+  खाता: khata
+  khaata: khata
+  khate: khate
+  account: account
+  अकाउंट: account
+  एकाउंट: account
+  लिंक: link
+  सीडिंग: seeding
+  सीड: seed
+  पासबुक: passbook
+  एनपीसीआई: npci
+  मैपर: mapper
+  सिलेंडर: cylinder
+  सिलिंडर: cylinder
+  गैस: gas
+  सब्सिडी: subsidy
+  odisa: odisha
+  orissa: odisha
+  ओडिसा: odisha
+  ओडिशा: odisha
+  उड़ीसा: odisha
+
+scheme:
+  pension_oldage: "budhapa pension | budhape ki pension | budhapa | budhape | budapa | budape ki pension | vridha pension | vriddha pension | vridhavastha pension | vrudha pension | old age pension | oldage pension | buzurg pension | bujurg pension | बुढ़ापा पेंशन | बुढ़ापे की पेंशन | बुढ़ापा | वृद्धावस्था पेंशन | वृद्धा पेंशन | वृद्धावस्था | बुजुर्ग पेंशन"
+  pension_widow: "vidhwa pension | vidhva pension | vidhwa | vidhva | widow pension | widow | विधवा पेंशन | विधवा"
+  pension_disability: "viklang pension | divyang pension | viklang | divyang | handicap pension | disability pension | विकलांग पेंशन | दिव्यांग पेंशन | विकलांग | दिव्यांग"
+  pension_unknown: "pension | पेंशन | पेन्शन"
+  lpg: "gas | gas cylinder | cylinder | lpg | ujjwala | ujala gas | gas subsidy | gas ka paisa | gas ki subsidy | गैस | सिलेंडर | एलपीजी | उज्ज्वला | गैस सिलेंडर"
+  pm_kisan: "pm kisan | p m kisan | pmkisan | kisan nidhi | kisan samman | kisan samman nidhi | samman nidhi | kisan ka paisa | kisan wala paisa | kisan vala paisa | 2000 ki kisht | 6000 wala paisa | kisan ki kisht | पीएम किसान | किसान सम्मान निधि | किसान सम्मान | सम्मान निधि | किसान निधि | किसान का पैसा"
+  scholarship: "scholarship | scholership | chhatravritti | chatravriti | vazifa | wazifa | स्कॉलरशिप | छात्रवृत्ति | वजीफा"
+
+symptom:
+  never_started: "kabhi nahi aayi | kabhi nahi aaya | kabhi nahi mili | kabhi nahi mila | kabhi nahi | ek baar bhi | ek bar bhi | abhi tak nahi aayi | abhi tak nahi aaya | aaj tak nahi | shuru hi nahi hui | shuru nahi hui | pehli kisht bhi nahi | ek bhi kisht nahi | कभी नहीं आई | कभी नहीं आया | कभी नहीं | एक बार भी | आज तक नहीं | अभी तक नहीं आई | शुरू ही नहीं हुई"
+  stopped: "band ho gayi | band ho gaya | band hai | band ho gayi hai | ruk gayi | ruk gaya | ruki hai | ruki | rukh gayi | atak gayi | nahi aa rahi | nahi aa raha | nahi aa rahi hai | aana band | aani band | nahi aayi | nahi aaya | nahi aati | pehle aati thi | pehle aata tha | pehle to aati thi | pehle milti thi | ab nahi aati | ab nahi aa rahi | nahi mil rahi pension | बंद हो गई | बंद हो गया | बंद है | रुक गई | रुकी है | नहीं आ रही | नहीं आ रहा | नहीं आई | नहीं आया | आना बंद | पहले आती थी | अब नहीं आती"
+  credited_cant_withdraw: "aati hai passbook mein | passbook mein dikhta | passbook mein dikhti | passbook mein dikh raha | passbook mein aati | passbook mein aa gaya | passbook mein aaya | passbook mein chadha | passbook mein hai par | nikal nahi | nikal nahi rahi | nikal nahi raha | nikal nahi pa rahe | nikalne nahi dete | nikalne nahi de rahe | nikasi nahi | khata freeze | account freeze | khate mein aata hai par | khate mein hai par | पासबुक में दिखता | पासबुक में आती | निकाल नहीं | निकलने नहीं देते | निकालने नहीं देते | निकल नहीं रही"
+  partial: "kam paisa aaya | kam paise aaye | aadha paisa | adha paisa | poora nahi aaya | poori nahi aayi | kuch hi paisa | thoda paisa aaya | कम पैसा आया | आधा पैसा | पूरा नहीं आया"
+  lpg_full_price: "poore paise | poore daam | poora daam | poori keemat | full price | full rate | mehenga mil raha | mehnga mil raha | market rate | market price | bina subsidy | subsidy nahi mil rahi | poore paise mein | poore daam par | पूरे पैसे | पूरा दाम | पूरे दाम | महंगा मिल रहा | बिना सब्सिडी | subsidy नहीं मिल रही"
+  lpg_subsidy_missing: "subsidy khate mein nahi | subsidy khate mein nahi aayi | subsidy nahi aayi | subsidy nahi aa rahi | subsidy bhi nahi aa rahi | subsidy ka paisa nahi | subsidy ka paisa nahi aaya | cylinder mila par subsidy nahi | cylinder mil gaya par | subsidy khate mein | सब्सिडी नहीं आई | सब्सिडी खाते में नहीं | सब्सिडी नहीं आ रही"
+  lpg_booking_blocked: "booking band | booking band ho gayi | booking band ho gayi hai | booking band ho gaya | booking band hai | booking nahi ho rahi | booking nahi ho raha | book nahi ho raha | book nahi ho rahi | booking nahi | connection band | connection lock | connection block | lock ho gaya | बुकिंग बंद | बुकिंग नहीं हो रही | कनेक्शन बंद | कनेक्शन लॉक"
+
+# single-value slots: slot → value → phrases
+slots:
+  life_cert_done:
+    "yes": "life certificate de diya | life certificate ho gaya | jeevan praman ho gaya | jeevan praman de diya | jivit praman de diya | satyapan ho gaya | satyapan karwa liya | verification ho gaya | जीवन प्रमाण हो गया | सत्यापन हो गया"
+    "no": "life certificate nahi | jeevan praman nahi | jivit praman nahi | jeevit hone ka praman nahi | satyapan nahi | satyapan nahi hua | verification nahi hua | verification nahi | जीवन प्रमाण नहीं | सत्यापन नहीं | सत्यापन नहीं हुआ"
+  biometric_failed:
+    finger: "angootha nahi laga | angutha nahi laga | angootha nahi lagta | angootha nahi aaya | angootha fail | angootha fail hua | anguta nahi laga | fingerprint fail | fingerprint nahi | fingerprint nahi aaya | ungli nahi lagi | thumb nahi | thumb fail | nishan nahi aaya | angootha | अंगूठा नहीं लगा | अंगूठा फेल | अंगूठा नहीं आया | अंगूठा | फिंगरप्रिंट"
+    face: "chehra scan nahi | chehra scan nahi hua | chehra nahi | chehra fail | face scan fail | face scan nahi | face fail | face nahi | face authentication fail | चेहरा स्कैन नहीं | चेहरा नहीं | चेहरा फेल"
+    both: "dono fail | dono nahi | dono nahi hue | angootha aur chehra dono | दोनों फेल | दोनों नहीं"
+    "no": "fail nahi hua | koi fail nahi | koi fail nahi hua | sab theek hua | scan ho gaya | angootha lag gaya | फेल नहीं हुआ"
+  marked_dead_or_moved:
+    "yes": "mrit likh | mrit likh diya | mrit dikha | mrit dikhaya | mrit ghoshit | mujhe mrit | mara hua dikha | mara hua likh | mar gaya likh | marne ka | dead dikha | dead likh | dead bata | bahar chala gaya likh | gaon se bahar likh | bahar gaya likh | migrate | migrated | मृत लिख | मृत दिखा | मृत घोषित | मुझे मृत | मरा हुआ | मृत"
+  others_affected:
+    "yes": "sabki | sab ki | sabka | sabhi ki | sabhi logon | sab logon | sab logon ki | baaki logon ki bhi | baki logon ki bhi | poore gaon | poore gaon ki | pura gaon | gaon mein sabki | sabki ruki | sabki band | सबकी | सब की | सभी की | पूरे गांव | पूरे गांव की | सब लोगों"
+    "no": "sirf meri | sirf mera | sirf meri hi | bas meri | keval meri | kewal meri | akeli meri | sirf hamari | baaki sabki aa rahi | dusron ki aa rahi | doosron ki aa rahi | sirf inki | sirf unki | सिर्फ मेरी | केवल मेरी | बस मेरी"
+  name_mismatch:
+    "yes": "naam alag | naam galat | naam mein galti | naam mismatch | name mismatch | spelling galat | janam tithi alag | janam tithi galat | date of birth galat | dob galat | passbook mein naam alag | नाम अलग | नाम गलत | नाम में गलती | जन्म तिथि अलग"
+    "no": "naam sahi hai | naam ek jaisa | naam same hai | नाम सही है"
+  account_changed:
+    "yes": "naya khata | naya account | naya khata khulwaya | doosra khata | dusra khata | doosre khate | dusre khate | dusre bank mein khata | doosre bank mein | dusre bank mein | bank badla | bank badal | naye bank | naye bank mein | khata badla | नया खाता | दूसरा खाता | दूसरे बैंक में | बैंक बदला"
+    "no": "koi naya khata nahi | naya khata nahi | wahi khata | vahi khata | khata nahi badla | ek hi khata | nahi khulwaya"
+  account_closed:
+    "yes": "khata band ho gaya | khata band | account band | account closed | account close | khata closed | purana khata band | bank mil gaya | bank merge | bank merged | ifsc badal gaya | ifsc badla | doosre bank mein mil gaya | dusre bank mein mil gaya | mil gaya doosre bank | खाता बंद | खाता बंद हो गया | बैंक मिल गया | बैंक मर्ज"
+    "no": "khata chalu hai | purana khata chalu | account chalu hai | khata band nahi | खाता चालू है"
+  lpg_auth_done:
+    "yes": "authentication ho gaya | authentication karwa liya | pehchaan ho gayi | pehchan ho gayi | gas ekyc ho gaya | biometric ho gaya | पहचान हो गई"
+    "no": "authentication nahi | pehchaan nahi karwayi | pehchan nahi karwai | biometric nahi karwaya | abhi tak nahi karwaya | पहचान नहीं करवाई"
+    tried_failed: "koshish ki | koshish ki thi | koshish ki par | kosis ki | try kiya | try kiya tha | fail ho gaya | fail ho gayi | fail hui | fail hua | app mein nahi hua | baar baar fail | कोशिश की | फेल हो गई | फेल हुआ"
+  mobile_linked:
+    "yes": "mobile chalu hai | number chalu hai | number chal raha | मोबाइल चालू है | नंबर चालू है"
+    "no": "number band hai | number band ho gaya | mobile band hai | mobile band | sim band | number nahi chalta | number kho gaya | purana number | नंबर बंद है | मोबाइल बंद"
+  ekyc_done:
+    "yes": "ekyc ho gaya | e kyc ho gaya | ekyc karwa liya | ekyc kar liya | ईकेवाईसी हो गया"
+    "no": "ekyc nahi | e kyc nahi | ekyc baki | ekyc pending | ekyc nahi hua | ekyc nahi karwaya | ईकेवाईसी नहीं"
+  land_seeded:
+    "yes": "land seeding ho gaya | zameen judi hai | zameen ka record juda hai | ज़मीन जुड़ी है"
+    "no": "land seeding nahi | land seeding baki | zameen ka record nahi juda | zameen nahi judi | zameen nahi juda | bhumi record nahi | ज़मीन का रिकॉर्ड नहीं | लैंड सीडिंग नहीं"
+
+# phrases that only count while that question is being asked (they would mislead elsewhere)
+question_phrases:
+  account_closed:
+    "yes": "band ho gaya | band hai | haan band | band ho gayi | merge ho gaya | mil gaya"
+    "no": "chalu hai | band nahi"
+  mobile_linked:
+    "no": "band hai | band ho gaya | chalta nahi"
+    "yes": "chalu hai | chalta hai"
+  life_cert_done:
+    "yes": "karwaya | karwa liya | karwaya tha | de diya | ho gaya"
+    "no": "nahi karwaya | nahi hua | nahi diya"
+  lpg_auth_done:
+    "yes": "karwa liya | karwaya | ho gaya"
+    "no": "nahi karwaya | nahi hua | nahi kiya"
+  ekyc_done:
+    "yes": "ho gaya | karwa liya"
+    "no": "nahi hua | nahi karwaya"
+  others_affected:
+    "yes": "haan sabki | sab | sabhi | gaon ki"
+    "no": "sirf | akele | bas meri"
+  bank_said:
+    unknown: "kuch nahi bataya | kuch nahi bola | nahi bataya | kuch nahi kaha | gaye nahi"
+
+# what the bank / office / CSC said → tags (Slots.bank_said)
+bank_said:
+  aadhaar: "aadhaar link | aadhaar link karo | aadhaar link karwao | aadhaar jodo | aadhaar judwao | aadhaar seed | aadhaar seeding | aadhaar seed karwao | aadhaar nahi juda | aadhaar jud nahi | aadhaar link nahi | aadhaar se link nahi | aadhaar linking | aadhaar link nahi hai | aadhaar लिंक | aadhaar जोड़ो | aadhaar जोड़ | aadhaar नहीं जुड़ा | aadhaar सीडिंग | aadhaar link करो"
+  npci: "npci | mapper | mapping | dbt chalu nahi | dbt enable nahi | dbt band | एनपीसीआई | मैपर"
+  kyc: "kyc | re kyc | rekyc | kyc karwao | kyc bolte | kyc pending | kyc baki | kyc nahi | केवाईसी | kyc करवाओ"
+  closed: "khata band | account band | account closed | khata band ho gaya | account close | खाता बंद"
+  name: "naam galat | naam alag | naam mismatch | name mismatch | नाम गलत | नाम अलग"
+  dead: "mrit | mara hua | dead | death | marne ka | मृत | मरा हुआ"
+  biometric: "biometric fail | biometric nahi | biometric nahi hua | बायोमेट्रिक फेल"
+
+# generic answers, read against the current question only
+answers:
+  "yes": "haan | han | haa | ha | hanji | haanji | haan ji | ji haan | ji | jee | yes | sahi | sahi hai | haan sahi hai | theek hai | thik hai | bilkul | ok | okay | हाँ | हां | जी | जी हां | सही | सही है | ठीक है | बिल्कुल"
+  "no": "nahi | na | nah | no | galat | galat hai | nahi hai | nahi ji | ji nahi | bilkul nahi | nahi karwaya | nahi kiya | nahi hua | नहीं | ना | गलत | गलत है | जी नहीं"
+  unknown: "pata nahi | nahi pata | pata nai | maloom nahi | malum nahi | nahi maloom | yaad nahi | kuch pata nahi | samajh nahi | dont know | don t know | not sure | पता नहीं | नहीं पता | मालूम नहीं | याद नहीं"
+
+hedges: "shayad | sayad | lagta hai | ho sakta | maybe | शायद | लगता है"
+
+# a command fires only when the utterance is just the command (+ fillers); docs/08 §1.5
+controls:
+  repeat: "dobara | dubara | dobara boliye | phir se | fir se | phir se boliye | phir boliye | phir se suniye | ek baar aur | repeat | again | kya kaha | फिर से | दोबारा | फिर से बोलिए"
+  back: "wapas | vapas | peeche | pichhe | piche | back | go back | wapas jao | peeche jao | पीछे | वापस"
+  restart: "shuru se | naya shuru | phir se shuru | fir se shuru | naye sire se | restart | start over | शुरू से | नया शुरू"
+  lang_en: "english | english mein | angrezi | angrezi mein | इंग्लिश | अंग्रेजी | अंग्रेजी में"
+  lang_hi: "hindi | hindi mein | हिंदी | हिंदी में"
+  skip: "chhodo | chhodiye | chodo | aage | aage chalo | aage badho | skip | agla sawal | छोड़िए | आगे"
+control_fillers: "ji | please | plz | kijiye | kariye | karo | karein | boliye | bolo | sunaiye | suniye | jao | jaiye | chalo | chaliye | jara | na | aap | madam | didi | mein | bataiye | जी | कीजिए | बोलिए | करो | जाइए | में"
+
+out_of_scope:
+  ration: "ration | ration card | rashan | rashan card | राशन | राशन कार्ड"
+  job: "naukri | kaam dila | kam dila | rozgar | rojgar | job chahiye | नौकरी | रोजगार"
+  mgnrega: "nrega | manrega | mgnrega | narega | मनरेगा | नरेगा"
+  land_dispute: "zameen vivad | zameen ka jhagda | bhumi vivad | kabza | jamin vivad | ज़मीन विवाद | कब्जा"
+  loan: "loan | karz | karza | कर्ज | लोन"
+  health: "ilaj | bimari | hospital | dawai | ayushman | इलाज | बीमारी | अस्पताल"
+  housing: "pm awas | awas yojana | makaan ka paisa | ghar ka paisa | आवास | आवास योजना"
+
+off_topic: "mausam | weather | cricket | score | film | movie | gaana | gana | joke | chutkula | match | news | khabar | मौसम | क्रिकेट | फिल्म | गाना"
+
+# lowercase state ids (same as outages.yaml `state` and Slots.state_code)
+states:
+  odisha: "odisha | orissa | ओडिशा | उड़ीसा"
+  rajasthan: "rajasthan | राजस्थान"
+  uttar_pradesh: "uttar pradesh | up | u p | यूपी | उत्तर प्रदेश"
+  bihar: "bihar | बिहार"
+  madhya_pradesh: "madhya pradesh | mp | m p | एमपी | मध्य प्रदेश"
+  maharashtra: "maharashtra | महाराष्ट्र"
+  jharkhand: "jharkhand | झारखंड"
+  chhattisgarh: "chhattisgarh | chattisgarh | छत्तीसगढ़"
+  west_bengal: "west bengal | bengal | bangal | पश्चिम बंगाल | बंगाल"
+  gujarat: "gujarat | गुजरात"
+  haryana: "haryana | हरियाणा"
+  punjab: "punjab | पंजाब"
+  karnataka: "karnataka | कर्नाटक"
+  tamil_nadu: "tamil nadu | tamilnadu | तमिलनाडु"
+  kerala: "kerala | केरल"
+  andhra_pradesh: "andhra pradesh | andhra | आंध्र प्रदेश"
+  telangana: "telangana | तेलंगाना"
+  assam: "assam | असम"
+  uttarakhand: "uttarakhand | उत्तराखंड"
+  himachal_pradesh: "himachal | himachal pradesh | हिमाचल"
+  jammu_kashmir: "jammu | kashmir | jammu kashmir | जम्मू | कश्मीर"
+  delhi: "delhi | dilli | दिल्ली"
+  goa: "goa | गोवा"
+  tripura: "tripura | त्रिपुरा"
+  manipur: "manipur | मणिपुर"
+  meghalaya: "meghalaya | मेघालय"
+  nagaland: "nagaland | नागालैंड"
+  mizoram: "mizoram | मिजोरम"
+  arunachal_pradesh: "arunachal | अरुणाचल"
+  sikkim: "sikkim | सिक्किम"
+
+# canonical bank display name → phrases (consent-form pre-fill only, F24)
+banks:
+  "State Bank of India": "sbi | s b i | state bank | state bank of india | स्टेट बैंक | एसबीआई"
+  "Punjab National Bank": "pnb | p n b | punjab national bank | punjab national | पंजाब नेशनल बैंक | पीएनबी"
+  "Bank of Baroda": "bank of baroda | baroda bank | bob | बैंक ऑफ बड़ौदा | बड़ौदा बैंक"
+  "Canara Bank": "canara bank | canara | केनरा बैंक"
+  "Union Bank of India": "union bank | यूनियन बैंक"
+  "Bank of India": "bank of india | बैंक ऑफ इंडिया"
+  "Central Bank of India": "central bank | सेंट्रल बैंक"
+  "Indian Bank": "indian bank | इंडियन बैंक"
+  "Indian Overseas Bank": "indian overseas bank | iob"
+  "UCO Bank": "uco bank | यूको बैंक"
+  "Bank of Maharashtra": "bank of maharashtra | महाराष्ट्र बैंक"
+  "Punjab & Sind Bank": "punjab and sind bank | punjab sind bank"
+  "IDBI Bank": "idbi | idbi bank"
+  "HDFC Bank": "hdfc | hdfc bank | एचडीएफसी"
+  "ICICI Bank": "icici | icici bank | आईसीआईसीआई"
+  "Axis Bank": "axis bank | एक्सिस बैंक"
+  "Kotak Mahindra Bank": "kotak | kotak bank"
+  "India Post Payments Bank": "india post payments bank | ippb | post office | dak ghar | dakghar | डाकघर | पोस्ट ऑफिस"
+  "Regional Rural (Gramin) Bank": "gramin bank | grameen bank | ग्रामीण बैंक"
+  "Cooperative Bank": "sahkari bank | cooperative bank | co operative bank | सहकारी बैंक"
+  "Airtel Payments Bank": "airtel payments bank | airtel bank"
+  "Fino Payments Bank": "fino | fino bank"
+
+# cue words that mark the earlier of two banks as the previous one ("pehle SBI mein tha")
+previous_cues: "pehle | purana | purane | pichhla | पहले | पुराना"
+
+# spoken answers on the "what is wrong?" screen (docs/08 S3)
+confirm_fix:
+  scheme: "yojana galat | yojana | scheme galat | scheme | pension galat | योजना गलत | योजना"
+  since: "samay galat | samay | time galat | time | mahine galat | kab se galat | समय गलत | समय"
+  all: "sab galat | sab kuch galat | sab | poora galat | सब गलत | सब कुछ गलत"
+
+# "make the slip" on the explanation screen
+make_slip: "parchi | parchi bana | parchi bana dijiye | parchi banaiye | slip | slip banao | पर्ची | पर्ची बनाइए | पर्ची बना दीजिए"

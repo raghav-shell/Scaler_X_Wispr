@@ -4,6 +4,7 @@
 #   scripts/preflight.sh               fresh clone of HEAD (what judges get)
 #   scripts/preflight.sh --worktree    tracked + untracked-not-ignored files (pre-commit check)
 #   scripts/preflight.sh --no-docker   static checks only (secrets, .env.example, line count)
+#   scripts/preflight.sh --no-e2e      skip the Playwright smoke (needs npm + a Chromium download)
 #
 # Portable: bash 3.2 + BSD/GNU tools (no grep -P, mapfile, assoc arrays, sed -i).
 set -uo pipefail
@@ -11,10 +12,12 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MODE="clone"
 DOCKER=1
+E2E=1
 for arg in "$@"; do
   case "$arg" in
     --worktree) MODE="worktree" ;;
     --no-docker) DOCKER=0 ;;
+    --no-e2e) E2E=0 ;;
     *) echo "unknown option: $arg" >&2; exit 2 ;;
   esac
 done
@@ -80,12 +83,19 @@ check_docker() {
   else fail "/api/providers keyless note missing"; fi
 
   echo "4. Playwright smoke"
-  # TODO(qa-evaluator): run `npx playwright test` from e2e/ against http://localhost:$PORT
-  # (Home → Demo G1 → slip PDF) once e2e/ exists. Fail the gate on a failing smoke.
-  if [ -f "$dir/e2e/package.json" ]; then
-    info "e2e/ exists but the smoke step is not wired yet (TODO)"
+  if [ "$E2E" -eq 0 ]; then info "skipped (--no-e2e)"; return 0; fi
+  if [ ! -f "$dir/e2e/package.json" ]; then fail "e2e/package.json missing"; return 1; fi
+  # Smoke = Home + Demo G1 → slip (docs/03 §15). Override with PREFLIGHT_E2E_SPECS="" for the full suite.
+  local specs="${PREFLIGHT_E2E_SPECS-tests/01_home.spec.ts tests/02_demo_g1.spec.ts}"
+  if ! (cd "$dir/e2e" && npm ci --no-audit --no-fund >"$WORK/e2e-install.log" 2>&1 \
+        && npx playwright install chromium >>"$WORK/e2e-install.log" 2>&1); then
+    fail "e2e install (npm ci / playwright install)"; tail -20 "$WORK/e2e-install.log"; return 1
+  fi
+  # shellcheck disable=SC2086
+  if (cd "$dir/e2e" && E2E_BASE_URL="http://localhost:$PORT" npx playwright test $specs --reporter=line >"$WORK/e2e.log" 2>&1); then
+    pass "playwright smoke: $(tail -3 "$WORK/e2e.log" | tr '\n' ' ')"
   else
-    info "skipped: e2e/ not present yet (TODO)"
+    fail "playwright smoke"; tail -40 "$WORK/e2e.log"
   fi
 }
 

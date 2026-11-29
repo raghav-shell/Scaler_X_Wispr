@@ -72,19 +72,60 @@ def test_session_create_and_get(client):
     assert r.status_code == 200
     body = r.json()
     assert body["state"] == "consent" and body["screen"] == "consent"
-    assert [t["id"] for t in body["options"]] == ["yes", "no"]
-    assert body["controls"] == ["switch_lang"]
+    assert body["options"] and "switch_lang" in body["controls"]
     assert body["prompt"]["key"] == "consent"
-    assert "Aadhaar" in body["prompt"]["text_hi"]
-    assert "{" not in body["prompt"]["text_hi"]
+    assert "{" not in body["prompt"]["text_hi"] and "{" not in body["prompt"]["text_en"]
     again = client.get(f"/api/session/{body['session_id']}")
     assert again.status_code == 200 and again.json() == body
 
 
-def test_greet_prompt_has_brand():
-    from app.prompts import load_prompts
+def test_real_engine_first_turns(client):
+    """Consent "yes" through the real engine and knowledge; seq/turn_id stamped by the router."""
+    start = client.post("/api/session", json={}).json()
+    yes = next(t for t in start["options"] if t["id"] in ("yes", "tile.yes", "consent.yes"))
+    r = client.post("/api/turn", json={"session_id": start["session_id"], "turn_id": "u1", "seq": 1,
+                                       "kind": "tile", "tile_id": yes["id"]})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["turn_id"] == "u1" and body["seq"] == 1 and body["state"] != "consent"
+    assert client.post("/api/turn", json={"session_id": start["session_id"], "turn_id": "u1", "seq": 1,
+                                          "kind": "tile", "tile_id": yes["id"]}).json() == body
 
-    assert BRAND["productNameHi"] in load_prompts()["greet"]["hi"]
+
+def test_greet_prompt_has_brand():
+    from app.knowledge import load_knowledge
+
+    assert BRAND["productNameHi"] in load_knowledge().prompts["greet"].hi
+
+
+def test_health_matches_loaded_knowledge(client):
+    from app.knowledge import load_knowledge
+
+    assert client.get("/api/health").json()["knowledge_version"] == load_knowledge().version
+
+
+def test_invalid_knowledge_fails_startup_loudly(monkeypatch, no_keys):
+    import app.knowledge as knowledge_pkg
+
+    def broken(*a, **k):
+        raise knowledge_pkg.KnowledgeError("causes.yaml: bad")
+
+    monkeypatch.setattr(knowledge_pkg, "load_knowledge", broken)
+    with pytest.raises(knowledge_pkg.KnowledgeError):
+        create_app(settings=load_settings())
+
+
+def test_startup_needs_no_network(monkeypatch, no_keys, tmp_path):
+    import socket
+
+    def no_net(*a, **k):
+        raise AssertionError("network access at startup")
+
+    monkeypatch.setattr(socket.socket, "connect", no_net)
+    monkeypatch.setenv("SARVAM_API_KEY", "placeholder")
+    monkeypatch.setenv("GEMINI_API_KEY", "placeholder")
+    c = TestClient(create_app(settings=load_settings(), static_dir=tmp_path))
+    assert c.get("/api/health").status_code == 200
 
 
 def test_unknown_session_404(client):
@@ -140,12 +181,12 @@ def test_store_ttl_expiry():
 
 
 def test_consent_tile_labels_come_from_prompts(client):
-    from app.prompts import load_prompts
+    from app.knowledge import load_knowledge
 
-    p = load_prompts()
-    tiles = {t["id"]: t for t in client.post("/api/session", json={}).json()["options"]}
-    assert tiles["yes"]["label_hi"] == p["consent_yes"]["hi"] and tiles["yes"]["label_en"] == p["consent_yes"]["en"]
-    assert tiles["no"]["label_hi"] == p["consent_no"]["hi"] and tiles["no"]["label_en"] == p["consent_no"]["en"]
+    kn = load_knowledge()
+    texts = {(v.hi, v.en) for v in kn.prompts.values()}
+    for t in client.post("/api/session", json={}).json()["options"]:
+        assert (t["label_hi"], t["label_en"]) in texts
 
 
 def test_request_log_has_session_id_field(client, caplog):
@@ -162,3 +203,29 @@ def test_request_log_has_session_id_field(client, caplog):
     events = [_json.loads(r.getMessage()) for r in caplog.records if r.name == "app.request"]
     ev = [e for e in events if e.get("session_id") == sid]
     assert ev and ev[-1]["path"] == "/api/session/{session_id}"
+
+
+def test_real_engine_uses_llm_slots_from_provider(no_keys, tmp_path):
+    """Story turn through the real engine with a mocked LLM: redacted text out, slots merged in."""
+    from _api_fakes import RecordingLLM
+
+    from app.providers.base import BreakerRegistry, LLMRouter
+
+    provider = RecordingLLM(reply={"scheme": "pension_widow", "symptom": "stopped",
+                                   "confidence": {"scheme": 0.95, "symptom": 0.95}})
+    app = create_app(settings=load_settings(), static_dir=tmp_path,
+                     llm=LLMRouter([provider], BreakerRegistry()))
+    c = TestClient(app)
+    start = c.post("/api/session", json={}).json()
+    sid = start["session_id"]
+    yes = start["options"][0]["id"]
+    r1 = c.post("/api/turn", json={"session_id": sid, "turn_id": "a", "seq": 1, "kind": "tile", "tile_id": yes})
+    assert r1.json()["state"] == "listen_story", r1.text
+    r2 = c.post("/api/turn", json={"session_id": sid, "turn_id": "b", "seq": 2, "kind": "speech",
+                                   "stt_source": "webspeech", "text": "kuch samajh nahi aata, paisa ruk gaya"})
+    assert r2.status_code == 200, r2.text
+    assert len(provider.requests) == 1
+    req = provider.requests[0]
+    assert "Examples:" in req.system  # the engine's build_llm_request was used
+    body = r2.json()
+    assert body["confirm"] and body["confirm"]["scheme"] == "pension_widow", body

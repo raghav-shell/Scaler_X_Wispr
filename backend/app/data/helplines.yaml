@@ -1,0 +1,11 @@
+# helplines.yaml — seeded from docs/04 §2 (OWNER: knowledge-curator).
+# verified: false → slip/screen show "(पुष्टि करें / please confirm)" and it is never the primary spoken step (DECISIONS #14).
+# Flip verified only after a teammate has called/dialled it (docs/04 §2, §4). Log it in docs/VERIFICATION_LOG.md.
+# LPG emergency/leak line 1906 is NOT a subsidy-grievance line. Never list it here as one.
+pmkisan_helpline: {hi: "PM-किसान हेल्पलाइन 155261", en: "PM-KISAN helpline 155261", verified: true}
+kisan_emitra:     {hi: "किसान ई-मित्र (pmkisan.gov.in पर)", en: "Kisan e-Mitra chatbot on pmkisan.gov.in", verified: true}
+elderline:        {hi: "बुज़ुर्ग हेल्पलाइन 14567", en: "Elderline 14567 (MoSJE)", verified: true}
+lpg_helpline:     {hi: "एलपीजी शिकायत 1800-2333-555", en: "LPG grievance 1800-2333-555", verified: false}   # listed as grievance channel in research; confirm
+cpgrams:          {hi: "ऑनलाइन शिकायत: pgportal.gov.in (CPGRAMS)", en: "CPGRAMS: pgportal.gov.in", verified: true}
+npci_ussd:        {hi: "आधार-बैंक जुड़ाव जाँच: *99*99*1# (मोबाइल से)", en: "Check Aadhaar–bank mapping: dial *99*99*1#", verified: false}  # from a third-party guide; confirm
+up_kalyan_sathi:  {hi: "उत्तर प्रदेश पेंशन हेल्पलाइन 14568", en: "UP Kalyan Sathi 14568 (UP only)", verified: true}

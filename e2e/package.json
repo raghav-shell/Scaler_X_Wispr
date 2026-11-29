@@ -1,0 +1,15 @@
+{
+  "name": "e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Playwright e2e against the running container (docker compose up -d --build) at http://localhost:3000, no keys",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "install-browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

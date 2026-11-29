@@ -11,3 +11,4 @@ qrcode==8.2
 httpx==0.29.0
 python-multipart==0.0.34
 pytest==9.2.0
+rapidfuzz==3.14.6

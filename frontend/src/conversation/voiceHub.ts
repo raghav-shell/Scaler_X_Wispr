@@ -1,0 +1,106 @@
+// Thin holder around the voice-engineer's VoiceController (frontend/src/voice). No audio code
+// here. ONE controller is active for the page (speechSynthesis and the mic are page-wide):
+// language switches use `setLang()`; the clerk's English line switches language for one
+// play and back. Demo pacing needs a controller built with `demo: true`, so entering/leaving
+// a demo stops the old controller before the other one is used (never two at once).
+import { createVoiceController } from "../voice";
+import type { Heard, Prompt, VoiceControllerExt, VoiceState } from "../voice/types";
+import type { Lang } from "../i18n";
+
+type Listener<T> = (v: T) => void;
+
+export class VoiceHub {
+  private ctl: VoiceControllerExt;
+  private offs: Array<() => void> = [];
+  private stateListeners = new Set<Listener<VoiceState>>();
+  private levelListeners = new Set<Listener<number>>();
+  private noiseListeners = new Set<() => void>();
+  private _unlocked = false;
+  lang: Lang;
+  demo: boolean;
+  state: VoiceState = "idle";
+
+  constructor(lang: Lang, demo = false) {
+    this.lang = lang;
+    this.demo = demo;
+    this.ctl = this.build();
+  }
+
+  private build(): VoiceControllerExt {
+    // voice/index.ts returns the extended controller (VoiceControllerExt).
+    const c = createVoiceController({ lang: this.lang, demo: this.demo }) as VoiceControllerExt;
+    this.offs.forEach((off) => off());
+    this.offs = [
+      c.onState((s) => {
+        this.state = s;
+        this.stateListeners.forEach((l) => l(s));
+      }),
+      c.onLevel((rms) => this.levelListeners.forEach((l) => l(rms))),
+      c.onNoise(() => this.noiseListeners.forEach((l) => l())),
+    ];
+    return c;
+  }
+
+  get unlocked(): boolean {
+    return this._unlocked;
+  }
+
+  get current(): VoiceControllerExt {
+    return this.ctl;
+  }
+
+  /** MUST run synchronously inside a tap handler (consent "Haan", demo card...), before any await. */
+  unlock(): Promise<void> {
+    this._unlocked = true;
+    return this.ctl.unlock();
+  }
+
+  setLang(lang: Lang): void {
+    if (lang === this.lang) return;
+    this.lang = lang;
+    this.ctl.setLang(lang);
+  }
+
+  setDemo(demo: boolean): void {
+    if (demo === this.demo) return;
+    this.ctl.stop();
+    this.demo = demo;
+    this.ctl = this.build();
+    if (this._unlocked) void this.ctl.unlock();
+  }
+
+  /** Play one prompt; `lang` plays it once in another language (clerk's English line). */
+  async play(prompt: Prompt, lang?: Lang): Promise<void> {
+    if (!this._unlocked) return;
+    if (!lang || lang === this.lang) return this.ctl.play(prompt);
+    this.ctl.setLang(lang);
+    try {
+      await this.ctl.play(prompt);
+    } finally {
+      this.ctl.setLang(this.lang);
+    }
+  }
+
+  listen(): Promise<Heard | null> {
+    return this.ctl.listen();
+  }
+
+  stopAll(): void {
+    this.ctl.stop();
+  }
+
+  onState(cb: Listener<VoiceState>): () => void {
+    this.stateListeners.add(cb);
+    return () => this.stateListeners.delete(cb);
+  }
+
+  onLevel(cb: Listener<number>): () => void {
+    this.levelListeners.add(cb);
+    return () => this.levelListeners.delete(cb);
+  }
+
+  onNoise(cb: () => void): () => void {
+    this.noiseListeners.add(cb);
+    return () => this.noiseListeners.delete(cb);
+  }
+}

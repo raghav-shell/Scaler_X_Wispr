@@ -153,7 +153,7 @@ class HelplineRef(BaseModel):
 class SourceRef(BaseModel):
     id: str
     title: str
-    url: str
+    url: str | None = None
 
 
 class Explanation(BaseModel):
@@ -203,7 +203,7 @@ class Slots(BaseModel):
     confidence: dict[str, float] = Field(default_factory=dict, description="Per-slot confidence for confirm-back")
     helper_mode: bool = False
     # optional context, only from what the person said or the helper picked (docs/08)
-    state_code: str | None = Field(default=None, description='e.g. "OD"; used by outages.yaml (F26)')
+    state_code: str | None = Field(default=None, description='Lowercase state name, e.g. "odisha"; used by outages.yaml (F26)')
     bank_name: str | None = Field(default=None, description="Consent-form pre-fill (F24), only if said")
     previous_bank: str | None = Field(default=None, description="Mapped-elsewhere case (F24), only if said")
     queued_schemes: list[str] = Field(default_factory=list, description="Second problem mentioned")
@@ -286,6 +286,7 @@ class TurnResponse(BaseModel):
     form_url: str | None = None
     escalation_url: str | None = None
     queued_problem: str | None = Field(default=None, description='Second scheme mentioned, offered at "another problem?"')
+    ref: str | None = Field(default=None, description='Slip reference "HS-XXXXX", set once a decision is made')
 
 
 class SttResult(BaseModel):
@@ -328,6 +329,19 @@ class Stats(StatsBucket):
     by_tester_tag: dict[str, StatsBucket] = Field(default_factory=dict)
 
 
+class DemoTurn(BaseModel):
+    """One scripted user turn; the client fills session_id, turn_id and seq and sends it to /api/turn."""
+
+    kind: Literal["speech", "tile", "text", "status_text", "control", "dtmf"]
+    text: str | None = None
+    confidence: float | None = None
+    stt_source: Literal["webspeech", "sarvam", "demo", "typed"] | None = "demo"
+    tile_id: str | None = None
+    control: Control | None = None
+    dtmf: str | None = None
+    caption_en: str | None = Field(default=None, description="Optional English caption shown while it plays")
+
+
 class DemoScriptInfo(BaseModel):
     """GET /api/demo-scripts item (judge demo picker)."""
 
@@ -336,6 +350,10 @@ class DemoScriptInfo(BaseModel):
     title_en: str
     description_en: str = ""
     expected_cause_id: str
+    turns: list[DemoTurn] = Field(default_factory=list)
+    turns_misheard: list[DemoTurn] = Field(
+        default_factory=list, description='Variant for the "Simulate mishearing" toggle; empty if none'
+    )
 
 
 class Health(BaseModel):
@@ -390,7 +408,7 @@ class Session(BaseModel):
 
 
 __all__ = [
-    "Alternative", "Channel", "ConfirmSummary", "Control", "Decision", "DemoScriptInfo",
+    "Alternative", "Channel", "ConfirmSummary", "Control", "Decision", "DemoScriptInfo", "DemoTurn",
     "ErrorCode", "ErrorDetail", "ErrorResponse", "Explanation", "Health", "HelplineRef",
     "Lang", "OutcomeRequest", "Progress", "Prompt", "Providers", "RuleHit", "SchemeValue",
     "Screen", "Session", "SessionCreateRequest", "Slots", "SourceRef", "State", "Stats",

@@ -1,65 +1,69 @@
+"""POST /api/session, GET /api/session/{id} (docs/03 §3.1) and the DEBUG-only session dump."""
+
 from __future__ import annotations
 
+import re
 import uuid
-from datetime import datetime, timezone
+from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
+from fastapi.responses import JSONResponse
 
-from app.contracts import (
-    Control, Prompt, Screen, Session, SessionCreateRequest, State, Tile, TurnResponse,
-)
+from app.api.deps import EnginePort, get_engine, get_knowledge, get_stats, get_store
+from app.contracts import SessionCreateRequest, TurnResponse
 from app.errors import ApiError
-from app.prompts import load_prompts
+from app.observability import log_event
+from app.store.sessions import SessionStore
+from app.store.stats import StatsStore
 
 router = APIRouter()
+debug_router = APIRouter()  # included only when DEBUG=1 (main.py)
+
+# A tester tag is a short code like "T3", never a name (it shows up in /api/stats).
+TESTER_TAG_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
 
 
-# PHASE-0 STUB: replaced by engine.state_machine in Phase 1
-def _consent_tiles() -> list[Tile]:
-    p = load_prompts()
-    return [
-        Tile(id="yes", label_hi=p["consent_yes"]["hi"], label_en=p["consent_yes"]["en"], icon="check"),
-        Tile(id="no", label_hi=p["consent_no"]["hi"], label_en=p["consent_no"]["en"], icon="x"),
-    ]
-
-
-def _consent_response(session: Session) -> TurnResponse:  # PHASE-0 STUB
-    p = load_prompts()["consent"]
-    return TurnResponse(
-        session_id=session.id,
-        seq=session.last_seq,
-        state=State.CONSENT,
-        screen=Screen.consent,
-        prompt=Prompt(key="consent", text_hi=p["hi"], text_en=p["en"]),
-        options=_consent_tiles(),
-        allow_voice=True,
-        allow_typing=session.helper_mode,
-        controls=[Control.switch_lang],
-    )
+def demo_script_ids(request: Request) -> set[str]:
+    return {d.id for d in getattr(request.app.state, "demo_infos", [])}
 
 
 @router.post("/session", response_model=TurnResponse)
-def create_session(body: SessionCreateRequest, request: Request) -> TurnResponse:
-    now = datetime.now(timezone.utc)
-    session = Session(
-        id=uuid.uuid4().hex,
-        created_at=now,
-        updated_at=now,
-        lang=body.lang,
-        helper_mode=body.helper_mode,
-        channel=body.channel,
-        tester_tag=body.tester_tag,
-        demo_script_id=body.demo_script_id,
-    )
-    response = _consent_response(session)
-    session.last_response = response
-    request.app.state.store.put(session)
+def create_session(
+    body: SessionCreateRequest,
+    request: Request,
+    kn: Any = Depends(get_knowledge),
+    engine: EnginePort = Depends(get_engine),
+    store: SessionStore = Depends(get_store),
+    stats: StatsStore = Depends(get_stats),
+) -> TurnResponse:
+    if body.demo_script_id is not None and body.demo_script_id not in demo_script_ids(request):
+        raise ApiError(422, "invalid_request")  # DECISIONS #46
+    if body.tester_tag is not None and not TESTER_TAG_RE.match(body.tester_tag):
+        raise ApiError(422, "invalid_request")
+    now = request.app.state.clock()
+    session_id = uuid.uuid4().hex
+    session, response = engine.start(body, kn, now, session_id)
+    session = session.model_copy(update={"last_response": response, "last_turn_id": None,
+                                         "last_seq": response.seq})
+    store.put(session)
+    stats.session_started(session.tester_tag)
+    log_event("session_start", session_id=session.id, lang=session.lang, helper_mode=session.helper_mode,
+              channel=session.channel, demo=bool(session.demo_script_id), state_to=response.state.value)
     return response
 
 
 @router.get("/session/{session_id}", response_model=TurnResponse)
-def get_session(session_id: str, request: Request) -> TurnResponse:
-    session = request.app.state.store.get(session_id)
+def get_session(session_id: str, store: SessionStore = Depends(get_store)) -> TurnResponse:
+    session = store.get(session_id)
     if session is None or session.last_response is None:
-        raise ApiError(404, "session_not_found", "session_lost", retryable=True)
+        raise ApiError(404, "session_not_found", retryable=True)
     return session.last_response
+
+
+@debug_router.get("/debug/session/{session_id}", include_in_schema=False)
+def debug_session(session_id: str, store: SessionStore = Depends(get_store)) -> JSONResponse:
+    """The stored (already redacted) session. DEBUG=1 only (docs/03 §14)."""
+    session = store.get(session_id)
+    if session is None:
+        raise ApiError(404, "session_not_found", retryable=True)
+    return JSONResponse(session.model_dump(mode="json"))

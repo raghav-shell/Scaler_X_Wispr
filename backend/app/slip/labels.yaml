@@ -1,0 +1,126 @@
+# Printed labels for the Action Slip, the consent form and the escalation letter
+# (docs/02 §10, §10.1, §11). OWNER: documents-engineer.
+# Only fixed headings and connective wording live here. Cause text (title, office,
+# ask, documents, helplines, sources) always comes from Knowledge (causes.yaml etc.).
+# {productName}/{productNameHi} come from shared/brand.json. No digits from users ever.
+
+slip:
+  doc_title: {hi: "कार्य पर्ची", en: "Action Slip"}
+  ref: {hi: "संदर्भ", en: "Ref"}
+  date: {hi: "तारीख", en: "Date"}
+  problem: {hi: "समस्या", en: "Problem"}
+  cause: {hi: "संभावित कारण", en: "Likely cause"}
+  cause_unsure: {hi: "संभावित कारण (पक्का नहीं)", en: "Likely cause (not certain)"}
+  go_to: {hi: "कहाँ जाएँ", en: "Go to"}
+  no_bank_visit: {hi: "बैंक जाने की ज़रूरत नहीं", en: "No bank visit needed"}
+  say: {hi: "काउंटर पर कहें", en: "Say at the counter"}
+  check_questions: {hi: "काउंटर पर ये पूछें", en: "Ask these at the counter"}
+  carry: {hi: "साथ ले जाएँ", en: "Carry"}
+  also_take: {hi: "यह भी ले जाएँ", en: "Also take"}
+  helpline: {hi: "हेल्पलाइन", en: "Helpline"}
+  helpline_confirm: {hi: "पुष्टि करें", en: "please confirm"}
+  escalate: {hi: "अगर 15 दिन में हल न हो", en: "If unresolved in 15 days"}
+  escalate_primary: {hi: "शिकायत दर्ज करें (पहला कदम)", en: "File a complaint (first step)"}
+  escalate_text:
+    hi: "साथ दी गई शिकायत की चिट्ठी (संदर्भ नंबर सहित) ज़िला समाज कल्याण अधिकारी / संबंधित विभाग को दें, या ऑनलाइन दर्ज करें।"
+    en: "Give the attached complaint letter (with the Ref) to the District Social Welfare Officer / concerned department, or file it online."
+  escalate_letter_note: {hi: "शिकायत की चिट्ठी: अगला पन्ना", en: "Complaint letter: next page"}
+  unverified_banner: {hi: "कृपया काउंटर पर पुष्टि करें", en: "Please confirm at the counter"}
+  outage_active: {hi: "राज्य में भुगतान की जानी-मानी दिक्कत", en: "Known state-side payment problem"}
+  outage_stale:
+    hi: "इस राज्य में भुगतान में दिक्कत की खबर थी; काउंटर पर पूछें"
+    en: "A payment problem was reported in this state; ask at the counter"
+  source: {hi: "स्रोत", en: "Source"}
+  last_verified: {hi: "आख़िरी जाँच", en: "last verified"}
+  disclaimer:
+    hi: "यह मार्गदर्शन है, सरकारी दस्तावेज़ नहीं। आधार/खाता नंबर सहेजे नहीं जाते।"
+    en: "Guidance, not an official document. No Aadhaar/account numbers stored."
+  helper: {hi: "सहायता से तैयार: CSC/BC/रिश्तेदार", en: "Prepared with help of: CSC/BC/relative"}
+  knowledge_version: {hi: "डेटा संस्करण", en: "Data version"}
+  page2_title: {hi: "शिकायत की चिट्ठी", en: "Complaint letter"}
+
+schemes:
+  pension_oldage: {hi: "वृद्धावस्था पेंशन", en: "Old-age pension"}
+  pension_widow: {hi: "विधवा पेंशन", en: "Widow pension"}
+  pension_disability: {hi: "विकलांग पेंशन", en: "Disability pension"}
+  pension_unknown: {hi: "पेंशन", en: "Pension"}
+  lpg: {hi: "गैस सब्सिडी", en: "LPG subsidy"}
+  pm_kisan: {hi: "PM-किसान की किस्त", en: "PM-KISAN instalment"}
+  scholarship: {hi: "स्कॉलरशिप", en: "Scholarship"}
+  unknown: {hi: "सरकारी पैसा", en: "Government payment"}
+
+# {scheme} is the scheme label above.
+symptoms:
+  stopped: {hi: "{scheme} आनी बंद हो गई", en: "{scheme} has stopped"}
+  never_started: {hi: "{scheme} एक बार भी नहीं आई", en: "{scheme} never received"}
+  credited_cant_withdraw: {hi: "{scheme} खाते में आई, पर निकाल नहीं पा रहे", en: "{scheme} credited, but cannot withdraw"}
+  partial: {hi: "{scheme} कभी आती है, कभी नहीं", en: "{scheme} received only sometimes"}
+  lpg_full_price: {hi: "गैस सिलेंडर पूरे दाम पर मिल रहा है", en: "LPG refill charged at full price"}
+  lpg_subsidy_missing: {hi: "गैस सब्सिडी खाते में नहीं आई", en: "LPG subsidy not credited"}
+  lpg_booking_blocked: {hi: "गैस सिलेंडर बुक नहीं हो रहा", en: "LPG refill booking blocked"}
+  unknown: {hi: "{scheme} नहीं मिल रहा", en: "{scheme} not received"}
+
+since:
+  months: {hi: "{n} महीने से", en: "for {n} months"}
+  one_month: {hi: "1 महीने से", en: "for 1 month"}
+  # fills "{since}" inside cause text (e.g. STATE_SIDE_BLOCK ask_en: "stalled since {since}")
+  fill_known: {hi: "{month}", en: "{month}"}
+  fill_unknown: {hi: "कई महीनों", en: "several months"}
+
+months_en: [January, February, March, April, May, June, July, August, September, October, November, December]
+months_short_en: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+
+consent_form:
+  to_hi: "सेवा में: शाखा प्रबंधक, {branch} शाखा, {bank}"
+  to_en: "To: The Branch Manager, {branch} Branch, {bank}"
+  bank_suffix: {hi: "बैंक", en: "Bank"}
+  subject_en: "Subject: Request to seed my Aadhaar to my bank account and map it on the NPCI mapper for DBT"
+  subject_hi: "विषय: मेरे बैंक खाते में आधार जोड़ने और DBT के लिए NPCI मैपर पर चालू करने का अनुरोध"
+  name: {hi: "नाम", en: "Name"}
+  account: {hi: "खाता संख्या", en: "Account No."}
+  aadhaar: {hi: "आधार संख्या", en: "Aadhaar No."}
+  by_hand: {hi: "हाथ से भरें", en: "fill by hand"}
+  by_hand_counter: {hi: "काउंटर पर हाथ से भरें", en: "fill by hand at the counter"}
+  consent_en: "I voluntarily give my consent to seed my Aadhaar number to the above account and to map it on the NPCI mapper so that government benefits (DBT) are credited to this account."
+  consent_hi: "मैं अपनी इच्छा से सहमति देता/देती हूँ कि मेरा आधार नंबर ऊपर लिखे खाते से जोड़ा जाए और NPCI मैपर पर चालू किया जाए, ताकि सरकारी लाभ (DBT) इसी खाते में आए।"
+  prev_bank_en: "My Aadhaar may currently be mapped to another bank. Name of that bank (if known):"
+  prev_bank_hi: "मेरा आधार अभी शायद किसी दूसरे बैंक से जुड़ा है। उस बैंक का नाम (अगर पता हो):"
+  move_en: "Please move the DBT mapping to this account."
+  move_hi: "कृपया DBT मैपिंग इसी खाते में कर दीजिए।"
+  authorise_en: "I authorise the Banking Correspondent / Sarpanch / BDO to submit this form on my behalf. (optional)"
+  authorise_hi: "मैं बैंक मित्र (BC) / सरपंच / BDO को मेरी ओर से यह फ़ॉर्म जमा करने की अनुमति देता/देती हूँ। (वैकल्पिक)"
+  purpose: {hi: "उद्देश्य", en: "Purpose"}
+  ref: {hi: "संदर्भ", en: "Ref"}
+  date: {hi: "तारीख", en: "Date"}
+  signature: {hi: "हस्ताक्षर या अंगूठे का निशान", en: "Signature / Thumb impression"}
+  footer_hi: "NPCI आधार सीडिंग सहमति फ़ॉर्म के प्रारूप से तैयार। अगर शाखा अपना फ़ॉर्म माँगे तो वही भरें; इस पन्ने में वही जानकारी है। यह मार्गदर्शन है, सरकारी दस्तावेज़ नहीं।"
+  not_stored_en: "No Aadhaar, account number or name is stored by {productName}."
+  not_stored_hi: "{productNameHi} कोई आधार, खाता नंबर या नाम सहेजता नहीं है।"
+
+escalation:
+  to_hi: "सेवा में: ज़िला समाज कल्याण अधिकारी / संबंधित विभाग"
+  to_en: "To: The District Social Welfare Officer / concerned department"
+  subject_hi: "विषय: {scheme} न मिलने के बारे में शिकायत"
+  subject_en: "Subject: Complaint about non-receipt of {scheme}"
+  intro_hi: "मैं, ____________________ (नाम), निवेदन करता/करती हूँ:"
+  intro_en: "I, ____________________ (name), submit the following:"
+  problem: {hi: "समस्या", en: "Problem"}
+  tried: {hi: "मैंने यह किया", en: "What I have tried"}
+  tried_none: {hi: "—", en: "—"}
+  cause: {hi: "संभावित कारण", en: "Likely cause"}
+  request: {hi: "अनुरोध", en: "Request"}
+  closing_hi: "कृपया की गई कार्रवाई और भुगतान की तारीख लिखित में बताइए।"
+  closing_en: "Please inform me in writing of the action taken and the expected date of payment."
+  sign: {hi: "हस्ताक्षर / अंगूठा: ____________   तारीख: ____________", en: "Signature / thumb: ____________   Date: ____________"}
+  also_file: {hi: "ऑनलाइन भी दर्ज कर सकते हैं", en: "You can also file online / call"}
+  ref: {hi: "संदर्भ", en: "Ref"}
+
+# What the person has already tried, from enumerated slots only (never free text).
+tried:
+  life_cert_done: {hi: "इस साल का जीवित होने का प्रमाण दे दिया", en: "Submitted this year's life certificate"}
+  biometric_failed: {hi: "अंगूठा/चेहरा सत्यापन कराया, पर फेल हुआ", en: "Tried fingerprint/face verification; it failed"}
+  lpg_tried_failed: {hi: "गैस के लिए आधार पहचान की कोशिश की, फेल हुई", en: "Tried LPG Aadhaar authentication; it failed"}
+  lpg_auth_done: {hi: "गैस के लिए आधार पहचान करा ली", en: "Completed LPG Aadhaar authentication"}
+  ekyc_done: {hi: "eKYC करा लिया", en: "Completed eKYC"}
+  land_seeded: {hi: "ज़मीन का रिकॉर्ड जुड़वा दिया", en: "Land record already seeded"}
+  bank_asked: {hi: "बैंक/काउंटर पर पूछा", en: "Asked at the bank/counter"}

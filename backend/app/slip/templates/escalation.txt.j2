@@ -1,0 +1,44 @@
+{# Bilingual complaint letter, plain text, copyable (docs/02 §11). Name is left blank. #}
+{{ L.to_hi }}
+{{ L.to_en }}
+
+{{ subject.hi }} ({{ L.ref.hi }}: {{ ref }})
+{{ subject.en }} ({{ L.ref.en }}: {{ ref }})
+
+{{ L.intro_hi }}
+{{ L.intro_en }}
+
+{{ L.problem.hi }} / {{ L.problem.en }}:
+  {{ problem.hi }}
+  {{ problem.en }}
+
+{{ L.tried.hi }} / {{ L.tried.en }}:
+{% if tried %}
+{% for t in tried %}
+  - {{ t.hi }} / {{ t.en }}
+{% endfor %}
+{% else %}
+  {{ L.tried_none.en }}
+{% endif %}
+
+{{ L.cause.hi }} / {{ L.cause.en }}:
+  {{ title.hi }}
+  {{ title.en }}
+
+{{ L.request.hi }} / {{ L.request.en }}:
+  {{ request.hi }}
+  {{ request.en }}
+
+{{ L.closing_hi }}
+{{ L.closing_en }}
+
+{{ L.sign.hi }}
+{{ L.sign.en }}
+
+{% if online %}
+{{ L.also_file.hi }} / {{ L.also_file.en }}:
+{% for h in online %}
+  - {{ h.hi }} / {{ h.en }}{% if not h.verified %} ({{ Lslip.helpline_confirm.hi }} / {{ Lslip.helpline_confirm.en }}){% endif %}{{ "\n" }}
+{%- endfor %}
+{% endif %}
+{{ L.ref.en }}: {{ ref }} · {{ date }}
