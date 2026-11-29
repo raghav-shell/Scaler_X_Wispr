@@ -120,3 +120,25 @@ Source: https://docs.sarvam.ai/api/getting-started/pricing (includes the `#rate-
 
 ## Data use
 The pages fetched say nothing about whether Sarvam keeps audio or trains on it. Check this before sending real user audio (CLAUDE.md §4).
+
+## Kannada (kn-IN), for F19 (looked up 2026-11-30)
+**STT, Saaras v4:** Kannada is supported, with `language_code` `kn-IN`. The Saaras model page lists it among the 23 supported languages. It also claims support for dialects and code-mixed audio. The STT API reference lists `saaras:v4` (the default) and `saaras:v3` (legacy). Both accept `kn-IN`. `mode` (`transcribe`, `codemix`, etc.) works the same as for Hindi. The page has no Kannada-specific caveat.
+- https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras.md
+- https://docs.sarvam.ai/api-reference-docs/speech-to-text/transcribe
+
+**TTS, Bulbul v4-flash:** `kn-IN` is supported. The v4-flash catalogue has exactly 4 Kannada personas:
+
+| Speaker ID | Name | Style | Likely gender (from the name, not stated in docs) |
+|---|---|---|---|
+| `chaitra_kn_conversation` | Chaitra | conversation | female |
+| `chaitra_kn_narration` | Chaitra | narration | female |
+| `suchitra_kn_narration` | Suchitra | narration | female |
+| `chetan_kn_conversation` | Chetan | conversation | male |
+
+- **Gender is not documented.** The v4 catalogue has no gender column and no ranked Kannada picks. The female labels above come from the names only, so confirm by listening, e.g. on indus.sarvam.ai or with one test call.
+- **Suggested female default:** `chaitra_kn_conversation`, the only conversation-style persona with a female name. Fallbacks:
+  - `suchitra_kn_narration` on v4-flash
+  - `ishita` on `bulbul:v3`. The v3 voices page uses ishita as the female sample voice for Kannada. Remember that v3 speakers are invalid on v4-flash and vice versa.
+- Sources:
+  - https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/voices.md (section "Kannada (kn-IN) (4 voices)")
+  - https://docs.sarvam.ai/api-reference-docs/text-to-speech/convert

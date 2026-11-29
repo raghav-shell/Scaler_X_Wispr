@@ -1,5 +1,5 @@
 # demo_scripts.yaml — scripted golden flows G1–G7 (docs/02 §7.4) for the judge demo player.
-# OWNER: dialogue-engineer. Shape: contracts.DemoScriptInfo; each turn is a contracts.DemoTurn
+# OWNER: dialogue-engineer. Shape: contracts.DemoScriptInfo (title_kn and lang optional, DECISIONS #70); each turn is a contracts.DemoTurn
 # (the client adds session_id / turn_id / seq and posts it to /api/turn). Scripts run through the
 # REAL engine; tests/engine/test_demo_scripts.py replays every script and checks the cause.
 # `turns_misheard` = the "Simulate mishearing" variant: it recovers via a retry or confirm-fix.
@@ -7,6 +7,7 @@
 
 - id: "G1"
   title_hi: "पेंशन रुकी, अंगूठा नहीं लगा"
+  title_kn: "ಪಿಂಚಣಿ ನಿಂತಿದೆ, ಹೆಬ್ಬೆಟ್ಟು ಹತ್ತಲಿಲ್ಲ"
   title_en: "Pension stopped, fingerprint failed"
   description_en: "Old-age pension stopped 3 months ago; annual verification blocked because the fingerprint fails. Three short questions, then the block-office route."
   expected_cause_id: "PEN_BIOMETRIC_FAIL_VERIFICATION"
@@ -28,6 +29,7 @@
 
 - id: "G2"
   title_hi: "पूरे गाँव की पेंशन रुकी"
+  title_kn: "ಇಡೀ ಊರಿನ ಪಿಂಚಣಿ ನಿಂತಿದೆ"
   title_en: "Whole village's pension stopped"
   description_en: "Everyone in the village is affected: a department-side problem. The app says 'don't travel to the bank' and prepares the complaint letter."
   expected_cause_id: "STATE_SIDE_BLOCK"
@@ -47,6 +49,7 @@
 
 - id: "G3"
   title_hi: "गैस पूरे दाम पर"
+  title_kn: "ಗ್ಯಾಸ್ ಪೂರ್ತಿ ಬೆಲೆಗೆ"
   title_en: "Gas cylinder at full price"
   description_en: "Since 1 Oct 2026 subsidised LPG needs Aadhaar biometric authentication; not done, so the full price is charged. Fix at the distributor."
   expected_cause_id: "LPG_NOT_AUTHENTICATED"
@@ -66,6 +69,7 @@
 
 - id: "G4"
   title_hi: "पासबुक में पैसा, निकल नहीं रहा"
+  title_kn: "ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಹಣ ಇದೆ, ತೆಗೆಯಲು ಆಗುತ್ತಿಲ್ಲ"
   title_en: "Money in passbook, can't withdraw"
   description_en: "Pension is credited but the bank blocks withdrawal for pending KYC: re-KYC at the home branch."
   expected_cause_id: "BANK_KYC_FROZEN"
@@ -83,6 +87,7 @@
 
 - id: "G5"
   title_hi: "पेंशन कभी नहीं आई, आधार नहीं जुड़ा"
+  title_kn: "ಪಿಂಚಣಿ ಒಮ್ಮೆಯೂ ಬಂದಿಲ್ಲ, ಆಧಾರ್ ಜೋಡಣೆ ಆಗಿಲ್ಲ"
   title_en: "Pension never came, Aadhaar not seeded"
   description_en: "Sanctioned but never paid; the bank said 'link Aadhaar'. Slip plus the pre-filled NPCI seeding consent form (Aadhaar box left blank)."
   expected_cause_id: "AADHAAR_NOT_SEEDED_NPCI"
@@ -98,6 +103,7 @@
 
 - id: "G6"
   title_hi: "पीएम-किसान: ई-केवाईसी बाकी"
+  title_kn: "ಪಿಎಂ-ಕಿಸಾನ್: ಇ-ಕೆವೈಸಿ ಬಾಕಿ"
   title_en: "PM-KISAN: eKYC pending"
   description_en: "A helper (CSC operator) reads the portal status 'e-KYC Status: No'; the decoder maps it to the eKYC cause and points to CSC / Kisan e-Mitra."
   expected_cause_id: "PMK_EKYC_PENDING"
@@ -116,6 +122,7 @@
 
 - id: "G7"
   title_hi: "ओडिशा: राज्य की तरफ़ से भुगतान रुका"
+  title_kn: "ಒಡಿಶಾ: ರಾಜ್ಯದ ಕಡೆಯಿಂದ ಪಾವತಿ ನಿಂತಿದೆ"
   title_en: "Odisha: payment held up by the state"
   description_en: "An Odisha pensioner; payments held up on the department's side. With an active outage entry (outages.yaml, verified ≤30 days) the app decides at confirm and cites the source; otherwise one question ('others affected?') reaches the same answer."
   expected_cause_id: "STATE_SIDE_BLOCK"
@@ -129,4 +136,29 @@
     - {kind: "speech", text: "mai odisa se hu, tin mahine se pension nahi aai", confidence: 0.75, caption_en: "I'm from Odisha; pension hasn't come for three months."}
     - {kind: "speech", text: "Haan", confidence: 0.9, caption_en: "Yes."}
     - {kind: "speech", text: "han sabki ruki hai", confidence: 0.85, caption_en: "Yes, everyone's has stopped."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+
+# F19 Kannada golden flow (DECISIONS #65, #70): G1 spoken in Kannada; `lang: kn` makes the demo
+# player start a Kannada session. Kannada wording unverified until a fluent review.
+- id: "G1-KN"
+  title_hi: "कन्नड़: पेंशन रुकी, अंगूठा नहीं लगा"
+  title_kn: "ಕನ್ನಡ: ಪಿಂಚಣಿ ನಿಂತಿದೆ, ಹೆಬ್ಬೆಟ್ಟು ಹತ್ತಲಿಲ್ಲ"
+  lang: "kn"
+  title_en: "Kannada: pension stopped, fingerprint failed"
+  description_en: "G1 in Kannada: old-age pension (ವೃದ್ಧಾಪ್ಯ ವೇತನ) stopped 3 months ago; annual verification blocked because the fingerprint fails. Kannada + English slip."
+  expected_cause_id: "PEN_BIOMETRIC_FAIL_VERIFICATION"
+  turns:
+    - {kind: "speech", text: "ನನ್ನ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಮೂರು ತಿಂಗಳಿಂದ ಬಂದಿಲ್ಲ", confidence: 0.92, caption_en: "My old-age pension hasn't come for three months."}
+    - {kind: "speech", text: "ಹೌದು, ಸರಿ", confidence: 0.95, caption_en: "Yes, that's right."}
+    - {kind: "speech", text: "ನನ್ನದು ಮಾತ್ರ", confidence: 0.93, caption_en: "Only mine."}
+    - {kind: "speech", text: "ಗೊತ್ತಿಲ್ಲ", confidence: 0.9, caption_en: "Don't know."}
+    - {kind: "speech", text: "ಹೆಬ್ಬೆಟ್ಟು ಹತ್ತಲಿಲ್ಲ", confidence: 0.9, caption_en: "My thumb didn't work."}
+    - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}
+  turns_misheard:
+    - {kind: "speech", text: "ನನ್ನ ... ಬಂದಿ", confidence: 0.4, caption_en: "(noisy, low-confidence audio → the app asks again)"}
+    - {kind: "speech", text: "ನನ್ನ ವ್ರುದ್ದಾಪ್ಯ ವೇತನ ಮುರು ತಿಂಗಳಿಂದ ಬಂದಿಲ್ಲ", confidence: 0.78, caption_en: "My old-age pension hasn't come for three months (misspelt)."}
+    - {kind: "speech", text: "ಹೌದು", confidence: 0.95, caption_en: "Yes."}
+    - {kind: "speech", text: "ನಂದು ಮಾತ್ರ", confidence: 0.9, caption_en: "Only mine."}
+    - {kind: "speech", text: "ಗೊತ್ತಿಲ್ಲ", confidence: 0.85, caption_en: "Don't know."}
+    - {kind: "speech", text: "ಹೆಬ್ಬೆಟ್ಟು ಬರಲಿಲ್ಲ", confidence: 0.88, caption_en: "My thumb didn't work."}
     - {kind: "tile", tile_id: "make_slip", caption_en: "Make the slip"}

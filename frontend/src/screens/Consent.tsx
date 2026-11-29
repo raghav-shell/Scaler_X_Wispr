@@ -1,7 +1,8 @@
-import { Check, Clapperboard, FolderOpen, Gauge, HeartHandshake, Languages, X } from "lucide-react";
-import { brand } from "../brand";
+import { Check, Clapperboard, FolderOpen, Gauge, HeartHandshake, X } from "lucide-react";
+import { brandName, brandTagline } from "../brand";
 import { useApp } from "../conversation/AppContext";
-import { pick, useLang, useT } from "../i18n";
+import { pick, second, useLang, useT } from "../i18n";
+import { LangChoice } from "../components/LangChoice";
 import { BigText } from "../components/BigText";
 import { Icon } from "../components/icons";
 import { StatusChip } from "../components/StatusChip";
@@ -13,12 +14,12 @@ import { NetworkBanner } from "../components/NetworkBanner";
  * Also the home: helper-mode link, the judges' 60-second demo, saved slips, providers.
  */
 export function Consent() {
-  const { conv, hub, tapTile, setView, toggleLang } = useApp();
+  const { conv, hub, tapTile, setView, chooseLang } = useApp();
   const t = useT();
   const lang = useLang();
   const r = conv.response;
-  const name = lang === "hi" ? brand.productNameHi : brand.productName;
-  const tagline = lang === "hi" ? brand.taglineHi : brand.tagline;
+  const name = brandName(lang);
+  const tagline = brandTagline(lang);
 
   const choose = (id: string) => {
     void hub.unlock(); // user gesture → audio unlock (docs/03 §6 Autoplay)
@@ -30,21 +31,13 @@ export function Consent() {
 
   return (
     <div data-screen={r ? r.screen : "home"} className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 py-5">
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="text-[2rem] font-bold leading-tight text-brand">{name}</h1>
-          <p className="mt-1 text-xl">{tagline}</p>
-        </div>
-        <button
-          type="button"
-          onClick={toggleLang}
-          lang={lang === "hi" ? "en" : "hi"}
-          className="flex min-h-12 shrink-0 items-center gap-1 rounded-xl border-2 border-brand px-2 text-xl font-bold text-brand"
-        >
-          <Languages size={22} aria-hidden="true" />
-          {t("switch_lang")}
-        </button>
+      <header className="min-w-0">
+        <h1 className="text-[2rem] font-bold leading-tight text-brand">{name}</h1>
+        <p className="mt-1 text-xl">{tagline}</p>
       </header>
+
+      <LangChoice onChoose={chooseLang} disabled={conv.pending} />
+      {lang === "kn" && <p className="-mt-2 text-xl text-ink/80">{t("kn_unverified")}</p>}
 
       <NetworkBanner />
 
@@ -76,7 +69,14 @@ export function Consent() {
                   }`}
                 >
                   <Icon name={tile.icon} size={36} />
-                  {pick(lang, tile.label_hi, tile.label_en)}
+                  <span className="flex min-w-0 flex-col">
+                    <span>{pick(lang, tile.label_hi, tile.label_en, tile.label_kn)}</span>
+                    {second(lang, tile.label_en) && (
+                      <span lang="en" className="text-xl font-normal">
+                        {tile.label_en}
+                      </span>
+                    )}
+                  </span>
                 </button>
               );
             })}

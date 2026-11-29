@@ -102,8 +102,11 @@ function toRequest(r: StoredRequest, sessionId: string, seq: number): TurnReques
     tile_id: r.tile_id ?? null,
     control: r.control ?? null,
     dtmf: r.dtmf ?? null,
+    lang_target: r.lang_target ?? null,
   };
 }
+
+const isLang = (x: unknown): x is Lang => x === "hi" || x === "en" || x === "kn";
 
 export function useConversation(): Conversation {
   const initial = useRef<Persisted | null>(null);
@@ -127,10 +130,20 @@ export function useConversation(): Conversation {
   const inflight = useRef(false);
   const failed = useRef<{ req: StoredRequest; seq: number } | null>(null);
   const booted = useRef(false);
+  const langQueued = useRef<Lang | null>(null);
+  const startGen = useRef(0);
 
   const persist = useCallback(() => savePersisted(p.current), []);
 
-  const show = useCallback((resp: TurnResponse) => {
+  const show = useCallback((resp: TurnResponse, adoptLang = false) => {
+    // The session language is the server's (TurnResponse.lang). We adopt it on resume and
+    // on a switch_lang reply; other replies keep the local choice so a tap that races a
+    // language switch cannot flip the UI back.
+    if (adoptLang && isLang(resp.lang) && resp.lang !== p.current.lang) {
+      p.current.lang = resp.lang;
+      savePersisted(p.current);
+      setLangState(resp.lang);
+    }
     setResponse(resp);
     setVersion((v) => v + 1);
   }, []);
@@ -174,7 +187,7 @@ export function useConversation(): Conversation {
         if (cur.requests.length > 80) cur.requests.splice(0, cur.requests.length - 80);
       }
       persist();
-      show(resp);
+      show(resp, req.kind === "control" && req.control === "switch_lang");
     },
     [persist, show],
   );
@@ -242,7 +255,7 @@ export function useConversation(): Conversation {
   );
 
   const send = useCallback(
-    (turn: DemoTurn) => doSend({ ...turn, turn_id: newTurnId() }),
+    (turn: DemoTurn & { lang_target?: Lang | null }) => doSend({ ...turn, turn_id: newTurnId() }),
     [doSend],
   );
 
@@ -274,6 +287,7 @@ export function useConversation(): Conversation {
 
   const start = useCallback(
     async (opts: StartOptions = {}): Promise<TurnResponse | null> => {
+      const my = ++startGen.current;
       const cur = p.current;
       const l = opts.lang ?? cur.lang;
       const h = opts.helper ?? cur.helper;
@@ -286,17 +300,21 @@ export function useConversation(): Conversation {
       failed.current = null;
       setNet({ kind: "ok" });
       setErrorKey(null);
+      // A start superseded by a newer one (e.g. the boot session still loading on a cold
+      // server when a demo card is tapped) must not overwrite the newer session's screen.
       try {
         const resp = await newSession();
+        if (my !== startGen.current) return null;
         setBootFailed(false);
         show(resp);
         return resp;
       } catch {
+        if (my !== startGen.current) return null;
         setBootFailed(true);
         setResponse(null);
         return null;
       } finally {
-        setBooting(false);
+        if (my === startGen.current) setBooting(false);
       }
     },
     [newSession, show],
@@ -313,7 +331,7 @@ export function useConversation(): Conversation {
     }
     (async () => {
       try {
-        show(await getSession(cur.sessionId!));
+        show(await getSession(cur.sessionId!), true);
       } catch (e) {
         if (e instanceof ApiError && e.code === "session_not_found") {
           try {
@@ -338,10 +356,21 @@ export function useConversation(): Conversation {
       p.current.lang = l;
       persist();
       setLangState(l);
-      if (p.current.sessionId && !inflight.current) void sendControl("switch_lang");
+      if (!p.current.sessionId) return; // the next session is created in `l`
+      if (inflight.current) langQueued.current = l; // sent when the current turn returns
+      else void send({ kind: "control", control: "switch_lang", stt_source: null, lang_target: l });
     },
-    [persist, sendControl],
+    [persist, send],
   );
+
+  // A language chosen while a turn was in flight is sent as soon as it returns.
+  useEffect(() => {
+    const l = langQueued.current;
+    if (pending || !l) return;
+    langQueued.current = null;
+    if (p.current.sessionId && l === p.current.lang)
+      void send({ kind: "control", control: "switch_lang", stt_source: null, lang_target: l });
+  }, [pending, send]);
 
   const setMode = useCallback((m: Mode) => setModeState(m), []);
 

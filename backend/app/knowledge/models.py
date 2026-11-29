@@ -2,8 +2,10 @@
 
 OWNER: knowledge-curator. Other agents import these; change the shape only via the main session.
 
-The YAML files use flat bilingual keys (``title_hi``/``title_en``, ``summary_hi``/...);
-the ``before`` validators fold them into ``LocalText``. Conditions are written in YAML as
+The YAML files use flat language keys (``title_hi``/``title_en``/``title_kn``, ``summary_hi``/...);
+the ``before`` validators fold them into ``LocalText``. Kannada (``kn``, F19, DECISIONS #65/#66) is
+optional everywhere: a missing value is ``None`` (consumers fall back to Hindi) and is reported by the
+validator as a warning, never an error. Conditions are written in YAML as
 one-key mappings (``{symptom: never_started}``); ``{status: X}`` refers to a tag from the
 status-text decoder and becomes ``Condition(slot="status", value=X)``.
 """
@@ -18,17 +20,35 @@ _FROZEN = ConfigDict(frozen=True, extra="forbid")
 
 
 def _fold_local(data: Any, *names: str) -> Any:
-    """Turn ``{name}_hi`` / ``{name}_en`` keys into ``{name: {hi, en}}`` (in place on a copy)."""
+    """Turn ``{name}_hi`` / ``{name}_en`` / ``{name}_kn`` keys into ``{name: {hi, en, kn}}`` (on a copy).
+
+    If ``{name}`` is already a mapping (e.g. ``office: {hi, en}``), a separate ``{name}_kn`` key is
+    merged into it, so ``office: {hi, en}`` + ``office_kn: "..."`` works.
+    """
     if not isinstance(data, dict):
         return data
     data = dict(data)
     for name in names:
-        hi_key, en_key = f"{name}_hi", f"{name}_en"
+        hi_key, en_key, kn_key = f"{name}_hi", f"{name}_en", f"{name}_kn"
         if hi_key in data or en_key in data:
             if name in data:
                 raise ValueError(f"both '{name}' and '{hi_key}'/'{en_key}' given")
-            data[name] = {"hi": data.pop(hi_key, None), "en": data.pop(en_key, None)}
+            data[name] = {"hi": data.pop(hi_key, None), "en": data.pop(en_key, None),
+                          "kn": data.pop(kn_key, None)}
+        elif kn_key in data:
+            if not isinstance(data.get(name), dict):
+                raise ValueError(f"'{kn_key}' given without '{name}' ({hi_key}/{en_key})")
+            if data[name].get("kn") is not None:
+                raise ValueError(f"both '{name}.kn' and '{kn_key}' given")
+            data[name] = {**data[name], "kn": data.pop(kn_key)}
     return data
+
+
+def _blank_to_none(v: Any) -> Any:
+    """An empty/whitespace kn value counts as missing (falls back to Hindi; validator warns)."""
+    if v is None or (isinstance(v, str) and not v.strip()):
+        return None
+    return v
 
 
 def _yaml_scalar(value: Any) -> str:
@@ -46,6 +66,9 @@ class LocalText(BaseModel):
     model_config = _FROZEN
     hi: str = Field(min_length=1)
     en: str = Field(min_length=1)
+    kn: str | None = None  # Kannada (F19); None → show/speak Hindi instead
+
+    _kn_blank = field_validator("kn", mode="before")(lambda cls, v: _blank_to_none(v))
 
 
 class DocItem(BaseModel):
@@ -53,7 +76,10 @@ class DocItem(BaseModel):
     id: str
     hi: str = Field(min_length=1)
     en: str = Field(min_length=1)
+    kn: str | None = None  # Kannada label (F19); None → Hindi
     icon: str = Field(min_length=1)
+
+    _kn_blank = field_validator("kn", mode="before")(lambda cls, v: _blank_to_none(v))
 
 
 class Helpline(BaseModel):
@@ -61,7 +87,10 @@ class Helpline(BaseModel):
     id: str
     hi: str = Field(min_length=1)
     en: str = Field(min_length=1)
+    kn: str | None = None  # Kannada label (F19); None → Hindi
     verified: bool
+
+    _kn_blank = field_validator("kn", mode="before")(lambda cls, v: _blank_to_none(v))
 
 
 class Source(BaseModel):
@@ -122,7 +151,7 @@ class Cause(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def _fold(cls, data: Any) -> Any:
-        data = _fold_local(data, "title", "explain", "ask", "check")
+        data = _fold_local(data, "title", "explain", "office", "ask", "check")
         if isinstance(data, dict) and isinstance(data.get("expects"), dict):
             data["expects"] = {str(k): _yaml_scalar(v) for k, v in data["expects"].items()}
         return data

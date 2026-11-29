@@ -71,7 +71,10 @@ def _fill_brand(text: str, brand: dict[str, str]) -> str:
 
 
 def _flatten_prompts(raw: dict, brand: dict[str, str], prefix: str = "") -> dict[str, LocalText]:
-    """Leaves are ``{hi, en}`` mappings; nested mappings become dotted keys (``tile.yes``)."""
+    """Leaves are ``{hi, en[, kn]}`` mappings; nested mappings become dotted keys (``tile.yes``).
+
+    ``kn`` (Kannada, F19) is optional; brand placeholders are filled in it too (brand.json has no
+    Kannada name today, so ``{productNameHi}``/``{productName}`` resolve to those values)."""
     out: dict[str, LocalText] = {}
     for key, val in raw.items():
         full = f"{prefix}{key}"
@@ -80,7 +83,12 @@ def _flatten_prompts(raw: dict, brand: dict[str, str], prefix: str = "") -> dict
         if "hi" in val or "en" in val:
             if not val.get("hi") or not val.get("en"):
                 raise KnowledgeError(f"prompts.yaml: '{full}' needs both hi and en")
-            out[full] = LocalText(hi=_fill_brand(str(val["hi"]), brand), en=_fill_brand(str(val["en"]), brand))
+            kn_raw = val.get("kn")
+            out[full] = LocalText(
+                hi=_fill_brand(str(val["hi"]), brand),
+                en=_fill_brand(str(val["en"]), brand),
+                kn=_fill_brand(str(kn_raw), brand) if kn_raw is not None else None,
+            )
         else:
             out.update(_flatten_prompts(val, brand, prefix=f"{full}."))
     return out

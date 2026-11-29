@@ -1,7 +1,8 @@
 """Sarvam Saaras v4 speech-to-text (docs/reference/sarvam_api.md §a, DECISIONS #35–#36).
 
 - POST https://api.sarvam.ai/speech-to-text, multipart: file, model=saaras:v4,
-  mode=codemix (Hinglish: Hindi in Devanagari, English words in Latin), language_code.
+  mode=codemix (Hinglish: Hindi in Devanagari, English words in Latin; Kannada in Kannada
+  script for kn), language_code hi-IN | en-IN | kn-IN.
 - ≤30 s per request. Browser audio (webm/opus, Safari mp4) is converted with ffmpeg
   to 16 kHz mono WAV (the rate Sarvam works best with) and cut at 30 s. If ffmpeg is
   missing or fails, the original bytes are sent (Sarvam auto-detects WebM/OGG/MP4).
@@ -34,8 +35,13 @@ def _ext_for(content_type: str) -> str:
     return _EXT.get(sub, "bin")
 
 
+# Saaras v4 supports kn-IN in every mode, codemix included (docs.sarvam.ai/…/models/saaras,
+# accessed 2026-11-30: "All five modes work on saaras:v4"; Indic words in native script).
+_LANG_CODES = {"hi": "hi-IN", "en": "en-IN", "kn": "kn-IN"}
+
+
 def _lang_code(lang: str) -> str:
-    return "en-IN" if lang == "en" else "hi-IN"
+    return _LANG_CODES.get(lang, "hi-IN")
 
 
 async def convert_to_wav(audio: bytes, content_type: str, ffmpeg: str | None = None,

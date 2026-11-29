@@ -11,6 +11,8 @@ export interface SavedSlip {
   causeId: string;
   titleHi: string;
   titleEn: string;
+  /** Kannada title (kn sessions, F19); absent on slips saved before it existed. */
+  titleKn?: string | null;
   savedAt: string; // ISO
   explanation: Explanation;
   slipHtml: string | null;

@@ -7,7 +7,7 @@ export function useTiles() {
   const { tapTile, voice, conv } = useApp();
   return {
     onSelect: tapTile,
-    onHear: (tile: Tile) => void voice.say(textPrompt(`tile.${tile.id}`, tile.label_hi, tile.label_en, tile.audio_url)),
+    onHear: (tile: Tile) => void voice.say(textPrompt(`tile.${tile.id}`, tile.label_hi, tile.label_en, tile.audio_url, tile.label_kn)),
     disabled: conv.pending,
   };
 }

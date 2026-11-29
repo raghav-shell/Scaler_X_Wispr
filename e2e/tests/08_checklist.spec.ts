@@ -1,7 +1,7 @@
 // docs/08 §11 checklist items that are automatable in the browser (the rest: backend scenarios or MANUAL_CHECKS.md).
 import { expect, test } from "@playwright/test";
 import { giveConsent, isTurn, openHome, tapTile } from "../support/flow";
-import { currentScreen, sel } from "../support/selectors";
+import { actionOr, currentScreen, sel } from "../support/selectors";
 import { installStubs, queueSpeech } from "../support/stubs";
 
 test.describe("controls bar (F31)", () => {
@@ -29,8 +29,9 @@ test.describe("controls bar (F31)", () => {
     await expect(page.locator(sel.prompt).first()).toHaveText(q1!);
 
     await page.locator(sel.control("restart")).first().click();
-    await expect(page.locator(sel.restartConfirmYes)).toBeVisible();
-    await page.locator(sel.restartConfirmYes).click();
+    const yes = actionOr(page, "restart_confirm_yes", page.locator(sel.restartConfirmYes));
+    await expect(yes).toBeVisible();
+    await yes.click();
     await expect.poll(() => currentScreen(page)).toMatch(/^(tell|consent)$/);
   });
 

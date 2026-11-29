@@ -11,7 +11,7 @@ from typing import Any, Callable
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.responses import FileResponse, HTMLResponse, Response
 
-from app.api import demo, health, outcome, providers, session, turn
+from app.api import demo, health, ocr, outcome, providers, session, turn
 from app.api import stats as stats_api
 from app.api.deps import EnginePort, load_engine
 from app.api.limits import BodyLimitMiddleware, RateLimiter
@@ -139,6 +139,7 @@ def create_app(
     api.include_router(demo.router)
     api.include_router(outcome.router)
     api.include_router(stats_api.router)
+    api.include_router(ocr.router)
     if settings.debug:
         api.include_router(session.debug_router)
     _include_optional_routers(api)

@@ -24,6 +24,7 @@ from app.providers.stt_base import STT_MAX_BYTES, STTError, STTProvider, build_s
 router = APIRouter()
 
 KEY_NOTE = {"X-Provider-Note": "SARVAM_API_KEY not set"}
+STT_LANGS = ("hi", "en", "kn")   # contracts.Lang (DECISIONS #66); anything else → hi
 
 # Fallback redaction, used only until app.engine.redact exists (CLAUDE.md §4). Masks
 # 9+ digit runs (Aadhaar/account-like, spaces/hyphens allowed) and OTP/PIN + digits.
@@ -90,7 +91,7 @@ async def stt(request: Request, file: UploadFile = File(...), lang: str = Form("
         return error_json(422, "invalid_request")
     started = time.perf_counter()
     try:
-        raw = await prov.transcribe(audio, file.content_type or "", "en" if lang == "en" else "hi")
+        raw = await prov.transcribe(audio, file.content_type or "", lang if lang in STT_LANGS else "hi")
     except STTError as exc:
         if breaker is not None:
             breaker.record_failure()

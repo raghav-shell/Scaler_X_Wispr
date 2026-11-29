@@ -32,3 +32,20 @@ Record date, device, result and tester initials in `docs/submission/` notes. Nev
 - **M8 — Thinking line.** Chrome DevTools → Network → "Slow 3G"; answer a question. Pass: within 1 s of the tap, "Ek second, dekh rahi hoon…" is spoken/shown; no silent spinner.
 - **M9 — Time to slip.** In the user tests (docs/06 §4) open each tester's session with `?tester=T1…T5`; after the tests read `/api/stats` (median seconds to slip). Pass: median < 180 s. Record the number for the deck.
 - **M10 — Gate.** Fresh clone on a second laptop, no `.env`: `docker compose up` → http://localhost:3000 shows the app → 60-second demo G1 → download the PDF (docs/03 §8 manual pre-submit).
+
+## Feature-audit e2e (Phase 3, `e2e/tests/09_feature_audit.spec.ts`, `10_kannada.spec.ts`)
+
+| Spec test | Covers (docs/02 §5 / docs/08) |
+|---|---|
+| helper mode … PMK_EKYC_PENDING, helper footer | F12, F13, §7 (typing, status text after confirm, Why open, "Prepared with help of") |
+| saved slip → Did it work? → Nahi | F15, F20, F32, S9 (escalation letter shown; `/api/stats` outcomes count) |
+| G5 by tiles: bank form | F24 (form request → `%PDF-`), S6 form line |
+| Practice button | F25 (button speaks the counter sentence; slowness not asserted) |
+| two problems in one story | S2 two problems, F32 "Another problem?" resumes the queued scheme |
+| contradiction | docs/08 §5 contradiction |
+| silence | docs/08 §6 silence 8 s → repeat once → "Mic dabaiye" |
+| low ASR confidence | F16 P0 re-ask: `retry_1` then `retry_tiles` |
+| demo G1 with Simulate mishearing | F8 mishearing recovery, Try it live |
+| Providers screen | F10, F29 |
+| 10_kannada: consent ಕನ್ನಡ | F19: `switch_lang` + `lang_target: kn`, Kannada prompt + product name, no overflow, reload stays kn |
+| 10_kannada: tiles-only G3 | F19 + F30 in Kannada |

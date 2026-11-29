@@ -3,7 +3,7 @@
 import { getAudioContext } from "./audio";
 import { VOICE } from "./config";
 import { EnergyVad, NoiseDetector, rmsOf } from "./vad";
-import type { Heard } from "./types";
+import type { Heard, VoiceLang } from "./types";
 import { isPermissionError, MicDeniedError, type ListenHooks, type VoiceIn } from "./VoiceIn";
 
 const MIME_PREFS = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4", "audio/aac"];
@@ -31,7 +31,7 @@ export function extFor(mime: string): string {
 }
 
 /** Heard, null (nothing said) or "failed" (upload/provider error → caller may switch input mode). */
-export async function postStt(blob: Blob, mime: string, lang: "hi" | "en"): Promise<Heard | null | "failed"> {
+export async function postStt(blob: Blob, mime: string, lang: VoiceLang): Promise<Heard | null | "failed"> {
   if (!blob.size) return null; // Sarvam rejects empty blobs
   const fd = new FormData();
   fd.append("file", blob, `speech.${extFor(mime)}`);
@@ -61,7 +61,7 @@ export class RecorderIn implements VoiceIn {
   /** Last upload failed (network / provider), as opposed to "nobody spoke". */
   lastUploadFailed = false;
 
-  async listen(lang: "hi" | "en", hooks: ListenHooks): Promise<Heard | null> {
+  async listen(lang: VoiceLang, hooks: ListenHooks): Promise<Heard | null> {
     this.cancel();
     const my = ++this.call;
     this.lastUploadFailed = false;

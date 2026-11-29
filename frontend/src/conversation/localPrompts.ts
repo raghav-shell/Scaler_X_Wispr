@@ -1,5 +1,5 @@
 // Lines the client itself speaks (mic pre-explanation, network lost, "slip saved"...).
-// The text comes from i18n (hi/en); a pre-rendered clip is attached only if
+// The text comes from i18n (hi/en/kn); a pre-rendered clip is attached only if
 // /audio/manifest.json lists /audio/prompts/<key>.mp3, else the voice layer uses TTS.
 import { t, type StringKey } from "../i18n";
 import type { Prompt } from "../api/client";
@@ -35,12 +35,19 @@ export function localPrompt(key: string): Prompt {
     key,
     text_hi: t("hi", sk),
     text_en: t("en", sk),
+    text_kn: t("kn", sk),
     audio_sequence: clips?.has(clip) ? [`/audio/${clip}`] : [],
     speak: true,
   };
 }
 
 /** A Prompt built from server text that has no clip of its own (office line, document label). */
-export function textPrompt(key: string, text_hi: string, text_en: string, audioUrl?: string | null): Prompt {
-  return { key, text_hi, text_en, audio_sequence: audioUrl ? [audioUrl] : [], speak: true };
+export function textPrompt(
+  key: string,
+  text_hi: string,
+  text_en: string,
+  audioUrl?: string | null,
+  text_kn?: string | null,
+): Prompt {
+  return { key, text_hi, text_en, text_kn: text_kn ?? null, audio_sequence: audioUrl ? [audioUrl] : [], speak: true };
 }

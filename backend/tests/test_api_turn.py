@@ -337,3 +337,22 @@ def test_llm_never_receives_last4_digits():
     # The default request strips markers itself too (defence in depth).
     d = default_llm_request("aadhaar [REDACTED_LAST4:9012] aur 5678").user
     assert "9012" not in d and "5678" not in d and "REDACTED_LAST4" not in d
+
+
+def test_lang_switch_on_decided_session_rerenders(monkeypatch):
+    calls = []
+    monkeypatch.setattr(turn_module, "_find_prerender", lambda: lambda s, kn: calls.append(s.lang))
+    client, app, engine = make_client()
+    sid = _start(client)
+    client.post("/api/turn", json=turn(sid, 1, tile_id="decide"))
+    assert calls == ["hi"]
+    orig = engine.step
+
+    def switching(session, req, kn, now, new_ref, llm_slots=None):
+        s, r = orig(session, req, kn, now, new_ref, llm_slots)
+        s.lang = "en"
+        return s, r
+
+    app.state.engine = app.state.engine.__class__(start=engine.start, step=switching, redact=None)
+    client.post("/api/turn", json=turn(sid, 2, kind="control", control="switch_lang"))
+    assert calls == ["hi", "en"]

@@ -7,6 +7,8 @@ import type { Lang } from "../i18n";
 
 export interface StoredRequest extends DemoTurn {
   turn_id: string;
+  /** control=switch_lang only: the language chosen (TurnRequest.lang_target). */
+  lang_target?: Lang | null;
 }
 
 export interface Persisted {

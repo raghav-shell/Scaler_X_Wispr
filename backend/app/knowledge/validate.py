@@ -29,6 +29,10 @@ Level = Literal["error", "warn"]
 BANNED_HI = re.compile(r"सीड|मैपर|seed|mapper", re.IGNORECASE)
 # Counter questions (check_hi) are read by ordinary people: no NPCI either.
 BANNED_HI_CHECK = re.compile(r"सीड|मैपर|seed|mapper|NPCI|एनपीसीआई", re.IGNORECASE)
+# Kannada lines (F19): same plain-words rule. Stems catch ಸೀಡಿಂಗ್/ಸೀಡ್/ಸೀಡೆಡ್ and ಮ್ಯಾಪರ್/ಮ್ಯಾಪ್ಪರ್/ಮ್ಯಾಪಿಂಗ್.
+BANNED_KN = re.compile(r"ಸೀಡ|ಮ್ಯಾಪ|seed|mapper", re.IGNORECASE)
+BANNED_KN_CHECK = re.compile(r"ಸೀಡ|ಮ್ಯಾಪ|seed|mapper|NPCI|ಎನ್\u200c?ಪಿಸಿಐ", re.IGNORECASE)
+PLACEHOLDER = re.compile(r"\{[^{}]*\}")
 # Question prompts: q.<question_id>; ids = slot names the causes test, plus these (docs/02 §7.3).
 EXTRA_QUESTION_IDS = ("lpg_symptom", "credited_cant_withdraw")
 NON_QUESTION_SLOTS = {"scheme", "since_months", "status_text_tags", "confidence", "helper_mode", "state_code",
@@ -204,6 +208,22 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
         if c.match.status_strings and not any(x.slot == "status" for x in c.match.requires_any):
             warn(w, "has status_strings but no {status: …} tag in requires_any; the decoder must map strings to this cause directly")
 
+        # ── Kannada (F19): missing → warn (falls back to Hindi); placeholders / jargon → error ──
+        missing_kn = [f"{fld}_kn" for fld, lt in (("title", c.title), ("explain", c.explain), ("office", c.office),
+                                                   ("ask", c.ask), ("check", c.check))
+                      if lt is not None and not lt.kn]
+        if missing_kn:
+            warn(w, f"missing Kannada: {', '.join(missing_kn)} (kn sessions fall back to Hindi)")
+        for fld, lt in (("title", c.title), ("explain", c.explain), ("office", c.office), ("ask", c.ask)):
+            if lt is not None and lt.kn:
+                _check_kn_text(err, w, f"{fld}_kn", lt.kn)
+        if c.check is not None and c.check.kn:
+            _check_kn_text(err, w, "check_kn", c.check.kn, banned=BANNED_KN_CHECK)
+        if c.explain.kn:
+            n_sent_kn = len([s for s in re.split(r"[।.?!]+", c.explain.kn) if s.strip()])
+            if n_sent_kn > 2:
+                warn(w, f"explain_kn has {n_sent_kn} sentences (spoken limit is 2)")
+
     # ── forms ──
     for fid, f in kn.forms.items():
         w = f"forms.yaml:{fid}"
@@ -217,6 +237,10 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
         for must in ("aadhaar_no", "account_no"):
             if must not in f.fields_blank_always:
                 err(w, f"'{must}' must be in fields_blank_always (privacy)")
+        if f.title.kn:
+            _check_kn_text(err, w, "title_kn", f.title.kn)
+        else:
+            warn(w, "missing Kannada: title_kn (kn sessions fall back to Hindi)")
         overlap = set(f.fields_blank_always) & (set(f.fields_prefill) | set(f.fields_prefill_if_said))
         if overlap:
             err(w, f"fields both blank-always and pre-filled: {sorted(overlap)}")
@@ -228,6 +252,13 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
     for hid, h in kn.helplines.items():
         if BANNED_HI.search(h.hi):
             err(f"helplines.yaml:{hid}", "hi uses jargon (seeding/mapper/सीड/मैपर)")
+    for fname, items in (("causes.yaml:DOCS", kn.docs), ("helplines.yaml", kn.helplines)):
+        for iid, item in items.items():
+            if item.kn:
+                _check_kn_text(err, f"{fname}.{iid}" if "DOCS" in fname else f"{fname}:{iid}", "kn", item.kn)
+            else:
+                warn(f"{fname}.{iid}" if "DOCS" in fname else f"{fname}:{iid}",
+                     "missing Kannada: kn (kn sessions fall back to Hindi)")
 
     # ── sources ──
     for sid, s in kn.sources.items():
@@ -258,6 +289,10 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
                 err(w, f"scheme glob '{g}' matches no SchemeValue")
         if BANNED_HI.search(o.summary.hi):
             err(w, "summary_hi uses jargon (seeding/mapper/सीड/मैपर)")
+        if o.summary.kn:
+            _check_kn_text(err, w, "summary_kn", o.summary.kn)
+        else:
+            warn(w, "missing Kannada: summary_kn (kn sessions fall back to Hindi)")
 
     # ── lexicon (dialogue-engineer): bank_said tags the causes rely on should be producible ──
     if kn.lexicon:
@@ -272,6 +307,24 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
     for key in REQUIRED_PROMPT_KEYS:
         if key not in kn.prompts:
             warn("prompts.yaml", f"missing key '{key}' (docs/02 §7.2 / docs/08 §10)", "prompts")
+
+    # Kannada prompts (F19): one summary warning for missing kn; a kn line may only use placeholders that
+    # its hi/en lines use, with {x_kn} matching {x_hi}/{x_en} (prompts keep engine placeholders such as {scheme_hi}, so `{…}` itself is allowed).
+    no_kn = sorted(k for k, v in kn.prompts.items() if not v.kn)
+    if no_kn:
+        head = ", ".join(no_kn[:8]) + (" …" if len(no_kn) > 8 else "")
+        warn("prompts.yaml", f"{len(no_kn)} of {len(kn.prompts)} prompts have no kn (fall back to Hindi): {head}",
+             "prompts")
+    for key, v in kn.prompts.items():
+        if not v.kn:
+            continue
+        # {x_kn} is the Kannada counterpart of {x_hi}/{x_en}; compare by base name.
+        base = lambda t: {re.sub(r"_(hi|en|kn)\}$", "}", m) for m in PLACEHOLDER.findall(t)}  # noqa: E731
+        extra = base(v.kn) - base(v.hi) - base(v.en)
+        if extra:
+            err("prompts.yaml", f"'{key}'.kn uses placeholders not in hi/en: {sorted(extra)}", "prompts")
+        if BANNED_KN.search(v.kn):
+            warn("prompts.yaml", f"'{key}'.kn uses jargon (ಸೀಡ…/ಮ್ಯಾಪ…/seed/mapper); use plain Kannada", "prompts")
 
     # every question slot has a prompt q.<id> (hi+en guaranteed by the loader)
     qids = set(EXTRA_QUESTION_IDS)
@@ -314,6 +367,14 @@ def validate(kn: Knowledge, scenarios_path: Path | None = None, today: date | No
                 warn("scenarios.yaml", f"cause {cid} has no scenario", "scenarios")
 
     return issues
+
+
+def _check_kn_text(err, where: str, fld: str, text: str, banned: re.Pattern = BANNED_KN) -> None:
+    """Curator-owned Kannada text: no {placeholders} (the engine fills nothing there) and no jargon."""
+    if "{" in text or "}" in text:
+        err(where, f"{fld} contains a {{placeholder}}; the engine fills nothing in this text")
+    if banned.search(text):
+        err(where, f"{fld} uses jargon (ಸೀಡ…/ಮ್ಯಾಪ…/seed/mapper{'/NPCI' if banned is BANNED_KN_CHECK else ''}); use plain Kannada")
 
 
 def knowledge_errors(issues: list[Issue]) -> list[Issue]:

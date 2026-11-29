@@ -55,6 +55,9 @@ PLACEHOLDERS: dict[str, tuple[str, str, int]] = {
 }
 
 VOICE_CONTROL_WORDS = {"dobara": "repeat", "wapas": "back", "shuru se": "restart"}
+# Kannada spoken controls (lexicon.yaml, F19): a spoken control is not an answer turn, so no undo snapshot.
+VOICE_CONTROL_WORDS.update({"ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ": "repeat", "ಇನ್ನೊಮ್ಮೆ": "repeat", "ಹಿಂದೆ": "back",
+                            "ಹಿಂದೆ ಹೋಗಿ": "back", "ಮೊದಲಿನಿಂದ ಶುರು ಮಾಡಿ": "restart"})
 YES_SAY, NO_SAY = "Haan ji, sahi hai", "Nahi, galat hai"
 SLIP_SAY = "Haan, parchi bana dijiye"
 UNKNOWN_SAY = "Pata nahi"

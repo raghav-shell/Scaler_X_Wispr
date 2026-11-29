@@ -308,7 +308,8 @@ def evaluate(slots: Slots, kn, now: datetime, with_overrides: bool = True) -> Ev
 
 def _alt(cause, conf: float) -> Alternative:
     txt = getattr(cause, "check", None) or cause.ask      # counter question; the ask if no check text
-    return Alternative(cause_id=cause.id, confidence=round(conf, 3), check_hi=txt.hi, check_en=txt.en)
+    return Alternative(cause_id=cause.id, confidence=round(conf, 3), check_hi=txt.hi, check_en=txt.en,
+                       check_kn=getattr(txt, "kn", None) or txt.hi)      # Kannada, Hindi fallback (DECISIONS #66)
 
 
 def _shares(ev: Evaluation) -> list[tuple[object, float]]:

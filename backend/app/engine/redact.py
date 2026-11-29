@@ -1,7 +1,8 @@
 """Redaction of sensitive numbers BEFORE any extraction, LLM call, log or storage
 (CLAUDE.md §4, docs/03 §4.1, DECISIONS #40). Pure.
 
-Detected (digits may be ASCII, Devanagari, spaced/hyphenated, or spoken as number words):
+Detected (digits may be ASCII, Devanagari, Kannada, spaced/hyphenated, or spoken as number
+words in Hindi, Kannada or English):
 * 12-digit Aadhaar-like run           → ``[REDACTED_LAST4:dddd]``
 * 9–18 (or longer) digit account-like  → ``[REDACTED_LAST4:dddd]``
 * 10-digit Indian mobile (starts 6–9, optional 91 / 0 prefix) → ``[REDACTED_MOBILE]``
@@ -19,10 +20,11 @@ from .numbers import digit_string
 
 MARKER_RE = re.compile(r"\[REDACTED[^\]]*\]")
 
-_TOKEN = re.compile(r"[0-9]+|[A-Za-zऀ-ॣ॰-ॿ]+")
+_TOKEN = re.compile(r"[0-9]+|[A-Za-zऀ-ॣ॰-ॿಀ-೿]+")   # Latin, Devanagari, Kannada (F19)
 _SEP = re.compile(r"[\s\-.,/–]*")
 _OTP_WORDS = {normalize(w) for w in (
     "otp", "pin", "password", "passcode", "mpin", "cvv", "ओटीपी", "पिन", "पासवर्ड", "एमपिन",
+    "ಒಟಿಪಿ", "ಓಟಿಪಿ", "ಪಿನ್", "ಪಾಸ್‌ವರ್ಡ್", "ಪಾಸ್ವರ್ಡ್", "ಎಂಪಿನ್",
 )}
 _MAX_GAP_WORDS = 4  # OTP keyword … up to 4 words … digits
 

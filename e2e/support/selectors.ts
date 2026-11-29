@@ -31,6 +31,15 @@ export const sel = {
   thinking: '[data-testid="thinking"]',
 };
 
+/**
+ * Prefer the data-action hook (interface-engineer, DECISIONS #71: saved, providers, escalation,
+ * outcome_yes/outcome_no/outcome_not_visited, restart_confirm_yes); fall back to the old text/role
+ * locator until the hook ships. Once every hook is live, drop the fallbacks.
+ */
+export function actionOr(page: Page, action: string, fallback: Locator): Locator {
+  return page.locator(`[data-action="${action}"]`).or(fallback).first();
+}
+
 export async function currentScreen(page: Page): Promise<string | null> {
   const loc = page.locator(sel.screen).first();
   if ((await loc.count()) === 0) return null;

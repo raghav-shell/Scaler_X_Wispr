@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { brand } from "../brand";
+import { brandName } from "../brand";
 import { useLang } from "../i18n";
 import { useApp } from "../conversation/AppContext";
 import { ControlsBar } from "./ControlsBar";
@@ -15,7 +15,7 @@ export function ScreenShell({ children, header }: { children: ReactNode; header?
     <div data-screen={conv.response?.screen ?? "home"} className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <header className="flex min-h-14 items-center justify-between gap-2 px-4 pt-3">
         <span className="min-w-0 truncate text-xl font-bold text-brand">
-          {lang === "hi" ? brand.productNameHi : brand.productName}
+          {brandName(lang)}
         </span>
         <VoicePill />
       </header>

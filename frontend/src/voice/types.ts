@@ -4,6 +4,9 @@ import type { components } from "../api/types.gen";
 
 export type Prompt = components["schemas"]["Prompt"];
 
+/** Session/voice language (contracts.Lang, DECISIONS #66). */
+export type VoiceLang = "hi" | "en" | "kn";
+
 export type VoiceState = "idle" | "speaking" | "listening" | "processing";
 export type InputMode = "webspeech" | "recorder" | "tiles-only";
 
@@ -11,6 +14,8 @@ export interface Capabilities {
   recognition: boolean;
   mediaRecorder: boolean;
   hindiVoice: boolean;
+  /** A Kannada speechSynthesis voice really speaks (F19). Android often lacks one. */
+  kannadaVoice?: boolean;
   online: boolean;
   inputMode: InputMode;
 }
@@ -32,8 +37,10 @@ export interface VoiceController {
 }
 
 export interface CreateVoiceControllerOptions {
-  lang: "hi" | "en";
+  lang: VoiceLang;
   demo?: boolean;
+  /** Playback speed multiplier; default 1, or PRACTICE.demoRate (1.5×) when demo is true (DECISIONS #71). */
+  rate?: number;
 }
 
 /** Signature of `createVoiceController` exported from `voice/index.ts`. */
@@ -54,7 +61,7 @@ export interface VoiceControllerExt extends VoiceController {
   /** Capabilities changed (after unlock, after mic denied). */
   onCapabilities(cb: (c: Capabilities) => void): () => void;
   /** Language toggle (अ/A) without losing the audio unlock. */
-  setLang(lang: "hi" | "en"): void;
+  setLang(lang: VoiceLang): void;
   /** Enter/leave demo mode (DemoIn input, no mic) without a second controller. Stops anything in flight. */
   setDemo(on: boolean): void;
   /** Demo mode only: the next listen() "hears" this text. */
@@ -63,5 +70,26 @@ export interface VoiceControllerExt extends VoiceController {
   preload(urls: string[]): Promise<void>;
   /** Which output path the last play() used: clips | tts | synth | text | none. */
   readonly lastOutput: string;
+  /** Speed multiplier for everything this controller speaks (judge demos: 1.5×). Pauses shrink too. */
+  setRate(rate: number): void;
+  readonly rate: number;
+  /**
+   * F25 practice of the counter sentence (the cause's `ask` prompt), slow and phrase by phrase.
+   * - mode "whole": the slow pre-rendered/TTS clip `slowClipUrl` (practice_audio_url) if given,
+   *   else the sentence itself slowly (TTS pace 0.8 / speechSynthesis 0.8 / clips at 0.85).
+   * - mode "phrases": splitPhrases(sentence), each spoken slowly, then a ~1.2 s pause to repeat.
+   *   `only` replays one phrase; `from` starts at a phrase. `onPhrase(i)` fires before each phrase
+   *   and `onPhrase(null)` at the end (also when stopped).
+   * Resolves when done or stopped; never auto-listens. The clerk's English line is a normal play().
+   */
+  playPractice(ask: Prompt, opts?: PracticeOptions): Promise<void>;
   readonly state: VoiceState;
+}
+
+export interface PracticeOptions {
+  mode?: "whole" | "phrases";
+  slowClipUrl?: string | null;
+  from?: number;
+  only?: number;
+  onPhrase?: (index: number | null) => void;
 }

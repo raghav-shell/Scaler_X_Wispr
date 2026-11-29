@@ -12,13 +12,16 @@ import { Providers } from "./screens/Providers";
 import { Saved } from "./screens/Saved";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+// Demo pacing at 1.5x (DECISIONS #71): the caption pause between turns is 1100 ms / 1.5.
+// Speech speed itself is the voice controller's demo mode.
+const DEMO_PAUSE_MS = 730;
 const NO_DEMO: DemoStatus = { running: false, finished: false, scriptId: null, caption: null };
 
 function caption(lang: Lang, turn: DemoTurn, resp: TurnResponse | null): string {
   if (lang === "en" && turn.caption_en) return turn.caption_en;
   if (turn.kind === "tile") {
     const tile = (resp?.options ?? []).find((o) => o.id === turn.tile_id);
-    return `${t(lang, "demo_user_tapped")} ${tile ? pick(lang, tile.label_hi, tile.label_en) : turn.tile_id}`;
+    return `${t(lang, "demo_user_tapped")} ${tile ? pick(lang, tile.label_hi, tile.label_en, tile.label_kn) : turn.tile_id}`;
   }
   if (turn.kind === "control") return `${t(lang, "demo_user_tapped")} ${turn.control}`;
   return `${t(lang, "demo_user_said")} “${turn.text ?? ""}”`;
@@ -67,12 +70,14 @@ export default function App() {
     [ensureUnlocked, voice],
   );
 
-  const toggleLang = useCallback(() => {
-    const next: Lang = convRef.current.lang === "hi" ? "en" : "hi";
-    voice.stop();
-    hub.setLang(next);
-    convRef.current.setLang(next);
-  }, [hub, voice]);
+  const chooseLang = useCallback(
+    (next: Lang) => {
+      voice.stop(); // no unlock here: nothing is spoken before consent (docs/08 S1)
+      hub.setLang(next);
+      convRef.current.setLang(next);
+    },
+    [hub, voice],
+  );
 
   // Browser back button = ⬅ Peeche (docs/08 §6). A guard history entry catches it.
   useEffect(() => {
@@ -99,7 +104,8 @@ export default function App() {
       void hub.unlock(); // the card tap is the user gesture
       hub.setDemo(true);
       const my = ++demoRun.current;
-      const lang = convRef.current.lang;
+      // The script decides its starting language (G1-KN starts in Kannada, DECISIONS #70).
+      const lang: Lang = script.lang ?? convRef.current.lang;
       setDemo({ running: true, finished: false, scriptId: script.id, caption: null });
       setView("flow");
       (async () => {
@@ -117,9 +123,15 @@ export default function App() {
           }
           const turn: DemoTurn = raw.kind === "speech" ? { ...raw, stt_source: raw.stt_source ?? "demo" } : raw;
           setDemo((d) => ({ ...d, caption: caption(convRef.current.lang, turn, resp) }));
-          await sleep(1100);
+          await sleep(DEMO_PAUSE_MS);
           if (my !== demoRun.current) return;
           resp = await convRef.current.send(turn);
+          // A slow or dropped turn (e.g. a cold container) must not end the demo silently:
+          // retry the same turn_id once (idempotent on the server).
+          if (!resp && my === demoRun.current && convRef.current.net.kind !== "ok") {
+            await sleep(1000);
+            resp = await convRef.current.retry();
+          }
         }
         if (my !== demoRun.current) return;
         if (resp) await voice.speakResponse(resp);
@@ -145,7 +157,7 @@ export default function App() {
     void convRef.current.start({ demoScriptId: null });
   }, [hub, voice]);
 
-  const ctx: AppCtx = { conv, voice, hub, view, setView, demo, tapTile, control, toggleLang, startDemo, stopDemo, tryLive };
+  const ctx: AppCtx = { conv, voice, hub, view, setView, demo, tapTile, control, chooseLang, startDemo, stopDemo, tryLive };
 
   return (
     <LangContext.Provider value={conv.lang}>

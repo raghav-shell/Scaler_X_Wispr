@@ -4,6 +4,7 @@ import { getAudioContext, unlockAudioSync } from "./audio";
 import {
   chooseInputMode,
   checkHindiVoiceSync,
+  checkVoiceSync,
   detectInitial,
   fetchProviders,
   isAndroid,
@@ -14,10 +15,21 @@ import {
 } from "./capabilities";
 import { VOICE } from "./config";
 import { DemoIn } from "./DemoIn";
+import { phraseOrder, phrasePauseMs, PRACTICE, splitPhrases } from "./practice";
+import { pickSpokenText } from "./VoiceOut";
 import { nextVoiceState, type VoiceEvent } from "./fsm";
 import { RecorderIn } from "./RecorderIn";
 import { TapIn } from "./TapIn";
-import type { Capabilities, CreateVoiceControllerOptions, Heard, Prompt, VoiceControllerExt, VoiceState } from "./types";
+import type {
+  Capabilities,
+  CreateVoiceControllerOptions,
+  Heard,
+  PracticeOptions,
+  Prompt,
+  VoiceControllerExt,
+  VoiceLang,
+  VoiceState,
+} from "./types";
 import { BargeInDetector, rmsOf } from "./vad";
 import { isMicDenied, MicDeniedError, type ListenHooks, type VoiceIn } from "./VoiceIn";
 import { VoiceOut } from "./VoiceOut";
@@ -25,6 +37,7 @@ import { WebSpeechIn } from "./WebSpeechIn";
 
 // Inaudible probe text for the Hindi-voice check (volume 0, never shown): not a UI string.
 const HI_PROBE = "नमस्ते";
+const KN_PROBE = "ನಮಸ್ಕಾರ";
 
 type Listener<T> = (v: T) => void;
 
@@ -48,8 +61,9 @@ class Emitter<T> {
 export class VoiceControllerImpl implements VoiceControllerExt {
   readonly capabilities: Capabilities;
   private _state: VoiceState = "idle";
-  private lang: "hi" | "en";
+  private lang: VoiceLang;
   private demo: boolean;
+  private _rate: number;
   private readonly out = new VoiceOut();
   private readonly webspeech = new WebSpeechIn();
   private readonly recorder = new RecorderIn();
@@ -80,12 +94,14 @@ export class VoiceControllerImpl implements VoiceControllerExt {
   constructor(opts: CreateVoiceControllerOptions) {
     this.lang = opts.lang;
     this.demo = !!opts.demo;
+    this._rate = opts.rate && opts.rate > 0 ? opts.rate : this.demo ? PRACTICE.demoRate : 1;
     const init = detectInitial();
     this.getUserMediaOk = init.getUserMedia;
     this.capabilities = {
       recognition: init.recognition,
       mediaRecorder: init.mediaRecorder,
       hindiVoice: false,
+      kannadaVoice: false,
       online: init.online,
       inputMode: init.inputMode,
     };
@@ -115,13 +131,25 @@ export class VoiceControllerImpl implements VoiceControllerExt {
   unlock(): Promise<void> {
     // Synchronous part first: still inside the user gesture (docs/08 S1).
     const audio = unlockAudioSync();
+    // The session language's voice is probed first, while still inside the gesture.
+    const kannada = this.lang === "kn" ? this.probeKannada() : null;
     const voice = checkHindiVoiceSync(HI_PROBE);
     this.unlocked = true;
     return (async () => {
-      const [, hindi] = await Promise.all([audio, voice, this.providersReady.catch(() => undefined)]);
+      const [, hindi] = await Promise.all([audio, voice, kannada, this.providersReady.catch(() => undefined)]);
       this.out.hindiVoice = hindi;
       this.setCaps({ hindiVoice: hindi });
     })();
+  }
+
+  /** Kannada speechSynthesis check (F19); result lands in out.kannadaVoice + capabilities. */
+  private probeKannada(): Promise<boolean> {
+    const p = checkVoiceSync("kn", KN_PROBE);
+    void p.then((ok) => {
+      this.out.kannadaVoice = ok;
+      if (this.capabilities.kannadaVoice !== ok) this.setCaps({ kannadaVoice: ok });
+    });
+    return p;
   }
 
   async play(prompt: Prompt): Promise<void> {
@@ -130,7 +158,7 @@ export class VoiceControllerImpl implements VoiceControllerExt {
     this.transition("play");
     this.startBargeInMonitor(my);
     try {
-      await this.out.play(prompt, this.lang);
+      await this.out.play(prompt, this.lang, { rate: this._rate });
     } finally {
       this.stopBargeInMonitor();
       if (my === this.gen && this._state === "speaking") this.transition("play_end");
@@ -183,8 +211,10 @@ export class VoiceControllerImpl implements VoiceControllerExt {
     return this.capsEm.on(cb);
   }
 
-  setLang(lang: "hi" | "en"): void {
+  setLang(lang: VoiceLang): void {
     this.lang = lang;
+    // Switched to Kannada after the unlock: check for a real Kannada voice now (sticky activation).
+    if (lang === "kn" && this.unlocked) void this.probeKannada();
   }
 
   setDemo(on: boolean): void {
@@ -196,6 +226,58 @@ export class VoiceControllerImpl implements VoiceControllerExt {
 
   demoSay(text: string): void {
     this.demoIn.say(text);
+  }
+
+  get rate(): number {
+    return this._rate;
+  }
+
+  setRate(rate: number): void {
+    this._rate = rate > 0 ? rate : 1;
+  }
+
+  async playPractice(ask: Prompt, opts: PracticeOptions = {}): Promise<void> {
+    const my = this.begin();
+    const onPhrase = opts.onPhrase ?? (() => undefined);
+    if (!this.unlocked) return;
+    const rate = this._rate;
+    const speakOne = async (p: Prompt, clipsAreSlow: boolean) => {
+      this.transition("play");
+      try {
+        await this.out.play(p, this.lang, { rate, practice: true, clipsAreSlow });
+      } finally {
+        if (my === this.gen && this._state === "speaking") this.transition("play_end");
+      }
+    };
+    if ((opts.mode ?? "whole") === "whole") {
+      if (opts.slowClipUrl) await speakOne({ ...ask, speak: true, audio_sequence: [opts.slowClipUrl] }, true);
+      else await speakOne({ ...ask, speak: true }, false);
+      return;
+    }
+    const { text, speakLang } = pickSpokenText(ask, this.lang);
+    const parts = splitPhrases(text);
+    try {
+      for (const i of phraseOrder(parts.length, { from: opts.from, only: opts.only })) {
+        if (my !== this.gen) return;
+        onPhrase(i);
+        const t = parts[i];
+        // Phrase prompt in the language the sentence is in; no clips (they are whole sentences).
+        const phrase: Prompt = {
+          key: "practice_phrase",
+          speak: true,
+          audio_sequence: [],
+          text_hi: speakLang === "hi" ? t : "",
+          text_en: speakLang === "en" ? t : "",
+          text_kn: speakLang === "kn" ? t : null,
+        };
+        await speakOne(phrase, false);
+        if (my !== this.gen) return;
+        if (!(await this.out.pause(phrasePauseMs(rate)))) return;
+        if (my !== this.gen) return;
+      }
+    } finally {
+      onPhrase(null);
+    }
   }
 
   preload(urls: string[]): Promise<void> {

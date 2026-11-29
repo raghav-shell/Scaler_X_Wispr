@@ -1,5 +1,5 @@
 // One interface for every input channel (docs/03 §6). Only VoiceController calls these.
-import type { Heard } from "./types";
+import type { Heard, VoiceLang } from "./types";
 
 export interface ListenHooks {
   /** RMS level 0..1 for the level meter (synthetic pulses when the channel has no analyser). */
@@ -20,7 +20,7 @@ export interface VoiceIn {
    * Listen for one utterance. Resolves null on silence/no-speech/network/aborted.
    * Rejects with Error("mic_denied") when the microphone is not allowed.
    */
-  listen(lang: "hi" | "en", hooks: ListenHooks): Promise<Heard | null>;
+  listen(lang: VoiceLang, hooks: ListenHooks): Promise<Heard | null>;
   /** Stop listening now; a pending listen() resolves (with what was heard, or null). */
   stop(): void;
 }
@@ -42,6 +42,7 @@ export function isPermissionError(e: unknown): boolean {
   return name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError";
 }
 
-export function langTag(lang: "hi" | "en"): string {
-  return lang === "hi" ? "hi-IN" : "en-IN";
+/** BCP-47 tag for Web Speech / Sarvam. */
+export function langTag(lang: VoiceLang): string {
+  return lang === "kn" ? "kn-IN" : lang === "en" ? "en-IN" : "hi-IN";
 }

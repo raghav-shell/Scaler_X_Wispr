@@ -5,6 +5,14 @@ import { useApp } from "../conversation/AppContext";
 import { pick, useLang, useT } from "../i18n";
 import { BackBar } from "../components/BackBar";
 
+// The judges' picker shows four golden flows (docs/08 §8, DECISIONS #71); G1-KN is added
+// only when the UI is in Kannada. Other scripts stay available to e2e and replay tooling.
+const PICKER = ["G1", "G2", "G3", "G5"];
+export function pickerScripts(all: DemoScriptInfo[], lang: string): DemoScriptInfo[] {
+  const ids = lang === "kn" ? ["G1-KN", ...PICKER] : PICKER;
+  return ids.map((id) => all.find((s) => s.id === id)).filter((s): s is DemoScriptInfo => !!s);
+}
+
 /** Judges' demo picker (docs/08 §8): scripted turns through the real /api/turn and UI. */
 export function DemoPicker() {
   const { startDemo } = useApp();
@@ -24,7 +32,8 @@ export function DemoPicker() {
     return () => ctrl.abort();
   }, []);
 
-  const anyMisheard = (scripts ?? []).some((s) => (s.turns_misheard ?? []).length > 0);
+  const shown = scripts ? pickerScripts(scripts, lang) : null;
+  const anyMisheard = (shown ?? []).some((s) => (s.turns_misheard ?? []).length > 0);
 
   return (
     <div data-screen="demo_picker" className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
@@ -44,7 +53,7 @@ export function DemoPicker() {
         {failed && <p className="text-xl font-bold">{t("demo_load_failed")}</p>}
         {!scripts && !failed && <p className="text-xl">{t("app_loading")}</p>}
         <ul className="flex flex-col gap-3">
-          {(scripts ?? []).map((s) => (
+          {(shown ?? []).map((s) => (
             <li key={s.id}>
               <button
                 type="button"
@@ -55,7 +64,7 @@ export function DemoPicker() {
                 className="flex w-full min-w-0 flex-col gap-1 rounded-2xl border-2 border-brand/40 bg-white p-4 text-left shadow-sm disabled:opacity-60"
               >
                 <span className="flex items-center gap-2 text-xl font-bold text-brand">
-                  <Clapperboard size={26} aria-hidden="true" /> {s.id} · {pick(lang, s.title_hi, s.title_en)}
+                  <Clapperboard size={26} aria-hidden="true" /> {s.id} · {pick(lang, s.title_hi, s.title_en, s.title_kn)}
                 </span>
                 <span lang="en" className="text-xl">{s.description_en}</span>
                 <span className="text-xl text-ink/75 break-all">{t("demo_expected", { cause: s.expected_cause_id })}</span>

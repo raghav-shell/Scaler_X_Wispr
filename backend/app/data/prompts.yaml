@@ -16,405 +16,493 @@
 greet:
   hi: "नमस्ते! मैं {productNameHi} हूँ। सरकारी पैसा रुक गया है? अपनी परेशानी बोलिए।"
   en: "Namaste! I am {productName}. Has your government money stopped? Tell me your problem."
+  kn: "ನಮಸ್ಕಾರ! ನಾನು {productName}. ಸರ್ಕಾರಿ ಹಣ ನಿಂತಿದೆಯೇ? ನಿಮ್ಮ ತೊಂದರೆ ಹೇಳಿ."
 consent:
   hi: "मैं आपकी बात सुनकर मदद करूँगी। पूरा आधार या बैंक नंबर मत बोलिए। शुरू करें?"
   en: "I will listen and help you. Please do not say your full Aadhaar or bank number. Shall we start?"
+  kn: "ನಿಮ್ಮ ಮಾತು ಕೇಳಿ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಪೂರ್ತಿ ಆಧಾರ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ಸಂಖ್ಯೆ ಹೇಳಬೇಡಿ. ಶುರು ಮಾಡೋಣವೇ?"
 consent_yes:
   hi: "हाँ, शुरू करें"
   en: "Yes, start"
+  kn: "ಹೌದು, ಶುರು ಮಾಡಿ"
 consent_no:
   hi: "नहीं"
   en: "No"
+  kn: "ಬೇಡ"
 consent_yes_spoken:
   hi: "मैं आपकी बात सुनकर मदद करूँगी। पूरा आधार या बैंक नंबर मत बोलिए।"
   en: "I will listen and help you. Please do not say your full Aadhaar or bank number."
+  kn: "ನಿಮ್ಮ ಮಾತು ಕೇಳಿ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಪೂರ್ತಿ ಆಧಾರ್ ಅಥವಾ ಬ್ಯಾಂಕ್ ಸಂಖ್ಯೆ ಹೇಳಬೇಡಿ."
 exit:
   hi: "कोई बात नहीं। धन्यवाद! जब चाहें, फिर आइए।"
   en: "No problem. Thank you! Come back whenever you want."
+  kn: "ಪರವಾಗಿಲ್ಲ. ಧನ್ಯವಾದ! ಯಾವಾಗ ಬೇಕಾದರೂ ಮತ್ತೆ ಬನ್ನಿ."
 mic_explain:
   hi: "अब फ़ोन आपसे माइक की इजाज़त माँगेगा। 'Allow' दबाइए।"
   en: "Your phone will now ask for microphone permission. Please tap 'Allow'."
+  kn: "ಈಗ ಫೋನ್ ಮೈಕ್ ಅನುಮತಿ ಕೇಳುತ್ತದೆ. 'Allow' ಒತ್ತಿ."
 mic_denied:
   hi: "कोई बात नहीं, तस्वीर दबाकर भी जवाब दे सकते हैं।"
   en: "No problem, you can also answer by tapping the pictures."
+  kn: "ಪರವಾಗಿಲ್ಲ, ಚಿತ್ರ ಒತ್ತಿಯೂ ಉತ್ತರ ಕೊಡಬಹುದು."
 no_speech_support:
   hi: "इस ब्राउज़र में आवाज़ नहीं चलती। तस्वीर दबाकर जवाब दीजिए।"
   en: "Voice does not work in this browser. Please answer by tapping the pictures. Voice works in Chrome."
+  kn: "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ. ಚಿತ್ರ ಒತ್ತಿ ಉತ್ತರ ಕೊಡಿ."
 tell:
   hi: "सरकारी पैसा रुक गया है? अपनी परेशानी बोलिए।"
   en: "Has your government money stopped? Tell me your problem."
+  kn: "ಸರ್ಕಾರಿ ಹಣ ನಿಂತಿದೆಯೇ? ನಿಮ್ಮ ತೊಂದರೆ ಹೇಳಿ."
 example_story:
   hi: "जैसे: 'मेरी पेंशन तीन महीने से नहीं आई'"
   en: "For example: 'My pension has not come for three months'"
+  kn: "ಉದಾಹರಣೆ: 'ನನ್ನ ಪಿಂಚಣಿ ಮೂರು ತಿಂಗಳಿಂದ ಬಂದಿಲ್ಲ'"
 ask_scheme:
   hi: "कौन-सा सरकारी पैसा रुका है? नीचे तस्वीर दबाइए या बोलिए।"
   en: "Which government money has stopped? Tap a picture below or say it."
+  kn: "ಯಾವ ಸರ್ಕಾರಿ ಹಣ ನಿಂತಿದೆ? ಕೆಳಗಿನ ಚಿತ್ರ ಒತ್ತಿ ಅಥವಾ ಹೇಳಿ."
 ask_symptom:
   hi: "क्या हुआ है? नीचे तस्वीर दबाइए या बोलिए।"
   en: "What has happened? Tap a picture below or say it."
+  kn: "ಏನಾಗಿದೆ? ಕೆಳಗಿನ ಚಿತ್ರ ಒತ್ತಿ ಅಥವಾ ಹೇಳಿ."
 ask_since:
   hi: "कितने महीने से दिक्कत है?"
   en: "Since how many months has this been a problem?"
+  kn: "ಎಷ್ಟು ತಿಂಗಳಿಂದ ತೊಂದರೆ ಇದೆ?"
 confirm:
   hi: "{scheme_hi} {since_hi} {tail_hi} सही है?"
   en: "{scheme_en} {tail_en} {since_en}. Is that right?"
+  kn: "{scheme_hi} {since_hi} {tail_hi} ಸರಿಯೇ?"
 confirm_q:
   hi: "सही है?"
   en: "Is that right?"
+  kn: "ಸರಿಯೇ?"
 confirm_what_wrong:
   hi: "क्या गलत है? नीचे दबाइए।"
   en: "What is wrong? Tap below."
+  kn: "ಯಾವುದು ತಪ್ಪು? ಕೆಳಗೆ ಒತ್ತಿ."
 retry_1:
   hi: "माफ़ कीजिए, ठीक से सुनाई नहीं दिया। थोड़ा धीरे बोलिए।"
   en: "Sorry, I could not hear that clearly. Please speak a little slowly."
+  kn: "ಕ್ಷಮಿಸಿ, ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಹೇಳಿ."
 retry_tiles:
   hi: "नीचे तस्वीर दबाइए, या फिर बोलिए।"
   en: "Tap a picture below, or speak again."
+  kn: "ಕೆಳಗಿನ ಚಿತ್ರ ಒತ್ತಿ, ಅಥವಾ ಮತ್ತೆ ಹೇಳಿ."
 sensitive:
   hi: "पूरा नंबर मत बोलिए, सिर्फ़ आखिरी 4 अंक काफ़ी हैं।"
   en: "Please do not say the full number; the last 4 digits are enough."
+  kn: "ಪೂರ್ತಿ ಸಂಖ್ಯೆ ಹೇಳಬೇಡಿ, ಕೊನೆಯ 4 ಅಂಕಿ ಸಾಕು."
 off_topic:
   hi: "मैं सिर्फ़ सरकारी पैसे की मदद करती हूँ।"
   en: "I only help with government payments."
+  kn: "ನಾನು ಸರ್ಕಾರಿ ಹಣದ ವಿಷಯದಲ್ಲಿ ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ."
 out_of_scope:
   hi: "अभी मैं पेंशन, गैस और किसान के पैसे में मदद करती हूँ। दूसरी शिकायत pgportal.gov.in पर लिखिए।"
   en: "Right now I help with pension, gas and PM-KISAN money. For other complaints, use CPGRAMS: pgportal.gov.in."
+  kn: "ಈಗ ನಾನು ಪಿಂಚಣಿ, ಗ್ಯಾಸ್, ಕಿಸಾನ್ ಹಣಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಬೇರೆ ದೂರು pgportal.gov.in ನಲ್ಲಿ ಬರೆಯಿರಿ."
 multi_problem:
   hi: "पहले पहली परेशानी की बात करते हैं, फिर दूसरी की।"
   en: "Let us talk about the first problem now, and the second one after that."
+  kn: "ಮೊದಲು ಮೊದಲ ತೊಂದರೆ ಬಗ್ಗೆ ಮಾತಾಡೋಣ, ನಂತರ ಎರಡನೆಯದು."
 contradiction:
   hi: "आपने पहले कुछ और कहा था। कौन-सा सही है?"
   en: "Earlier you said something different. Which one is right?"
+  kn: "ನೀವು ಮೊದಲು ಬೇರೆ ಹೇಳಿದ್ದಿರಿ. ಯಾವುದು ಸರಿ?"
 status_ask:
   hi: "कोई SMS, पासबुक या स्क्रीन पर कुछ लिखा है? हो तो पढ़कर सुनाइए, वरना 'नहीं' बोलिए।"
   en: "Is anything written in an SMS, the passbook or on a screen? If yes, read it out; otherwise say 'no'."
+  kn: "SMS, ಪಾಸ್‌ಬುಕ್ ಅಥವಾ ಪರದೆಯ ಮೇಲೆ ಏನಾದರೂ ಬರೆದಿದೆಯೇ? ಇದ್ದರೆ ಓದಿ, ಇಲ್ಲದಿದ್ದರೆ 'ಇಲ್ಲ' ಹೇಳಿ."
 status_not_understood:
   hi: "यह संदेश मैं नहीं पहचान पाई। कोई बात नहीं, आगे चलते हैं।"
   en: "I could not recognise that message. No problem, let us continue."
+  kn: "ಈ ಸಂದೇಶ ನನಗೆ ಗುರುತಿಸಲು ಆಗಲಿಲ್ಲ. ಪರವಾಗಿಲ್ಲ, ಮುಂದೆ ಹೋಗೋಣ."
 thinking:
   hi: "एक सेकंड, देख रही हूँ…"
   en: "One second, I am checking…"
+  kn: "ಒಂದು ಕ್ಷಣ, ನೋಡುತ್ತಿದ್ದೇನೆ…"
 explain_intro:
   hi: "मुझे लगता है वजह यह है:"
   en: "I think the reason is this:"
+  kn: "ನನಗೆ ಅನಿಸುವ ಕಾರಣ ಇದು:"
 unsure:
   hi: "मुझे पक्का नहीं पता। यह पर्ची बैंक या CSC पर दिखाइए, वे जाँच देंगे।"
   en: "I am not sure. Show this slip at the bank or CSC; they will check."
+  kn: "ನನಗೆ ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ. ಈ ಚೀಟಿ ಬ್ಯಾಂಕ್ ಅಥವಾ CSC ಯಲ್ಲಿ ತೋರಿಸಿ, ಅವರು ಪರಿಶೀಲಿಸುತ್ತಾರೆ."
 state_side:
   hi: "लगता है यह दिक्कत सरकार की तरफ़ से है, आपकी गलती नहीं। बैंक जाने की ज़रूरत नहीं। शिकायत की चिट्ठी तैयार है।"
   en: "This looks like a problem on the government's side, not your fault. No need to go to the bank. A complaint letter is ready."
+  kn: "ಈ ತೊಂದರೆ ಸರ್ಕಾರದ ಕಡೆಯಿಂದ ಇದೆ, ನಿಮ್ಮ ತಪ್ಪಲ್ಲ. ಬ್ಯಾಂಕಿಗೆ ಹೋಗುವ ಅಗತ್ಯವಿಲ್ಲ. ದೂರಿನ ಪತ್ರ ಸಿದ್ಧವಿದೆ."
 outage_found:
   hi: "आपके राज्य में भुगतान विभाग की तरफ़ से रुका हुआ है। बैंक जाने की ज़रूरत नहीं।"
   en: "Payments in your state are held up on the department's side. No need to go to the bank."
+  kn: "ನಿಮ್ಮ ರಾಜ್ಯದಲ್ಲಿ ಇಲಾಖೆಯ ಕಡೆಯಿಂದ ಪಾವತಿ ನಿಂತಿದೆ. ಬ್ಯಾಂಕಿಗೆ ಹೋಗುವ ಅಗತ್ಯವಿಲ್ಲ."
 explain_ready:
   hi: "समझ आया? पर्ची बना दूँ?"
   en: "Did you understand? Shall I make the slip?"
+  kn: "ಅರ್ಥವಾಯಿತೇ? ಚೀಟಿ ಮಾಡಲೇ?"
 practice_intro:
   hi: "अब धीरे-धीरे सुनिए, काउंटर पर यही बोलना है।"
   en: "Listen slowly now; this is what to say at the counter."
+  kn: "ಈಗ ನಿಧಾನವಾಗಿ ಕೇಳಿ, ಕೌಂಟರ್‌ನಲ್ಲಿ ಇದನ್ನೇ ಹೇಳಬೇಕು."
 form_ready:
   hi: "बैंक का फ़ॉर्म भी तैयार है। आधार नंबर हाथ से भरिए।"
   en: "The bank form is also ready. Write the Aadhaar number by hand."
+  kn: "ಬ್ಯಾಂಕ್ ಫಾರ್ಮ್ ಕೂಡ ಸಿದ್ಧವಿದೆ. ಆಧಾರ್ ಸಂಖ್ಯೆಯನ್ನು ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ."
 slip_ready:
   hi: "आपकी पर्ची तैयार है। इसे बैंक में दिखाइए। क्या और कोई दिक्कत है?"
   en: "Your slip is ready. Show it at the bank. Is there any other problem?"
+  kn: "ನಿಮ್ಮ ಚೀಟಿ ಸಿದ್ಧವಿದೆ. ಇದನ್ನು ಬ್ಯಾಂಕಿನಲ್ಲಿ ತೋರಿಸಿ. ಬೇರೆ ಏನಾದರೂ ತೊಂದರೆ ಇದೆಯೇ?"
 slip_saved:
   hi: "पर्ची सेव हो गई।"
   en: "The slip is saved."
+  kn: "ಚೀಟಿ ಉಳಿಸಲಾಗಿದೆ."
 another_problem:
   hi: "क्या और कोई दिक्कत है?"
   en: "Is there any other problem?"
+  kn: "ಬೇರೆ ಏನಾದರೂ ತೊಂದರೆ ಇದೆಯೇ?"
 another_queued:
   hi: "आपने एक और दिक्कत बताई थी। अब उसकी बात करें?"
   en: "You mentioned another problem. Shall we talk about it now?"
+  kn: "ನೀವು ಇನ್ನೊಂದು ತೊಂದರೆ ಹೇಳಿದ್ದಿರಿ. ಈಗ ಅದರ ಬಗ್ಗೆ ಮಾತಾಡೋಣವೇ?"
 tell_queued:
   hi: "अब दूसरी परेशानी के बारे में बोलिए।"
   en: "Now tell me about the other problem."
+  kn: "ಈಗ ಎರಡನೇ ತೊಂದರೆ ಬಗ್ಗೆ ಹೇಳಿ."
 done_followup:
   hi: "अगर 15 दिन में काम न हो, तो वापस आइए। मैं शिकायत की चिट्ठी बना दूँगी।"
   en: "If it is not fixed in 15 days, come back. I will make a complaint letter."
+  kn: "15 ದಿನದಲ್ಲಿ ಕೆಲಸ ಆಗದಿದ್ದರೆ, ಮತ್ತೆ ಬನ್ನಿ. ನಾನು ದೂರಿನ ಪತ್ರ ಮಾಡಿಕೊಡುತ್ತೇನೆ."
 did_it_work:
   hi: "क्या काम हुआ?"
   en: "Did it work?"
+  kn: "ಕೆಲಸ ಆಯಿತೇ?"
 did_it_work_yes:
   hi: "बहुत अच्छा!"
   en: "Very good!"
+  kn: "ತುಂಬಾ ಒಳ್ಳೆಯದು!"
 did_it_work_no:
   hi: "माफ़ कीजिए। यह शिकायत की चिट्ठी ले जाइए।"
   en: "I am sorry. Take this complaint letter."
+  kn: "ಕ್ಷಮಿಸಿ. ಈ ದೂರಿನ ಪತ್ರ ತೆಗೆದುಕೊಂಡು ಹೋಗಿ."
 did_it_work_not_visited:
   hi: "कोई बात नहीं। कहाँ जाना है और क्या बोलना है, फिर सुनिए।"
   en: "No problem. Listen again to where to go and what to say."
+  kn: "ಪರವಾಗಿಲ್ಲ. ಎಲ್ಲಿಗೆ ಹೋಗಬೇಕು, ಏನು ಹೇಳಬೇಕು, ಮತ್ತೆ ಕೇಳಿ."
 repeat_hint:
   hi: "फिर से सुनने के लिए 'दोबारा' बोलिए।"
   en: "Say 'dobara' to hear it again."
+  kn: "ಮತ್ತೆ ಕೇಳಲು 'ಮತ್ತೊಮ್ಮೆ' ಎಂದು ಹೇಳಿ."
 back_hint:
   hi: "पिछला जवाब बदलने के लिए 'वापस' बोलिए।"
   en: "Say 'wapas' to change your last answer."
+  kn: "ಹಿಂದಿನ ಉತ್ತರ ಬದಲಿಸಲು 'ಹಿಂದೆ' ಎಂದು ಹೇಳಿ."
 restart_confirm:
   hi: "ठीक है, नए सिरे से शुरू करते हैं। अपनी परेशानी बोलिए।"
   en: "All right, let us start again. Tell me your problem."
+  kn: "ಸರಿ, ಹೊಸದಾಗಿ ಶುರು ಮಾಡೋಣ. ನಿಮ್ಮ ತೊಂದರೆ ಹೇಳಿ."
 lang_switched:
   hi: "ठीक है, अब हिंदी में।"
   en: "All right, English from now on."
+  kn: "ಸರಿ, ಈಗ ಕನ್ನಡದಲ್ಲಿ."
 helper_on:
   hi: "ठीक है, आप किसी और की मदद कर रहे हैं।"
   en: "All right, you are helping someone else."
+  kn: "ಸರಿ, ನೀವು ಬೇರೆಯವರಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದೀರಿ."
 helper_off:
   hi: "ठीक है, अब सीधे आपसे बात करती हूँ।"
   en: "All right, I will now talk to you directly."
+  kn: "ಸರಿ, ಈಗ ನಿಮ್ಮ ಜೊತೆ ನೇರವಾಗಿ ಮಾತಾಡುತ್ತೇನೆ."
 nothing_to_undo:
   hi: "इससे पीछे नहीं जा सकते।"
   en: "There is nothing earlier to go back to."
+  kn: "ಇದಕ್ಕಿಂತ ಹಿಂದೆ ಹೋಗಲು ಆಗುವುದಿಲ್ಲ."
 network_lost:
   hi: "इंटरनेट रुक गया है। दोबारा कोशिश कर रही हूँ…"
   en: "The internet has stopped. I am trying again…"
+  kn: "ಇಂಟರ್ನೆಟ್ ನಿಂತಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದೇನೆ…"
 network_retry:
   hi: "इंटरनेट नहीं चल रहा। 'फिर कोशिश करें' दबाइए।"
   en: "The internet is not working. Tap 'Try again'."
+  kn: "ಇಂಟರ್ನೆಟ್ ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ' ಒತ್ತಿ."
 session_lost:
   hi: "माफ़ कीजिए, बात फिर से जोड़ रही हूँ।"
   en: "Sorry, I am reconnecting the conversation."
+  kn: "ಕ್ಷಮಿಸಿ, ಮಾತುಕತೆಯನ್ನು ಮತ್ತೆ ಜೋಡಿಸುತ್ತಿದ್ದೇನೆ."
 rate_limited:
   hi: "बहुत जल्दी-जल्दी हो रहा है। थोड़ा रुककर बोलिए।"
   en: "That was too fast. Please wait a moment and try again."
+  kn: "ತುಂಬಾ ಬೇಗ ಆಗುತ್ತಿದೆ. ಸ್ವಲ್ಪ ನಿಂತು ಹೇಳಿ."
 internal_error:
   hi: "माफ़ कीजिए, कुछ गड़बड़ हुई। फिर से कोशिश कीजिए।"
   en: "Sorry, something went wrong. Please try again."
+  kn: "ಕ್ಷಮಿಸಿ, ಏನೋ ತಪ್ಪಾಯಿತು. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 noise:
   hi: "फ़ोन मुँह के पास लाइए।"
   en: "Please bring the phone closer to your mouth."
+  kn: "ಫೋನ್ ಅನ್ನು ಬಾಯಿಯ ಹತ್ತಿರ ತನ್ನಿ."
 noise_hint:
   hi: "फ़ोन मुँह के पास लाइए।"
   en: "Please bring the phone closer to your mouth."
+  kn: "ಫೋನ್ ಅನ್ನು ಬಾಯಿಯ ಹತ್ತಿರ ತನ್ನಿ."
 silence:
   hi: "माइक दबाइए और बोलिए, या तस्वीर दबाइए।"
   en: "Tap the mic and speak, or tap a picture."
+  kn: "ಮೈಕ್ ಒತ್ತಿ ಮಾತಾಡಿ, ಅಥವಾ ಚಿತ್ರ ಒತ್ತಿ."
 done:
   hi: "धन्यवाद! नया शुरू करने के लिए नीचे दबाइए।"
   en: "Thank you! Tap below to start again."
+  kn: "ಧನ್ಯವಾದ! ಹೊಸದಾಗಿ ಶುರು ಮಾಡಲು ಕೆಳಗೆ ಒತ್ತಿ."
 footer_unverified:
   hi: "कृपया काउंटर पर पुष्टि करें"
   en: "Please confirm at the counter"
+  kn: "ದಯವಿಟ್ಟು ಕೌಂಟರ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ"
 
 # ── read-back of an unsure hard-override fact (DECISIONS #62): check.<slot> ──
 check:
   others_affected:
     hi: "आपने कहा कि गाँव में सबका पैसा रुका है। सही है?"
     en: "You said everyone's money in the village has stopped. Is that right?"
+    kn: "ಊರಿನಲ್ಲಿ ಎಲ್ಲರ ಹಣ ನಿಂತಿದೆ ಎಂದು ಹೇಳಿದಿರಿ. ಸರಿಯೇ?"
   marked_dead_or_moved:
     hi: "आपने कहा कि रिकॉर्ड में आपको मृत या बाहर गया लिखा है। सही है?"
     en: "You said the record shows you as dead or moved away. Is that right?"
+    kn: "ದಾಖಲೆಯಲ್ಲಿ ನಿಮ್ಮನ್ನು ಮೃತ ಅಥವಾ ಊರು ಬಿಟ್ಟವರು ಎಂದು ಬರೆದಿದೆ ಎಂದಿರಿ. ಸರಿಯೇ?"
   status:
     hi: "क्या संदेश में यह लिखा है:"
     en: "Does the message say:"
+    kn: "ಸಂದೇಶದಲ್ಲಿ ಇದು ಬರೆದಿದೆಯೇ:"
 
 # ── clarifying questions (docs/02 §7.3): q.<question_id> ──
 q:
   symptom:
     hi: "पैसा पहले आता था और अब बंद है, या कभी नहीं आया?"
     en: "Did the money come before and then stop, or has it never come?"
+    kn: "ಹಣ ಮೊದಲು ಬರುತ್ತಿತ್ತು, ಈಗ ನಿಂತಿದೆಯೇ? ಅಥವಾ ಒಮ್ಮೆಯೂ ಬಂದಿಲ್ಲವೇ?"
   credited_cant_withdraw:
     hi: "पासबुक में पैसा आया दिखता है, पर निकाल नहीं पा रहे?"
     en: "Does the passbook show the money, but you cannot withdraw it?"
+    kn: "ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಹಣ ಬಂದಿದೆ, ಆದರೆ ತೆಗೆಯಲು ಆಗುತ್ತಿಲ್ಲವೇ?"
   life_cert_done:
     hi: "इस साल जीवित होने का प्रमाण (सत्यापन) करवाया?"
     en: "Did you give this year's life certificate (annual verification)?"
+    kn: "ಈ ವರ್ಷದ ಜೀವನ ಪ್ರಮಾಣ ಪತ್ರ ಕೊಟ್ಟಿದ್ದೀರಾ?"
   biometric_failed:
     hi: "अंगूठा या चेहरा स्कैन करते समय फेल हुआ था?"
     en: "Did the fingerprint or face scan fail?"
+    kn: "ಹೆಬ್ಬೆಟ್ಟು ಅಥವಾ ಮುಖ ಸ್ಕ್ಯಾನ್ ಮಾಡುವಾಗ ಫೇಲ್ ಆಯಿತೇ?"
   marked_dead_or_moved:
     hi: "क्या रिकॉर्ड में आपको मृत या बाहर गया लिखा है?"
     en: "Did anyone say the record shows you as dead or moved away?"
+    kn: "ದಾಖಲೆಯಲ್ಲಿ ನಿಮ್ಮನ್ನು ಮೃತ ಅಥವಾ ಊರು ಬಿಟ್ಟವರು ಎಂದು ಬರೆದಿದೆಯೇ?"
   others_affected:
     hi: "क्या गाँव में बाकी लोगों का पैसा भी रुका है?"
     en: "Has the money of other people in the village also stopped?"
+    kn: "ಊರಿನಲ್ಲಿ ಬೇರೆಯವರ ಹಣವೂ ನಿಂತಿದೆಯೇ?"
   bank_said:
     hi: "बैंक या CSC वाले ने क्या बताया था?"
     en: "What did the bank or CSC person tell you?"
+    kn: "ಬ್ಯಾಂಕ್ ಅಥವಾ CSC ಯವರು ಏನು ಹೇಳಿದರು?"
   name_mismatch:
     hi: "आधार और पासबुक में नाम या जन्म तिथि अलग है?"
     en: "Is the name or date of birth different in Aadhaar and the passbook?"
+    kn: "ಆಧಾರ್ ಮತ್ತು ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಹೆಸರು ಅಥವಾ ಜನ್ಮ ದಿನಾಂಕ ಬೇರೆ ಇದೆಯೇ?"
   account_changed:
     hi: "क्या आपने नया बैंक खाता खुलवाया, या पैसा दूसरे खाते में मँगवाया?"
     en: "Did you open a new bank account, or ask for the money in another account?"
+    kn: "ಹೊಸ ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆದಿರಾ, ಅಥವಾ ಹಣ ಬೇರೆ ಖಾತೆಗೆ ಕೇಳಿದಿರಾ?"
   account_closed:
     hi: "क्या पुराना खाता बंद हुआ, या आपका बैंक दूसरे बैंक में मिला?"
     en: "Was the old account closed, or did your bank merge into another bank?"
+    kn: "ಹಳೆಯ ಖಾತೆ ಮುಚ್ಚಿದೆಯೇ, ಅಥವಾ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಬೇರೆ ಬ್ಯಾಂಕಿನಲ್ಲಿ ವಿಲೀನವಾಯಿತೇ?"
   lpg_auth_done:
     hi: "गैस कनेक्शन के लिए अंगूठे या चेहरे से आधार पहचान करवाई है?"
     en: "Have you done Aadhaar fingerprint or face authentication for the gas connection?"
+    kn: "ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಹೆಬ್ಬೆಟ್ಟು ಅಥವಾ ಮುಖದಿಂದ ಆಧಾರ್ ದೃಢೀಕರಣ ಮಾಡಿಸಿದ್ದೀರಾ?"
   lpg_symptom:
     hi: "सिलेंडर पूरे दाम पर मिल रहा है, या सब्सिडी नहीं आ रही?"
     en: "Is the cylinder at full price, is the subsidy missing, or is booking blocked?"
+    kn: "ಸಿಲಿಂಡರ್ ಪೂರ್ತಿ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆಯೇ, ಅಥವಾ ಸಬ್ಸಿಡಿ ಬರುತ್ತಿಲ್ಲವೇ?"
   mobile_linked:
     hi: "आधार से जुड़ा मोबाइल नंबर चालू है?"
     en: "Is the mobile number linked to Aadhaar still working?"
+    kn: "ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಚಾಲ್ತಿಯಲ್ಲಿದೆಯೇ?"
   ekyc_done:
     hi: "पीएम-किसान का ई-केवाईसी करवाया है?"
     en: "Have you done the PM-KISAN eKYC?"
+    kn: "ಪಿಎಂ-ಕಿಸಾನ್ ಇ-ಕೆವೈಸಿ ಮಾಡಿಸಿದ್ದೀರಾ?"
   land_seeded:
     hi: "क्या ज़मीन का रिकॉर्ड पीएम-किसान से जुड़ा है?"
     en: "Is your land record linked to PM-KISAN (land seeding)?"
+    kn: "ನಿಮ್ಮ ಜಮೀನಿನ ದಾಖಲೆ ಪಿಎಂ-ಕಿಸಾನ್‌ಗೆ ಜೋಡಣೆಯಾಗಿದೆಯೇ?"
 
 # ── third-person variants for helper mode (docs/08 §7): helper.<key> ──
 helper:
   greet:
     hi: "नमस्ते! मैं {productNameHi} हूँ। जिनकी मदद कर रहे हैं, उनकी परेशानी बोलिए।"
     en: "Namaste! I am {productName}. Tell me the problem of the person you are helping."
+    kn: "ನಮಸ್ಕಾರ! ನಾನು {productName}. ನೀವು ಸಹಾಯ ಮಾಡುತ್ತಿರುವವರ ತೊಂದರೆ ಹೇಳಿ."
   tell:
     hi: "जिनकी मदद कर रहे हैं, उनकी परेशानी बोलिए या लिखिए।"
     en: "Tell or type the problem of the person you are helping."
+    kn: "ನೀವು ಸಹಾಯ ಮಾಡುತ್ತಿರುವವರ ತೊಂದರೆ ಹೇಳಿ ಅಥವಾ ಬರೆಯಿರಿ."
   check:
     marked_dead_or_moved:
       hi: "आपने कहा कि रिकॉर्ड में उन्हें मृत या बाहर गया लिखा है। सही है?"
       en: "You said the record shows them as dead or moved away. Is that right?"
+      kn: "ದಾಖಲೆಯಲ್ಲಿ ಅವರನ್ನು ಮೃತ ಅಥವಾ ಊರು ಬಿಟ್ಟವರು ಎಂದು ಬರೆದಿದೆ ಎಂದಿರಿ. ಸರಿಯೇ?"
   status_ask:
     hi: "स्टेटस स्क्रीन, SMS या पासबुक पर क्या लिखा है? पढ़कर सुनाइए या लिखिए।"
     en: "What does the status screen, SMS or passbook say? Read it out or type it."
+    kn: "ಸ್ಟೇಟಸ್ ಪರದೆ, SMS ಅಥವಾ ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಏನು ಬರೆದಿದೆ? ಓದಿ ಅಥವಾ ಬರೆಯಿರಿ."
   q:
     life_cert_done:
       hi: "क्या उन्होंने इस साल जीवित होने का प्रमाण करवाया?"
       en: "Did they give this year's life certificate (annual verification)?"
+      kn: "ಅವರು ಈ ವರ್ಷದ ಜೀವನ ಪ್ರಮಾಣ ಪತ್ರ ಕೊಟ್ಟಿದ್ದಾರಾ?"
     marked_dead_or_moved:
       hi: "क्या रिकॉर्ड में उन्हें मृत या बाहर गया लिखा है?"
       en: "Did anyone say the record shows them as dead or moved away?"
+      kn: "ದಾಖಲೆಯಲ್ಲಿ ಅವರನ್ನು ಮೃತ ಅಥವಾ ಊರು ಬಿಟ್ಟವರು ಎಂದು ಬರೆದಿದೆಯೇ?"
     account_changed:
       hi: "क्या उन्होंने नया बैंक खाता खुलवाया, या पैसा दूसरे खाते में मँगवाया?"
       en: "Did they open a new bank account, or ask for the money in another account?"
+      kn: "ಅವರು ಹೊಸ ಬ್ಯಾಂಕ್ ಖಾತೆ ತೆರೆದರಾ, ಅಥವಾ ಹಣ ಬೇರೆ ಖಾತೆಗೆ ಕೇಳಿದರಾ?"
     account_closed:
       hi: "क्या उनका पुराना खाता बंद हुआ, या बैंक दूसरे बैंक में मिला?"
       en: "Was their old account closed, or did their bank merge into another bank?"
+      kn: "ಅವರ ಹಳೆಯ ಖಾತೆ ಮುಚ್ಚಿದೆಯೇ, ಅಥವಾ ಬ್ಯಾಂಕ್ ಬೇರೆ ಬ್ಯಾಂಕಿನಲ್ಲಿ ವಿಲೀನವಾಯಿತೇ?"
     name_mismatch:
       hi: "उनके आधार और पासबुक में नाम या जन्म तिथि अलग है?"
       en: "Is their name or date of birth different in Aadhaar and the passbook?"
+      kn: "ಅವರ ಆಧಾರ್ ಮತ್ತು ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಹೆಸರು ಅಥವಾ ಜನ್ಮ ದಿನಾಂಕ ಬೇರೆ ಇದೆಯೇ?"
   frag:
     scheme:
-      pension_oldage: {hi: "उनकी बुढ़ापे की पेंशन", en: "Their old-age pension"}
-      pension_widow: {hi: "उनकी विधवा पेंशन", en: "Their widow pension"}
-      pension_disability: {hi: "उनकी दिव्यांग पेंशन", en: "Their disability pension"}
-      pension_unknown: {hi: "उनकी पेंशन", en: "Their pension"}
-      lpg: {hi: "उनके गैस सिलेंडर की सब्सिडी", en: "Their gas cylinder subsidy"}
-      pm_kisan: {hi: "उनकी पीएम-किसान की किस्त", en: "Their PM-KISAN instalment"}
-      scholarship: {hi: "उनकी स्कॉलरशिप", en: "Their scholarship"}
-      unknown: {hi: "उनका सरकारी पैसा", en: "Their government money"}
+      pension_oldage: {hi: "उनकी बुढ़ापे की पेंशन", en: "Their old-age pension", kn: "ಅವರ ವೃದ್ಧಾಪ್ಯ ವೇತನ"}
+      pension_widow: {hi: "उनकी विधवा पेंशन", en: "Their widow pension", kn: "ಅವರ ವಿಧವಾ ವೇತನ"}
+      pension_disability: {hi: "उनकी दिव्यांग पेंशन", en: "Their disability pension", kn: "ಅವರ ಅಂಗವಿಕಲ ವೇತನ"}
+      pension_unknown: {hi: "उनकी पेंशन", en: "Their pension", kn: "ಅವರ ಪಿಂಚಣಿ"}
+      lpg: {hi: "उनके गैस सिलेंडर की सब्सिडी", en: "Their gas cylinder subsidy", kn: "ಅವರ ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಸಬ್ಸಿಡಿ"}
+      pm_kisan: {hi: "उनकी पीएम-किसान की किस्त", en: "Their PM-KISAN instalment", kn: "ಅವರ ಪಿಎಂ-ಕಿಸಾನ್ ಕಂತು"}
+      scholarship: {hi: "उनकी स्कॉलरशिप", en: "Their scholarship", kn: "ಅವರ ವಿದ್ಯಾರ್ಥಿ ವೇತನ"}
+      unknown: {hi: "उनका सरकारी पैसा", en: "Their government money", kn: "ಅವರ ಸರ್ಕಾರಿ ಹಣ"}
 
 # ── stitched confirm sentence (docs/03 §11): [scheme] [since] [tail] [confirm_q] ──
 frag:
   scheme:
-    pension_oldage: {hi: "आपकी बुढ़ापे की पेंशन", en: "Your old-age pension"}
-    pension_widow: {hi: "आपकी विधवा पेंशन", en: "Your widow pension"}
-    pension_disability: {hi: "आपकी दिव्यांग पेंशन", en: "Your disability pension"}
-    pension_unknown: {hi: "आपकी पेंशन", en: "Your pension"}
-    lpg: {hi: "आपके गैस सिलेंडर की सब्सिडी", en: "Your gas cylinder subsidy"}
-    pm_kisan: {hi: "आपकी पीएम-किसान की किस्त", en: "Your PM-KISAN instalment"}
-    scholarship: {hi: "आपकी स्कॉलरशिप", en: "Your scholarship"}
-    unknown: {hi: "आपका सरकारी पैसा", en: "Your government money"}
+    pension_oldage: {hi: "आपकी बुढ़ापे की पेंशन", en: "Your old-age pension", kn: "ನಿಮ್ಮ ವೃದ್ಧಾಪ್ಯ ವೇತನ"}
+    pension_widow: {hi: "आपकी विधवा पेंशन", en: "Your widow pension", kn: "ನಿಮ್ಮ ವಿಧವಾ ವೇತನ"}
+    pension_disability: {hi: "आपकी दिव्यांग पेंशन", en: "Your disability pension", kn: "ನಿಮ್ಮ ಅಂಗವಿಕಲ ವೇತನ"}
+    pension_unknown: {hi: "आपकी पेंशन", en: "Your pension", kn: "ನಿಮ್ಮ ಪಿಂಚಣಿ"}
+    lpg: {hi: "आपके गैस सिलेंडर की सब्सिडी", en: "Your gas cylinder subsidy", kn: "ನಿಮ್ಮ ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಸಬ್ಸಿಡಿ"}
+    pm_kisan: {hi: "आपकी पीएम-किसान की किस्त", en: "Your PM-KISAN instalment", kn: "ನಿಮ್ಮ ಪಿಎಂ-ಕಿಸಾನ್ ಕಂತು"}
+    scholarship: {hi: "आपकी स्कॉलरशिप", en: "Your scholarship", kn: "ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ವೇತನ"}
+    unknown: {hi: "आपका सरकारी पैसा", en: "Your government money", kn: "ನಿಮ್ಮ ಸರ್ಕಾರಿ ಹಣ"}
   since:
-    "1": {hi: "एक महीने से", en: "for 1 month"}
-    "2": {hi: "दो महीने से", en: "for 2 months"}
-    "3": {hi: "तीन महीने से", en: "for 3 months"}
-    "4": {hi: "चार महीने से", en: "for 4 months"}
-    "5": {hi: "पांच महीने से", en: "for 5 months"}
-    "6": {hi: "छह महीने से", en: "for 6 months"}
-    "7": {hi: "सात महीने से", en: "for 7 months"}
-    "8": {hi: "आठ महीने से", en: "for 8 months"}
-    "9": {hi: "नौ महीने से", en: "for 9 months"}
-    "10": {hi: "दस महीने से", en: "for 10 months"}
-    "11": {hi: "ग्यारह महीने से", en: "for 11 months"}
-    "12": {hi: "एक साल से", en: "for a year"}
-    "13": {hi: "तेरह महीने से", en: "for 13 months"}
-    "14": {hi: "चौदह महीने से", en: "for 14 months"}
-    "15": {hi: "पंद्रह महीने से", en: "for 15 months"}
-    "16": {hi: "सोलह महीने से", en: "for 16 months"}
-    "17": {hi: "सत्रह महीने से", en: "for 17 months"}
-    "18": {hi: "डेढ़ साल से", en: "for a year and a half"}
-    "19": {hi: "उन्नीस महीने से", en: "for 19 months"}
-    "20": {hi: "बीस महीने से", en: "for 20 months"}
-    "21": {hi: "इक्कीस महीने से", en: "for 21 months"}
-    "22": {hi: "बाईस महीने से", en: "for 22 months"}
-    "23": {hi: "तेईस महीने से", en: "for 23 months"}
-    "24": {hi: "दो साल से", en: "for two years"}
-    many: {hi: "कई महीनों से", en: "for many months"}
+    "1": {hi: "एक महीने से", en: "for 1 month", kn: "ಒಂದು ತಿಂಗಳಿಂದ"}
+    "2": {hi: "दो महीने से", en: "for 2 months", kn: "ಎರಡು ತಿಂಗಳಿಂದ"}
+    "3": {hi: "तीन महीने से", en: "for 3 months", kn: "ಮೂರು ತಿಂಗಳಿಂದ"}
+    "4": {hi: "चार महीने से", en: "for 4 months", kn: "ನಾಲ್ಕು ತಿಂಗಳಿಂದ"}
+    "5": {hi: "पांच महीने से", en: "for 5 months", kn: "ಐದು ತಿಂಗಳಿಂದ"}
+    "6": {hi: "छह महीने से", en: "for 6 months", kn: "ಆರು ತಿಂಗಳಿಂದ"}
+    "7": {hi: "सात महीने से", en: "for 7 months", kn: "ಏಳು ತಿಂಗಳಿಂದ"}
+    "8": {hi: "आठ महीने से", en: "for 8 months", kn: "ಎಂಟು ತಿಂಗಳಿಂದ"}
+    "9": {hi: "नौ महीने से", en: "for 9 months", kn: "ಒಂಬತ್ತು ತಿಂಗಳಿಂದ"}
+    "10": {hi: "दस महीने से", en: "for 10 months", kn: "ಹತ್ತು ತಿಂಗಳಿಂದ"}
+    "11": {hi: "ग्यारह महीने से", en: "for 11 months", kn: "ಹನ್ನೊಂದು ತಿಂಗಳಿಂದ"}
+    "12": {hi: "एक साल से", en: "for a year", kn: "ಒಂದು ವರ್ಷದಿಂದ"}
+    "13": {hi: "तेरह महीने से", en: "for 13 months", kn: "ಹದಿಮೂರು ತಿಂಗಳಿಂದ"}
+    "14": {hi: "चौदह महीने से", en: "for 14 months", kn: "ಹದಿನಾಲ್ಕು ತಿಂಗಳಿಂದ"}
+    "15": {hi: "पंद्रह महीने से", en: "for 15 months", kn: "ಹದಿನೈದು ತಿಂಗಳಿಂದ"}
+    "16": {hi: "सोलह महीने से", en: "for 16 months", kn: "ಹದಿನಾರು ತಿಂಗಳಿಂದ"}
+    "17": {hi: "सत्रह महीने से", en: "for 17 months", kn: "ಹದಿನೇಳು ತಿಂಗಳಿಂದ"}
+    "18": {hi: "डेढ़ साल से", en: "for a year and a half", kn: "ಒಂದೂವರೆ ವರ್ಷದಿಂದ"}
+    "19": {hi: "उन्नीस महीने से", en: "for 19 months", kn: "ಹತ್ತೊಂಬತ್ತು ತಿಂಗಳಿಂದ"}
+    "20": {hi: "बीस महीने से", en: "for 20 months", kn: "ಇಪ್ಪತ್ತು ತಿಂಗಳಿಂದ"}
+    "21": {hi: "इक्कीस महीने से", en: "for 21 months", kn: "ಇಪ್ಪತ್ತೊಂದು ತಿಂಗಳಿಂದ"}
+    "22": {hi: "बाईस महीने से", en: "for 22 months", kn: "ಇಪ್ಪತ್ತೆರಡು ತಿಂಗಳಿಂದ"}
+    "23": {hi: "तेईस महीने से", en: "for 23 months", kn: "ಇಪ್ಪತ್ತಮೂರು ತಿಂಗಳಿಂದ"}
+    "24": {hi: "दो साल से", en: "for two years", kn: "ಎರಡು ವರ್ಷದಿಂದ"}
+    many: {hi: "कई महीनों से", en: "for many months", kn: "ಹಲವು ತಿಂಗಳಿಂದ"}
   tail:
-    stopped: {hi: "नहीं आई।", en: "has not come"}
-    never_started: {hi: "एक बार भी नहीं आई।", en: "has never come"}
-    credited_cant_withdraw: {hi: "खाते में आती है, पर निकल नहीं रही।", en: "reaches the account but cannot be withdrawn"}
-    partial: {hi: "पूरी नहीं आई।", en: "has not come in full"}
-    lpg_full_price: {hi: "नहीं मिल रही, पूरा दाम लग रहा है।", en: "is not given and you pay full price"}
-    lpg_subsidy_missing: {hi: "खाते में नहीं आई।", en: "has not reached the account"}
-    lpg_booking_blocked: {hi: "नहीं मिल रही, बुकिंग बंद है।", en: "is not given and booking is blocked"}
-    unknown: {hi: "में दिक्कत है।", en: "has a problem"}
+    stopped: {hi: "नहीं आई।", en: "has not come", kn: "ಬಂದಿಲ್ಲ."}
+    never_started: {hi: "एक बार भी नहीं आई।", en: "has never come", kn: "ಒಮ್ಮೆಯೂ ಬಂದಿಲ್ಲ."}
+    credited_cant_withdraw: {hi: "खाते में आती है, पर निकल नहीं रही।", en: "reaches the account but cannot be withdrawn", kn: "ಖಾತೆಗೆ ಬರುತ್ತದೆ, ಆದರೆ ತೆಗೆಯಲು ಆಗುತ್ತಿಲ್ಲ."}
+    partial: {hi: "पूरी नहीं आई।", en: "has not come in full", kn: "ಪೂರ್ತಿ ಬಂದಿಲ್ಲ."}
+    lpg_full_price: {hi: "नहीं मिल रही, पूरा दाम लग रहा है।", en: "is not given and you pay full price", kn: "ಸಿಗುತ್ತಿಲ್ಲ, ಪೂರ್ತಿ ಬೆಲೆ ಕೊಡುತ್ತಿದ್ದೀರಿ."}
+    lpg_subsidy_missing: {hi: "खाते में नहीं आई।", en: "has not reached the account", kn: "ಖಾತೆಗೆ ಬಂದಿಲ್ಲ."}
+    lpg_booking_blocked: {hi: "नहीं मिल रही, बुकिंग बंद है।", en: "is not given and booking is blocked", kn: "ಸಿಗುತ್ತಿಲ್ಲ, ಬುಕಿಂಗ್ ನಿಂತಿದೆ."}
+    unknown: {hi: "में दिक्कत है।", en: "has a problem", kn: "ಬಗ್ಗೆ ತೊಂದರೆ ಇದೆ."}
 
 # ── tile labels: tile.<tile_id> (short; ≤ 4 words) ──
 tile:
-  "yes": {hi: "हाँ", en: "Yes"}
-  "no": {hi: "नहीं", en: "No"}
-  unknown: {hi: "पता नहीं", en: "Don't know"}
-  confirm_yes: {hi: "हाँ, सही है", en: "Yes, correct"}
-  confirm_no: {hi: "नहीं, गलत है", en: "No, wrong"}
+  "yes": {hi: "हाँ", en: "Yes", kn: "ಹೌದು"}
+  "no": {hi: "नहीं", en: "No", kn: "ಇಲ್ಲ"}
+  unknown: {hi: "पता नहीं", en: "Don't know", kn: "ಗೊತ್ತಿಲ್ಲ"}
+  confirm_yes: {hi: "हाँ, सही है", en: "Yes, correct", kn: "ಹೌದು, ಸರಿ"}
+  confirm_no: {hi: "नहीं, गलत है", en: "No, wrong", kn: "ಇಲ್ಲ, ತಪ್ಪು"}
   scheme:
-    pension: {hi: "पेंशन", en: "Pension"}
-    pension_oldage: {hi: "बुढ़ापा पेंशन", en: "Old-age pension"}
-    pension_widow: {hi: "विधवा पेंशन", en: "Widow pension"}
-    pension_disability: {hi: "दिव्यांग पेंशन", en: "Disability pension"}
-    lpg: {hi: "गैस सिलेंडर", en: "Gas cylinder"}
-    pm_kisan: {hi: "किसान का पैसा", en: "PM-KISAN money"}
-    scholarship: {hi: "स्कॉलरशिप", en: "Scholarship"}
-    other: {hi: "कुछ और", en: "Something else"}
+    pension: {hi: "पेंशन", en: "Pension", kn: "ಪಿಂಚಣಿ"}
+    pension_oldage: {hi: "बुढ़ापा पेंशन", en: "Old-age pension", kn: "ವೃದ್ಧಾಪ್ಯ ವೇತನ"}
+    pension_widow: {hi: "विधवा पेंशन", en: "Widow pension", kn: "ವಿಧವಾ ವೇತನ"}
+    pension_disability: {hi: "दिव्यांग पेंशन", en: "Disability pension", kn: "ಅಂಗವಿಕಲ ವೇತನ"}
+    lpg: {hi: "गैस सिलेंडर", en: "Gas cylinder", kn: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್"}
+    pm_kisan: {hi: "किसान का पैसा", en: "PM-KISAN money", kn: "ಕಿಸಾನ್ ಹಣ"}
+    scholarship: {hi: "स्कॉलरशिप", en: "Scholarship", kn: "ವಿದ್ಯಾರ್ಥಿ ವೇತನ"}
+    other: {hi: "कुछ और", en: "Something else", kn: "ಬೇರೆ ಏನೋ"}
   symptom:
-    stopped: {hi: "बंद हो गई", en: "It stopped"}
-    never_started: {hi: "कभी नहीं आई", en: "Never came"}
-    credited_cant_withdraw: {hi: "पासबुक में है, निकल नहीं रही", en: "In passbook, can't withdraw"}
-    lpg_full_price: {hi: "पूरा दाम लग रहा", en: "Paying full price"}
-    lpg_subsidy_missing: {hi: "सब्सिडी नहीं आई", en: "Subsidy not received"}
-    lpg_booking_blocked: {hi: "बुकिंग बंद", en: "Booking blocked"}
-    partial: {hi: "पूरी नहीं आई", en: "Came only in part"}
+    stopped: {hi: "बंद हो गई", en: "It stopped", kn: "ನಿಂತಿದೆ"}
+    never_started: {hi: "कभी नहीं आई", en: "Never came", kn: "ಒಮ್ಮೆಯೂ ಬಂದಿಲ್ಲ"}
+    credited_cant_withdraw: {hi: "पासबुक में है, निकल नहीं रही", en: "In passbook, can't withdraw", kn: "ಪಾಸ್‌ಬುಕ್‌ನಲ್ಲಿ ಇದೆ, ತೆಗೆಯಲು ಆಗುತ್ತಿಲ್ಲ"}
+    lpg_full_price: {hi: "पूरा दाम लग रहा", en: "Paying full price", kn: "ಪೂರ್ತಿ ಬೆಲೆ"}
+    lpg_subsidy_missing: {hi: "सब्सिडी नहीं आई", en: "Subsidy not received", kn: "ಸಬ್ಸಿಡಿ ಬಂದಿಲ್ಲ"}
+    lpg_booking_blocked: {hi: "बुकिंग बंद", en: "Booking blocked", kn: "ಬುಕಿಂಗ್ ನಿಂತಿದೆ"}
+    partial: {hi: "पूरी नहीं आई", en: "Came only in part", kn: "ಪೂರ್ತಿ ಬಂದಿಲ್ಲ"}
   fix:
-    scheme: {hi: "योजना गलत", en: "Wrong scheme"}
-    since: {hi: "समय गलत", en: "Wrong time"}
-    all: {hi: "सब गलत", en: "All wrong"}
+    scheme: {hi: "योजना गलत", en: "Wrong scheme", kn: "ಯೋಜನೆ ತಪ್ಪು"}
+    since: {hi: "समय गलत", en: "Wrong time", kn: "ಸಮಯ ತಪ್ಪು"}
+    all: {hi: "सब गलत", en: "All wrong", kn: "ಎಲ್ಲಾ ತಪ್ಪು"}
   since:
-    "1": {hi: "एक महीना", en: "1 month"}
-    "3": {hi: "दो-तीन महीने", en: "2–3 months"}
-    "6": {hi: "छह महीने", en: "6 months"}
-    "12": {hi: "साल भर या ज़्यादा", en: "A year or more"}
+    "1": {hi: "एक महीना", en: "1 month", kn: "ಒಂದು ತಿಂಗಳು"}
+    "3": {hi: "दो-तीन महीने", en: "2–3 months", kn: "ಎರಡು-ಮೂರು ತಿಂಗಳು"}
+    "6": {hi: "छह महीने", en: "6 months", kn: "ಆರು ತಿಂಗಳು"}
+    "12": {hi: "साल भर या ज़्यादा", en: "A year or more", kn: "ಒಂದು ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು"}
   others_affected:
-    "yes": {hi: "हाँ, सबका", en: "Yes, everyone's"}
-    "no": {hi: "सिर्फ़ मेरा", en: "Only mine"}
+    "yes": {hi: "हाँ, सबका", en: "Yes, everyone's", kn: "ಹೌದು, ಎಲ್ಲರದ್ದೂ"}
+    "no": {hi: "सिर्फ़ मेरा", en: "Only mine", kn: "ನನ್ನದು ಮಾತ್ರ"}
   biometric_failed:
-    finger: {hi: "अंगूठा फेल", en: "Fingerprint failed"}
-    face: {hi: "चेहरा फेल", en: "Face scan failed"}
-    both: {hi: "दोनों फेल", en: "Both failed"}
-    "no": {hi: "नहीं", en: "No"}
+    finger: {hi: "अंगूठा फेल", en: "Fingerprint failed", kn: "ಹೆಬ್ಬೆಟ್ಟು ಫೇಲ್"}
+    face: {hi: "चेहरा फेल", en: "Face scan failed", kn: "ಮುಖ ಫೇಲ್"}
+    both: {hi: "दोनों फेल", en: "Both failed", kn: "ಎರಡೂ ಫೇಲ್"}
+    "no": {hi: "नहीं", en: "No", kn: "ಇಲ್ಲ"}
   bank_said:
-    aadhaar: {hi: "आधार जोड़ो", en: "Link Aadhaar"}
-    kyc: {hi: "KYC करवाओ", en: "Do KYC"}
-    closed: {hi: "खाता बंद", en: "Account closed"}
-    name: {hi: "नाम गलत", en: "Name wrong"}
+    aadhaar: {hi: "आधार जोड़ो", en: "Link Aadhaar", kn: "ಆಧಾರ್ ಜೋಡಿಸಿ"}
+    kyc: {hi: "KYC करवाओ", en: "Do KYC", kn: "KYC ಮಾಡಿಸಿ"}
+    closed: {hi: "खाता बंद", en: "Account closed", kn: "ಖಾತೆ ಮುಚ್ಚಿದೆ"}
+    name: {hi: "नाम गलत", en: "Name wrong", kn: "ಹೆಸರು ತಪ್ಪು"}
   lpg_auth_done:
-    "yes": {hi: "हाँ, करवाई", en: "Yes, done"}
-    "no": {hi: "नहीं करवाई", en: "Not done"}
-    tried_failed: {hi: "कोशिश की, फेल हुई", en: "Tried, it failed"}
+    "yes": {hi: "हाँ, करवाई", en: "Yes, done", kn: "ಹೌದು, ಮಾಡಿಸಿದ್ದೇನೆ"}
+    "no": {hi: "नहीं करवाई", en: "Not done", kn: "ಮಾಡಿಸಿಲ್ಲ"}
+    tried_failed: {hi: "कोशिश की, फेल हुई", en: "Tried, it failed", kn: "ಪ್ರಯತ್ನಿಸಿದೆ, ಫೇಲ್ ಆಯಿತು"}
   status:
-    "no": {hi: "नहीं, कुछ लिखा नहीं", en: "No, nothing written"}
-  make_slip: {hi: "पर्ची बनाइए", en: "Make the slip"}
-  replay: {hi: "फिर से सुनिए", en: "Hear again"}
+    "no": {hi: "नहीं, कुछ लिखा नहीं", en: "No, nothing written", kn: "ಇಲ್ಲ, ಏನೂ ಬರೆದಿಲ್ಲ"}
+  make_slip: {hi: "पर्ची बनाइए", en: "Make the slip", kn: "ಚೀಟಿ ಮಾಡಿ"}
+  replay: {hi: "फिर से सुनिए", en: "Hear again", kn: "ಮತ್ತೆ ಕೇಳಿ"}
   another:
-    "yes": {hi: "हाँ, और दिक्कत है", en: "Yes, another problem"}
-    "no": {hi: "नहीं, बस", en: "No, that's all"}
+    "yes": {hi: "हाँ, और दिक्कत है", en: "Yes, another problem", kn: "ಹೌದು, ಇನ್ನೊಂದು ತೊಂದರೆ"}
+    "no": {hi: "नहीं, बस", en: "No, that's all", kn: "ಇಲ್ಲ, ಸಾಕು"}
   oos:
-    tell: {hi: "पेंशन या गैस की बात", en: "Pension or gas problem"}
-    done: {hi: "ठीक है", en: "OK"}
-  restart: {hi: "नया शुरू", en: "Start again"}
+    tell: {hi: "पेंशन या गैस की बात", en: "Pension or gas problem", kn: "ಪಿಂಚಣಿ ಅಥವಾ ಗ್ಯಾಸ್ ವಿಷಯ"}
+    done: {hi: "ठीक है", en: "OK", kn: "ಸರಿ"}
+  restart: {hi: "नया शुरू", en: "Start again", kn: "ಹೊಸದಾಗಿ ಶುರು"}
   state:      # helper-mode state picker (DECISIONS #55); ids = lowercase state names as in outages.yaml
-    odisha: {hi: "ओडिशा", en: "Odisha"}
-    rajasthan: {hi: "राजस्थान", en: "Rajasthan"}
-    uttar_pradesh: {hi: "उत्तर प्रदेश", en: "Uttar Pradesh"}
-    bihar: {hi: "बिहार", en: "Bihar"}
-    madhya_pradesh: {hi: "मध्य प्रदेश", en: "Madhya Pradesh"}
-    jharkhand: {hi: "झारखंड", en: "Jharkhand"}
-    chhattisgarh: {hi: "छत्तीसगढ़", en: "Chhattisgarh"}
-    west_bengal: {hi: "पश्चिम बंगाल", en: "West Bengal"}
-    maharashtra: {hi: "महाराष्ट्र", en: "Maharashtra"}
-    karnataka: {hi: "कर्नाटक", en: "Karnataka"}
+    odisha: {hi: "ओडिशा", en: "Odisha", kn: "ಒಡಿಶಾ"}
+    rajasthan: {hi: "राजस्थान", en: "Rajasthan", kn: "ರಾಜಸ್ಥಾನ"}
+    uttar_pradesh: {hi: "उत्तर प्रदेश", en: "Uttar Pradesh", kn: "ಉತ್ತರ ಪ್ರದೇಶ"}
+    bihar: {hi: "बिहार", en: "Bihar", kn: "ಬಿಹಾರ"}
+    madhya_pradesh: {hi: "मध्य प्रदेश", en: "Madhya Pradesh", kn: "ಮಧ್ಯ ಪ್ರದೇಶ"}
+    jharkhand: {hi: "झारखंड", en: "Jharkhand", kn: "ಜಾರ್ಖಂಡ್"}
+    chhattisgarh: {hi: "छत्तीसगढ़", en: "Chhattisgarh", kn: "ಛತ್ತೀಸ್‌ಗಢ"}
+    west_bengal: {hi: "पश्चिम बंगाल", en: "West Bengal", kn: "ಪಶ್ಚಿಮ ಬಂಗಾಳ"}
+    maharashtra: {hi: "महाराष्ट्र", en: "Maharashtra", kn: "ಮಹಾರಾಷ್ಟ್ರ"}
+    karnataka: {hi: "कर्नाटक", en: "Karnataka", kn: "ಕರ್ನಾಟಕ"}

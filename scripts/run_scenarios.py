@@ -2,7 +2,9 @@
 """Run backend/tests/scenarios.yaml through the engine and report cause accuracy.
 
 OWNER: qa-evaluator. Prints overall + golden cause accuracy, average user turns and every
-failure, and writes docs/submission/scenario_results.md (a deck number). Exits 0 when every
+failure, and writes docs/submission/scenario_results.md (a deck number) plus
+backend/app/data/scenario_results.json (read into Stats.scenario_results for the Providers
+screen, DECISIONS #71; only written for a full run, never with --only). Exits 0 when every
 scenario passes, 1 when any fails, 2 when the engine/knowledge modules are missing (the
 results file is still written, saying so).
 
@@ -12,6 +14,7 @@ results file is still written, saying so).
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,6 +26,7 @@ sys.path.insert(0, str(ROOT / "backend" / "tests"))
 import test_scenarios as ts  # noqa: E402  (runner lives with the suite; one implementation)
 
 OUT = ROOT / "docs" / "submission" / "scenario_results.md"
+OUT_JSON = ROOT / "backend" / "app" / "data" / "scenario_results.json"
 
 
 def pct(n: int, d: int) -> str:
@@ -37,14 +41,16 @@ def avg(xs: list[int]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated scenario ids")
-    ap.add_argument("--no-write", action="store_true", help="don't write docs/submission/scenario_results.md")
+    ap.add_argument("--no-write", action="store_true",
+                    help="don't write docs/submission/scenario_results.md or backend/app/data/scenario_results.json")
     args = ap.parse_args()
 
     scenarios = ts.load_scenarios()
     if args.only:
         keep = set(args.only.split(","))
         scenarios = [s for s in scenarios if s["id"] in keep]
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = datetime.now(timezone.utc)
+    stamp = now.strftime("%Y-%m-%d %H:%M UTC")
 
     if ts.ENGINE_IMPORT_ERROR:
         msg = f"Engine/knowledge not available yet: {ts.ENGINE_IMPORT_ERROR}"
@@ -103,6 +109,16 @@ def main() -> int:
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(f"\nWrote {OUT.relative_to(ROOT)}")
+        if not args.only:  # a partial run must not overwrite the published numbers
+            summary = {
+                "passed": len(passed),
+                "total": len(results),
+                "cause_accuracy": round(len(correct) / len(with_cause), 4) if with_cause else None,
+                "golden_accuracy": round(len(g_correct) / len(golden), 4) if golden else None,
+                "run_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            }
+            OUT_JSON.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+            print(f"Wrote {OUT_JSON.relative_to(ROOT)}")
     return 0 if not fails else 1
 
 

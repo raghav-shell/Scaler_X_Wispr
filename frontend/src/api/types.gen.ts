@@ -158,6 +158,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ocr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ocr */
+        post: operations["ocr_api_ocr_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/outcome": {
         parameters: {
             query?: never;
@@ -309,8 +326,20 @@ export interface components {
              * @description The question to ask at the counter (Hindi)
              */
             check_hi: string;
+            /** Check Kn */
+            check_kn?: string | null;
             /** Confidence */
             confidence: number;
+        };
+        /** Body_ocr_api_ocr_post */
+        Body_ocr_api_ocr_post: {
+            /** File */
+            file: string;
+            /**
+             * Lang
+             * @default hi
+             */
+            lang: string;
         };
         /** Body_stt_api_stt_post */
         Body_stt_api_stt_post: {
@@ -385,10 +414,19 @@ export interface components {
              * @description e.g. "G1"
              */
             id: string;
+            /**
+             * Lang
+             * @description Session language the demo starts in
+             * @default hi
+             * @enum {string}
+             */
+            lang: "hi" | "en" | "kn";
             /** Title En */
             title_en: string;
             /** Title Hi */
             title_hi: string;
+            /** Title Kn */
+            title_kn?: string | null;
             /** Turns */
             turns?: components["schemas"]["DemoTurn"][];
             /**
@@ -482,6 +520,8 @@ export interface components {
             office_en: string;
             /** Office Hi */
             office_hi: string;
+            /** Office Kn */
+            office_kn?: string | null;
             /** Practice Audio Url */
             practice_audio_url?: string | null;
             /** Sources */
@@ -490,6 +530,8 @@ export interface components {
             title_en: string;
             /** Title Hi */
             title_hi: string;
+            /** Title Kn */
+            title_kn?: string | null;
             /**
              * Warnings
              * @description "unverified", "outage:<id>", "low_confidence"
@@ -519,6 +561,8 @@ export interface components {
             label_en: string;
             /** Label Hi */
             label_hi: string;
+            /** Label Kn */
+            label_kn?: string | null;
             /** Verified */
             verified: boolean;
         };
@@ -575,6 +619,11 @@ export interface components {
             text_en: string;
             /** Text Hi */
             text_hi: string;
+            /**
+             * Text Kn
+             * @description Kannada (F19); filled for kn sessions, else may be empty
+             */
+            text_kn?: string | null;
         };
         /**
          * Providers
@@ -665,7 +714,7 @@ export interface components {
              * @default hi
              * @enum {string}
              */
-            lang: "hi" | "en";
+            lang: "hi" | "en" | "kn";
             /**
              * Tester Tag
              * @description From ?tester=T3; never a name
@@ -865,6 +914,13 @@ export interface components {
                 [key: string]: number;
             };
             /**
+             * Scenario Results
+             * @description Last automated scenario run (scripts/run_scenarios.py): passed, total, cause_accuracy, golden_accuracy, run_at
+             */
+            scenario_results?: {
+                [key: string]: number | string;
+            };
+            /**
              * Sessions Completed
              * @default 0
              */
@@ -964,6 +1020,8 @@ export interface components {
             label_en: string;
             /** Label Hi */
             label_hi: string;
+            /** Label Kn */
+            label_kn?: string | null;
         };
         /**
          * TtsRequest
@@ -975,7 +1033,7 @@ export interface components {
              * @default hi
              * @enum {string}
              */
-            lang: "hi" | "en";
+            lang: "hi" | "en" | "kn";
             /**
              * Slow
              * @default false
@@ -1005,6 +1063,11 @@ export interface components {
              * @enum {string}
              */
             kind: "speech" | "tile" | "text" | "status_text" | "control" | "dtmf";
+            /**
+             * Lang Target
+             * @description With control=switch_lang: the language to switch to (else hi↔en toggle)
+             */
+            lang_target?: ("hi" | "en" | "kn") | null;
             /**
              * Seq
              * @description Client counter; older than the session's → 409 stale_turn
@@ -1055,6 +1118,13 @@ export interface components {
             explanation?: components["schemas"]["Explanation"] | null;
             /** Form Url */
             form_url?: string | null;
+            /**
+             * Lang
+             * @description Session language; the client shows text_<lang> first, English second
+             * @default hi
+             * @enum {string}
+             */
+            lang: "hi" | "en" | "kn";
             /**
              * Options
              * @description Tiles for this screen
@@ -1650,6 +1720,75 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Health"];
+                };
+            };
+            /** @description session_not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description stale_turn */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description invalid_request */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description rate_limited */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description internal */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ocr_api_ocr_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_ocr_api_ocr_post"];
+            };
+        };
+        responses: {
+            /** @description SttResult-shaped object; source = OCR provider (e.g. gemini) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
                 };
             };
             /** @description session_not_found */

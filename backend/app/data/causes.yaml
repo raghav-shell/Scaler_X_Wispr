@@ -5,7 +5,7 @@
 # Cause text fields contain no {placeholders}; the engine fills nothing inside them.
 # schema per cause:
 # id, schemes[], title_hi, title_en, explain_hi (spoken, ≤2 sentences), explain_en,
-# office {hi,en}, ask_hi, ask_en, documents[] (ids from DOCS), helplines[] (ids),
+# office {hi,en} + office_kn, ask_hi, ask_en, *_kn (Kannada, F19: title/explain/office/ask/check; optional, unreviewed), documents[] (ids from DOCS), helplines[] (ids),
 # match: {requires: [...], supports: [...], contradicts: [...], status_strings: [...], bank_said_tags: [...]},
 # expects: {slot: value} (for question selection), priority, prior, sources[], verified, last_verified
 # form (optional): id of a printable form in forms.yaml, rendered next to the slip (spec §10.1). Today: npci_seeding_consent
@@ -17,16 +17,16 @@
 # schemes supports globs: "pension_*" matches pension_oldage/widow/disability/unknown; "*" matches all.
 # The architecture doc's "requires" == requires_any here. Validate this file with a Pydantic model at startup.
 
-DOCS:  # id: {hi, en, icon}
-  aadhaar:   {hi: "आधार कार्ड", en: "Aadhaar card", icon: id-card}
-  passbook:  {hi: "बैंक पासबुक", en: "Bank passbook", icon: book}
-  pension_id: {hi: "पेंशन आईडी / PPO / स्वीकृति पत्र", en: "Pension ID / sanction letter", icon: file}
-  photo:     {hi: "पासपोर्ट फोटो", en: "Passport photo", icon: camera}
-  mobile:    {hi: "आधार से जुड़ा मोबाइल", en: "Aadhaar-linked mobile phone", icon: phone}
-  lpg_book:  {hi: "गैस कनेक्शन कार्ड / उपभोक्ता संख्या", en: "LPG consumer card / ID", icon: flame}
-  panchayat_letter: {hi: "पंचायत/वार्ड से जीवित होने का पत्र", en: "Letter from panchayat/ward confirming alive & resident", icon: stamp}
-  land_doc:  {hi: "ज़मीन के कागज़ (खतौनी/RoR)", en: "Land record (RoR/khatauni)", icon: map}
-  consent_form: {hi: "आधार को बैंक खाते से जोड़ने का सहमति फ़ॉर्म (ऐप से भरा हुआ, आधार नंबर हाथ से भरें)", en: "Aadhaar seeding consent form (prepared by the app; write the Aadhaar number by hand)", icon: form}
+DOCS:  # id: {hi, en, kn, icon}   (kn = Kannada, F19; machine-written, unreviewed: docs/VERIFICATION_LOG.md)
+  aadhaar:   {hi: "आधार कार्ड", en: "Aadhaar card", kn: "ಆಧಾರ್ ಕಾರ್ಡ್", icon: id-card}
+  passbook:  {hi: "बैंक पासबुक", en: "Bank passbook", kn: "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್", icon: book}
+  pension_id: {hi: "पेंशन आईडी / PPO / स्वीकृति पत्र", en: "Pension ID / sanction letter", kn: "ಪಿಂಚಣಿ ಐಡಿ / PPO / ಮಂಜೂರಾತಿ ಪತ್ರ", icon: file}
+  photo:     {hi: "पासपोर्ट फोटो", en: "Passport photo", kn: "ಪಾಸ್‌ಪೋರ್ಟ್ ಫೋಟೋ", icon: camera}
+  mobile:    {hi: "आधार से जुड़ा मोबाइल", en: "Aadhaar-linked mobile phone", kn: "ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್", icon: phone}
+  lpg_book:  {hi: "गैस कनेक्शन कार्ड / उपभोक्ता संख्या", en: "LPG consumer card / ID", kn: "ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ಕಾರ್ಡ್ / ಗ್ರಾಹಕ ಸಂಖ್ಯೆ", icon: flame}
+  panchayat_letter: {hi: "पंचायत/वार्ड से जीवित होने का पत्र", en: "Letter from panchayat/ward confirming alive & resident", kn: "ಬದುಕಿದ್ದೀರಿ ಎಂದು ಪಂಚಾಯಿತಿ/ವಾರ್ಡ್ ನೀಡಿದ ಪತ್ರ", icon: stamp}
+  land_doc:  {hi: "ज़मीन के कागज़ (खतौनी/RoR)", en: "Land record (RoR/khatauni)", kn: "ಜಮೀನಿನ ದಾಖಲೆ (ಖತೌನಿ/RoR)", icon: map}
+  consent_form: {hi: "आधार को बैंक खाते से जोड़ने का सहमति फ़ॉर्म (ऐप से भरा हुआ, आधार नंबर हाथ से भरें)", en: "Aadhaar seeding consent form (prepared by the app; write the Aadhaar number by hand)", kn: "ಆಧಾರ್ ಅನ್ನು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜೋಡಿಸುವ ಒಪ್ಪಿಗೆ ಫಾರ್ಮ್ (ಆ್ಯಪ್‌ನಿಂದ ತುಂಬಿದ್ದು; ಆಧಾರ್ ಸಂಖ್ಯೆಯನ್ನು ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ)", icon: form}
 
 causes:
 
@@ -35,13 +35,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "आधार बैंक खाते से (NPCI पर) नहीं जुड़ा"
   title_en: "Aadhaar not seeded to bank account / NPCI mapper inactive"
+  title_kn: "ಆಧಾರ್ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ (NPCI ನಲ್ಲಿ) ಜೋಡಣೆ ಆಗಿಲ್ಲ"
   explain_hi: "सरकारी पैसा आधार से जुड़े खाते में आता है। लगता है आपका आधार इस खाते से NPCI पर नहीं जुड़ा है।"
   explain_en: "DBT is routed via the Aadhaar–NPCI mapper. The beneficiary's Aadhaar appears not seeded/mapped to this account."
+  explain_kn: "ಸರ್ಕಾರಿ ಹಣ ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಖಾತೆಗೆ ಬರುತ್ತದೆ. ನಿಮ್ಮ ಆಧಾರ್ ಈ ಖಾತೆಗೆ NPCI ನಲ್ಲಿ ಜೋಡಣೆ ಆಗಿಲ್ಲ ಎಂದು ಕಾಣುತ್ತದೆ."
   office: {hi: "जिस बैंक में खाता है उसकी शाखा", en: "Home bank branch"}
+  office_kn: "ನಿಮ್ಮ ಖಾತೆ ಇರುವ ಬ್ಯಾಂಕ್ ಶಾಖೆ"
   ask_hi: "मेरे खाते में आधार जोड़ दीजिए और NPCI पर DBT के लिए चालू कर दीजिए।"
   ask_en: "Please seed my Aadhaar to this account and enable it for DBT on the NPCI mapper. I have brought the filled Aadhaar seeding consent form."
+  ask_kn: "ನನ್ನ ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಿಸಿ, NPCI ನಲ್ಲಿ DBT ಗಾಗಿ ಚಾಲೂ ಮಾಡಿ."
   check_hi: "क्या मेरा आधार इस खाते से सरकारी पैसे (DBT) के लिए जुड़ा और चालू है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my Aadhaar seeded to this account and active for DBT on the NPCI mapper?"
+  check_kn: "ನನ್ನ ಆಧಾರ್ ಈ ಖಾತೆಗೆ ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ (DBT) ಜೋಡಣೆಯಾಗಿ ಚಾಲೂ ಇದೆಯೇ?"
   documents: [aadhaar, passbook, mobile, consent_form]
   form: npci_seeding_consent
   helplines: [npci_ussd]
@@ -60,13 +65,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "पैसा आपके दूसरे खाते में जा रहा हो सकता है"
   title_en: "DBT may be mapped to a different account"
+  title_kn: "ಹಣ ನಿಮ್ಮ ಬೇರೆ ಖಾತೆಗೆ ಹೋಗುತ್ತಿರಬಹುದು"
   explain_hi: "आधार पर जो खाता सबसे आख़िर में जुड़ा, सरकारी पैसा उसी में जाता है। हो सकता है पैसा आपके किसी दूसरे खाते में जा रहा हो।"
   explain_en: "DBT goes to the account currently mapped on NPCI; it may be mapped to another account of the beneficiary."
+  explain_kn: "ಆಧಾರ್‌ಗೆ ಕೊನೆಯದಾಗಿ ಜೋಡಿಸಿದ ಖಾತೆಗೇ ಸರ್ಕಾರಿ ಹಣ ಹೋಗುತ್ತದೆ. ಹಣ ನಿಮ್ಮ ಬೇರೆ ಯಾವುದೋ ಖಾತೆಗೆ ಹೋಗುತ್ತಿರಬಹುದು."
   office: {hi: "जिस बैंक में पैसा चाहिए उसकी शाखा", en: "Branch of the account where DBT is wanted"}
+  office_kn: "ಹಣ ಬರಬೇಕಾದ ಖಾತೆ ಇರುವ ಬ್ಯಾಂಕ್ ಶಾಖೆ"
   ask_hi: "देखिए मेरा आधार NPCI पर किस खाते से जुड़ा है, और इसे इसी खाते से जोड़ दीजिए।"
   ask_en: "Please check which account my Aadhaar is mapped to on NPCI and map DBT to this account. Here is the filled consent form; it names the bank I think currently holds the mapping."
+  ask_kn: "ನನ್ನ ಆಧಾರ್ NPCI ನಲ್ಲಿ ಯಾವ ಖಾತೆಗೆ ಜೋಡಣೆಯಾಗಿದೆ ಎಂದು ನೋಡಿ, ಅದನ್ನು ಇದೇ ಖಾತೆಗೆ ಜೋಡಿಸಿ."
   check_hi: "सरकारी पैसे के लिए मेरा आधार अभी किस बैंक खाते से जुड़ा है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Which bank account is my Aadhaar currently mapped to on the NPCI mapper for DBT?"
+  check_kn: "ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ ನನ್ನ ಆಧಾರ್ ಈಗ ಯಾವ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜೋಡಣೆಯಾಗಿದೆ?"
   documents: [aadhaar, passbook, consent_form]
   form: npci_seeding_consent   # with the "previous bank" line (spec §10.1)
   helplines: [npci_ussd]
@@ -85,13 +95,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "खाता KYC के कारण रुका/बंद (निष्क्रिय) है"
   title_en: "Account frozen/inoperative due to pending KYC"
+  title_kn: "KYC ಬಾಕಿ ಇರುವುದರಿಂದ ಖಾತೆ ನಿಂತಿದೆ/ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ"
   explain_hi: "पैसा खाते में आ सकता है, लेकिन KYC बाकी होने से बैंक निकालने नहीं दे रहा। बैंक में दोबारा KYC करवानी होगी।"
   explain_en: "Credits may reach the account but withdrawals are blocked as the account is inoperative/KYC-pending. RBI has asked banks to resolve such DBT accounts urgently."
+  explain_kn: "ಹಣ ಖಾತೆಗೆ ಬರಬಹುದು, ಆದರೆ KYC ಬಾಕಿ ಇರುವುದರಿಂದ ಬ್ಯಾಂಕ್ ಹಣ ತೆಗೆಯಲು ಬಿಡುತ್ತಿಲ್ಲ. ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಮತ್ತೆ KYC ಮಾಡಿಸಬೇಕು."
   office: {hi: "जिस बैंक में खाता है उसकी शाखा", en: "Home bank branch"}
+  office_kn: "ನಿಮ್ಮ ಖಾತೆ ಇರುವ ಬ್ಯಾಂಕ್ ಶಾಖೆ"
   ask_hi: "मेरा खाता KYC की वजह से बंद है, दोबारा KYC करके खाता चालू कर दीजिए।"
   ask_en: "My account is inoperative/frozen for pending KYC. Please complete re-KYC and activate it (RBI circular RBI/2024-25/91 of 2 Dec 2024 asks banks to activate frozen DBT/EBT accounts and to enable KYC updation at non-home branches)."
+  ask_kn: "ನನ್ನ ಖಾತೆ KYC ಕಾರಣದಿಂದ ನಿಂತಿದೆ. ಮತ್ತೆ KYC ಮಾಡಿ ಖಾತೆಯನ್ನು ಚಾಲೂ ಮಾಡಿ."
   check_hi: "क्या मेरा खाता KYC बाकी होने से रुका या बंद है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my account inoperative or frozen for pending KYC (re-KYC due)?"
+  check_kn: "KYC ಬಾಕಿ ಇರುವುದರಿಂದ ನನ್ನ ಖಾತೆ ನಿಂತಿದೆಯೇ ಅಥವಾ ಬಂದ್ ಆಗಿದೆಯೇ?"
   documents: [aadhaar, passbook, photo]
   helplines: []
   match:
@@ -109,13 +124,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "खाता बंद है या खाते/बैंक की जानकारी गलत है"
   title_en: "Account closed, or invalid account/IFSC (e.g. after bank merger)"
+  title_kn: "ಖಾತೆ ಮುಚ್ಚಿದೆ ಅಥವಾ ಖಾತೆ/ಬ್ಯಾಂಕ್ ವಿವರ ತಪ್ಪಾಗಿದೆ"
   explain_hi: "विभाग के पास आपके खाते की जानकारी पुरानी या गलत है, इसलिए पैसा वापस लौट रहा है।"
   explain_en: "Payment is rejected because the account is closed or the account/IFSC on record is invalid."
+  explain_kn: "ಇಲಾಖೆಯ ಬಳಿ ನಿಮ್ಮ ಖಾತೆಯ ವಿವರ ಹಳೆಯದು ಅಥವಾ ತಪ್ಪಾಗಿದೆ, ಅದಕ್ಕೇ ಹಣ ವಾಪಸ್ ಹೋಗುತ್ತಿದೆ."
   office: {hi: "योजना का दफ़्तर (पेंशन: ब्लॉक/ज़िला समाज कल्याण; किसान: कृषि कार्यालय/CSC; गैस: डिस्ट्रीब्यूटर)", en: "Scheme office (pension: block/district social welfare; PM-KISAN: agriculture office/CSC; LPG: distributor)"}
+  office_kn: "ಯೋಜನೆಯ ಕಚೇರಿ (ಪಿಂಚಣಿ: ಬ್ಲಾಕ್/ಜಿಲ್ಲಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಕಚೇರಿ; ಕಿಸಾನ್: ಕೃಷಿ ಕಚೇರಿ/CSC; ಗ್ಯಾಸ್: ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್)"
   ask_hi: "मेरे सही और चालू बैंक खाते की जानकारी रिकॉर्ड में अपडेट कर दीजिए।"
   ask_en: "Please update my valid, active bank account details (account no./IFSC) in the scheme record; current record is closed/invalid."
+  ask_kn: "ನನ್ನ ಸರಿಯಾದ, ಚಾಲೂ ಇರುವ ಬ್ಯಾಂಕ್ ಖಾತೆಯ ವಿವರವನ್ನು ದಾಖಲೆಯಲ್ಲಿ ಸರಿಪಡಿಸಿ."
   check_hi: "क्या योजना के रिकॉर्ड में मेरा खाता नंबर या IFSC पुराना या गलत है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is the account number/IFSC in the scheme record closed or invalid (e.g. after a bank merger)?"
+  check_kn: "ಯೋಜನೆಯ ದಾಖಲೆಯಲ್ಲಿ ನನ್ನ ಖಾತೆ ಸಂಖ್ಯೆ ಅಥವಾ IFSC ಹಳೆಯದೇ ಅಥವಾ ತಪ್ಪೇ?"
   documents: [passbook, aadhaar, pension_id]
   helplines: []
   match:
@@ -133,13 +153,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "आधार, बैंक और योजना के रिकॉर्ड में नाम/जन्मतिथि अलग है"
   title_en: "Name/DOB mismatch across Aadhaar, bank and scheme records"
+  title_kn: "ಆಧಾರ್, ಬ್ಯಾಂಕ್ ಮತ್ತು ಯೋಜನೆಯ ದಾಖಲೆಯಲ್ಲಿ ಹೆಸರು/ಹುಟ್ಟಿದ ದಿನಾಂಕ ಬೇರೆ ಬೇರೆ ಇದೆ"
   explain_hi: "आपका नाम या जन्मतिथि अलग-अलग कागज़ों में अलग लिखी है, इसलिए भुगतान रुक रहा है।"
   explain_en: "Mismatched name/DOB across Aadhaar, bank KYC and scheme record blocks validation."
+  explain_kn: "ನಿಮ್ಮ ಹೆಸರು ಅಥವಾ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಬೇರೆ ಬೇರೆ ಕಾಗದಗಳಲ್ಲಿ ಬೇರೆ ಬೇರೆ ರೀತಿ ಬರೆದಿದೆ, ಅದಕ್ಕೇ ಪಾವತಿ ನಿಂತಿದೆ."
   office: {hi: "पहले बैंक शाखा; आधार में गलती हो तो आधार सेवा केंद्र", en: "Bank branch first; Aadhaar Seva Kendra if Aadhaar is wrong"}
+  office_kn: "ಮೊದಲು ಬ್ಯಾಂಕ್ ಶಾಖೆ; ಆಧಾರ್‌ನಲ್ಲಿ ತಪ್ಪಿದ್ದರೆ ಆಧಾರ್ ಸೇವಾ ಕೇಂದ್ರ"
   ask_hi: "मेरे आधार और बैंक/पेंशन रिकॉर्ड में नाम एक जैसा कर दीजिए। कौन-सा रिकॉर्ड गलत है, बता दीजिए।"
   ask_en: "Please check and align my name/DOB between Aadhaar, bank KYC and the scheme record; tell me which record needs correction."
+  ask_kn: "ನನ್ನ ಆಧಾರ್ ಮತ್ತು ಬ್ಯಾಂಕ್/ಪಿಂಚಣಿ ದಾಖಲೆಯಲ್ಲಿ ಹೆಸರು ಒಂದೇ ರೀತಿ ಮಾಡಿ. ಯಾವ ದಾಖಲೆ ತಪ್ಪಾಗಿದೆ ಎಂದು ಹೇಳಿ."
   check_hi: "क्या आधार, बैंक और योजना के रिकॉर्ड में मेरा नाम या जन्मतिथि अलग है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Do my name and DOB match across Aadhaar, bank KYC and the scheme record?"
+  check_kn: "ಆಧಾರ್, ಬ್ಯಾಂಕ್ ಮತ್ತು ಯೋಜನೆಯ ದಾಖಲೆಯಲ್ಲಿ ನನ್ನ ಹೆಸರು ಅಥವಾ ಹುಟ್ಟಿದ ದಿನಾಂಕ ಬೇರೆ ಇದೆಯೇ?"
   documents: [aadhaar, passbook, pension_id]
   helplines: []
   match:
@@ -158,13 +183,18 @@ causes:
   schemes: [pension_*]
   title_hi: "इस साल का जीवित होने का प्रमाण/सत्यापन दर्ज नहीं हुआ"
   title_en: "Annual life certificate / verification not recorded"
+  title_kn: "ಈ ವರ್ಷದ ಜೀವಂತ ಪ್ರಮಾಣ/ಪರಿಶೀಲನೆ ದಾಖಲಾಗಿಲ್ಲ"
   explain_hi: "पेंशन चालू रखने के लिए हर साल जीवित होने का प्रमाण देना होता है। लगता है इस साल का दर्ज नहीं हुआ।"
   explain_en: "Annual life verification appears not recorded, which suspends pension until completed. Procedure varies by state (e-Mitra/CSC/block office/Jeevan Pramaan)."
+  explain_kn: "ಪಿಂಚಣಿ ಮುಂದುವರಿಯಲು ಪ್ರತಿ ವರ್ಷ ಜೀವಂತ ಇರುವ ಪ್ರಮಾಣ ಕೊಡಬೇಕು. ಈ ವರ್ಷದ್ದು ದಾಖಲಾಗಿಲ್ಲ ಎಂದು ಕಾಣುತ್ತದೆ."
   office: {hi: "CSC/ई-मित्र या ब्लॉक कार्यालय (राज्य के अनुसार)", en: "CSC/e-Mitra or Block office (state-specific)"}
+  office_kn: "CSC/ಇ-ಮಿತ್ರ ಅಥವಾ ಬ್ಲಾಕ್ ಕಚೇರಿ (ರಾಜ್ಯವನ್ನು ಅವಲಂಬಿಸಿ)"
   ask_hi: "मेरा इस साल का जीवित होने का सत्यापन दर्ज कर दीजिए और पेंशन फिर से चालू करवा दीजिए।"
   ask_en: "Please record my annual life verification for this year and restore my pension."
+  ask_kn: "ನನ್ನ ಈ ವರ್ಷದ ಜೀವಂತ ಪರಿಶೀಲನೆಯನ್ನು ದಾಖಲಿಸಿ, ಪಿಂಚಣಿಯನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿಸಿ."
   check_hi: "क्या इस साल का मेरा जीवित होने का प्रमाण दर्ज हुआ है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my life certificate / annual verification for this year recorded?"
+  check_kn: "ಈ ವರ್ಷದ ನನ್ನ ಜೀವಂತ ಪ್ರಮಾಣ ದಾಖಲಾಗಿದೆಯೇ?"
   documents: [aadhaar, pension_id, passbook, mobile]
   helplines: [elderline]
   match:
@@ -182,13 +212,18 @@ causes:
   schemes: [pension_*]
   title_hi: "अंगूठा/चेहरा स्कैन न होने से सत्यापन अटका"
   title_en: "Verification blocked because fingerprint/face authentication fails"
+  title_kn: "ಹೆಬ್ಬೆರಳು/ಮುಖ ಸ್ಕ್ಯಾನ್ ಆಗದೆ ಪರಿಶೀಲನೆ ನಿಂತಿದೆ"
   explain_hi: "बुज़ुर्गों का अंगूठा या चेहरा अक्सर स्कैन नहीं होता, इसलिए सत्यापन अटक जाता है। इसका दूसरा तरीका है।"
   explain_en: "Biometric auth failure blocks verification (Rajasthan data: face 69%, fingerprint 76% success). Alternatives exist, e.g. officer-assisted OTP verification."
+  explain_kn: "ಹಿರಿಯರ ಹೆಬ್ಬೆರಳು ಅಥವಾ ಮುಖ ಹಲವು ಬಾರಿ ಸ್ಕ್ಯಾನ್ ಆಗುವುದಿಲ್ಲ, ಅದಕ್ಕೇ ಪರಿಶೀಲನೆ ನಿಂತುಹೋಗುತ್ತದೆ. ಇದಕ್ಕೆ ಬೇರೆ ದಾರಿ ಇದೆ."
   office: {hi: "ब्लॉक कार्यालय (गाँव: BDO, शहर: SDM)", en: "Block office (rural: BDO; urban: SDM)"}
+  office_kn: "ಬ್ಲಾಕ್ ಕಚೇರಿ (ಹಳ್ಳಿ: BDO, ನಗರ: SDM)"
   ask_hi: "मेरा अंगूठा/चेहरा स्कैन नहीं हो रहा। कृपया OTP या दूसरे तरीके (आइरिस/अधिकारी सत्यापन) से मेरा सत्यापन कर दीजिए।"
   ask_en: "My biometric authentication keeps failing. Please verify me through the alternative route (officer-assisted OTP / iris / physical verification)."
+  ask_kn: "ನನ್ನ ಹೆಬ್ಬೆರಳು/ಮುಖ ಸ್ಕ್ಯಾನ್ ಆಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು OTP ಅಥವಾ ಬೇರೆ ವಿಧಾನದಿಂದ (ಐರಿಸ್/ಅಧಿಕಾರಿ ಪರಿಶೀಲನೆ) ನನ್ನ ಪರಿಶೀಲನೆ ಮಾಡಿ."
   check_hi: "अंगूठा या चेहरा स्कैन न हो, तो क्या OTP या अधिकारी से सत्यापन हो सकता है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "If biometric authentication fails, can I be verified through officer-assisted OTP or physical verification?"
+  check_kn: "ಹೆಬ್ಬೆರಳು ಅಥವಾ ಮುಖ ಸ್ಕ್ಯಾನ್ ಆಗದಿದ್ದರೆ, OTP ಅಥವಾ ಅಧಿಕಾರಿಯಿಂದ ಪರಿಶೀಲನೆ ಆಗಬಹುದೇ?"
   documents: [aadhaar, pension_id, passbook, mobile]
   helplines: [elderline]
   match:
@@ -205,13 +240,18 @@ causes:
   schemes: [pension_*]
   title_hi: "रिकॉर्ड में गलती से 'मृत' या 'बाहर चले गए' लिखा है"
   title_en: "Wrongly marked deceased / migrated in records"
+  title_kn: "ದಾಖಲೆಯಲ್ಲಿ ತಪ್ಪಾಗಿ 'ಮೃತ' ಅಥವಾ 'ಊರು ಬಿಟ್ಟು ಹೋಗಿದ್ದಾರೆ' ಎಂದು ಬರೆದಿದೆ"
   explain_hi: "आपके रिकॉर्ड में गलती से आपको मृत या गाँव से बाहर गया दिखाया गया है, इसलिए पेंशन बंद है।"
   explain_en: "Beneficiary appears wrongly marked dead/out-of-state. Typical fix: panchayat/ward letter to the department, then biometric/physical verification at block."
+  explain_kn: "ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ತಪ್ಪಾಗಿ ನಿಮ್ಮನ್ನು ಮೃತರು ಅಥವಾ ಊರು ಬಿಟ್ಟು ಹೋದವರು ಎಂದು ತೋರಿಸಲಾಗಿದೆ, ಅದಕ್ಕೇ ಪಿಂಚಣಿ ನಿಂತಿದೆ."
   office: {hi: "पहले ग्राम पंचायत/वार्ड, फिर ब्लॉक कार्यालय", en: "Gram panchayat/ward, then Block office"}
+  office_kn: "ಮೊದಲು ಗ್ರಾಮ ಪಂಚಾಯಿತಿ/ವಾರ್ಡ್, ನಂತರ ಬ್ಲಾಕ್ ಕಚೇರಿ"
   ask_hi: "मैं जीवित हूँ और यहीं रहता/रहती हूँ। विभाग को पत्र भेजकर मेरी पेंशन फिर से चालू करवा दीजिए।"
   ask_en: "I am alive and resident. Please issue a letter to the department to correct the 'deceased/migrated' status and restore my pension after verification."
+  ask_kn: "ನಾನು ಬದುಕಿದ್ದೇನೆ ಮತ್ತು ಇಲ್ಲೇ ವಾಸಿಸುತ್ತಿದ್ದೇನೆ. ಇಲಾಖೆಗೆ ಪತ್ರ ಕಳುಹಿಸಿ ನನ್ನ ಪಿಂಚಣಿಯನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿಸಿ."
   check_hi: "क्या रिकॉर्ड में मुझे गलती से मृत या बाहर गया दिखाया गया है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my record wrongly marked deceased or migrated/out of state?"
+  check_kn: "ದಾಖಲೆಯಲ್ಲಿ ನನ್ನನ್ನು ತಪ್ಪಾಗಿ ಮೃತ ಅಥವಾ ಊರು ಬಿಟ್ಟು ಹೋದವರು ಎಂದು ತೋರಿಸಲಾಗಿದೆಯೇ?"
   documents: [aadhaar, pension_id, panchayat_letter, photo]
   helplines: [elderline]
   match:
@@ -227,13 +267,18 @@ causes:
   schemes: [pension_*, pm_kisan, lpg, scholarship]
   title_hi: "दिक्कत सरकार/विभाग की तरफ़ से है"
   title_en: "Systemic/state-side failure (software, budget or batch issue)"
+  title_kn: "ತೊಂದರೆ ಸರ್ಕಾರ/ಇಲಾಖೆಯ ಕಡೆಯಿಂದ ಇದೆ"
   explain_hi: "जब गाँव में बहुत लोगों का पैसा एक साथ रुके, तो अक्सर दिक्कत विभाग के सिस्टम में होती है, आपकी नहीं। बैंक जाने की ज़रूरत नहीं।"
   explain_en: "Many beneficiaries affected simultaneously suggests a department-side failure (e.g. Odisha 2026 DBT payment-platform integration, SNA-SPARSH/IFMS). Escalate; individual bank visits won't fix it."
+  explain_kn: "ಊರಿನಲ್ಲಿ ಹಲವರ ಹಣ ಒಟ್ಟಿಗೆ ನಿಂತರೆ, ತೊಂದರೆ ಹೆಚ್ಚಾಗಿ ಇಲಾಖೆಯ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಇರುತ್ತದೆ, ನಿಮ್ಮ ಕಡೆ ಅಲ್ಲ. ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗುವ ಅಗತ್ಯವಿಲ್ಲ."
   office: {hi: "बैंक नहीं — शिकायत दर्ज करें (ज़िला समाज कल्याण अधिकारी / CPGRAMS / राज्य हेल्पलाइन)", en: "No bank visit — escalate to District Social Welfare Officer / CPGRAMS / state helpline"}
+  office_kn: "ಬ್ಯಾಂಕ್ ಅಲ್ಲ — ದೂರು ಸಲ್ಲಿಸಿ (ಜಿಲ್ಲಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಅಧಿಕಾರಿ / CPGRAMS / ರಾಜ್ಯ ಸಹಾಯವಾಣಿ)"
   ask_hi: "हमारे गाँव में कई लोगों की पेंशन महीनों से रुकी है। कृपया कारण बताइए और भुगतान कब होगा, लिखित में बताइए।"
   ask_en: "Payments to many beneficiaries in our village have been stalled for months. Please state the reason and the expected date of release in writing."   # {since} template removed (29 Nov): since_months is often unknown
+  ask_kn: "ನಮ್ಮ ಊರಿನಲ್ಲಿ ಹಲವರ ಪಿಂಚಣಿ ತಿಂಗಳುಗಳಿಂದ ನಿಂತಿದೆ. ದಯವಿಟ್ಟು ಕಾರಣ ತಿಳಿಸಿ, ಮತ್ತು ಪಾವತಿ ಯಾವಾಗ ಆಗುತ್ತದೆ ಎಂದು ಬರವಣಿಗೆಯಲ್ಲಿ ಕೊಡಿ."
   check_hi: "क्या इलाके में बहुत लोगों का भुगतान विभाग की तरफ़ से रुका है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is there a department-side hold on payments to many beneficiaries in this area?"
+  check_kn: "ಈ ಪ್ರದೇಶದಲ್ಲಿ ಹಲವರ ಪಾವತಿ ಇಲಾಖೆಯ ಕಡೆಯಿಂದ ನಿಂತಿದೆಯೇ?"
   documents: [pension_id]
   helplines: [cpgrams, elderline]
   match:
@@ -250,13 +295,18 @@ causes:
   schemes: [lpg]
   title_hi: "गैस कनेक्शन के लिए आधार पहचान (बायोमेट्रिक) नहीं हुई"
   title_en: "Aadhaar biometric authentication for LPG not completed"
+  title_kn: "ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಆಧಾರ್ ಗುರುತು (ಬಯೋಮೆಟ್ರಿಕ್) ಆಗಿಲ್ಲ"
   explain_hi: "1 अक्टूबर 2026 से सब्सिडी वाला सिलेंडर बुक करने के लिए आधार से अंगूठा या चेहरा पहचान ज़रूरी है। यह नहीं हुई, इसलिए पूरा दाम लग रहा है।"
   explain_en: "From 1 Oct 2026 subsidised refill booking requires biometric Aadhaar authentication; unauthenticated consumers pay market price."
+  explain_kn: "1 ಅಕ್ಟೋಬರ್ 2026 ರಿಂದ ಸಬ್ಸಿಡಿ ಸಿಲಿಂಡರ್ ಬುಕ್ ಮಾಡಲು ಆಧಾರ್‌ನಿಂದ ಹೆಬ್ಬೆರಳು ಅಥವಾ ಮುಖ ಗುರುತು ಬೇಕು. ಅದು ಆಗಿಲ್ಲ, ಅದಕ್ಕೇ ಪೂರ್ತಿ ಬೆಲೆ ಕೊಡಬೇಕಾಗುತ್ತಿದೆ."
   office: {hi: "गैस डिस्ट्रीब्यूटर (एजेंसी), सिलेंडर डिलीवरी के समय, या गैस कंपनी का ऐप", en: "LPG distributor (showroom or at refill delivery), or the OMC app (IndianOil ONE / HelloBPCL / HP PAY)"}   # S_LPG_PRINT, 29 Nov
+  office_kn: "ಗ್ಯಾಸ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ (ಏಜೆನ್ಸಿ), ಸಿಲಿಂಡರ್ ಡೆಲಿವರಿ ಸಮಯದಲ್ಲಿ, ಅಥವಾ ಗ್ಯಾಸ್ ಕಂಪನಿಯ ಆ್ಯಪ್"
   ask_hi: "मेरे गैस कनेक्शन का आधार बायोमेट्रिक सत्यापन कर दीजिए ताकि सब्सिडी वाला सिलेंडर मिले।"
   ask_en: "Please complete Aadhaar biometric authentication for my LPG connection so subsidised booking is enabled."
+  ask_kn: "ನನ್ನ ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಆಧಾರ್ ಬಯೋಮೆಟ್ರಿಕ್ ಪರಿಶೀಲನೆ ಮಾಡಿ, ಸಬ್ಸಿಡಿ ಸಿಲಿಂಡರ್ ಸಿಗುವಂತೆ ಮಾಡಿ."
   check_hi: "क्या मेरे गैस कनेक्शन का आधार बायोमेट्रिक सत्यापन हो गया है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is Aadhaar biometric authentication completed for my LPG connection?"
+  check_kn: "ನನ್ನ ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಆಧಾರ್ ಬಯೋಮೆಟ್ರಿಕ್ ಪರಿಶೀಲನೆ ಆಗಿದೆಯೇ?"
   documents: [aadhaar, lpg_book, mobile]
   helplines: [lpg_helpline]
   match:
@@ -273,13 +323,18 @@ causes:
   schemes: [lpg]
   title_hi: "गैस के लिए आधार पहचान करने की कोशिश फेल हो रही है"
   title_en: "LPG Aadhaar authentication attempts failing (face/finger/mobile)"
+  title_kn: "ಗ್ಯಾಸ್‌ಗಾಗಿ ಆಧಾರ್ ಗುರುತು ಮಾಡುವ ಪ್ರಯತ್ನ ವಿಫಲವಾಗುತ್ತಿದೆ"
   explain_hi: "ऐप में चेहरा स्कैन या OTP फेल होता है, अक्सर जब आधार से जुड़ा मोबाइल बंद हो। एजेंसी पर अंगूठे से, और जहाँ मशीन हो वहाँ आइरिस से, हो सकता है।"
   explain_en: "Face scan/app/OTP failures are common (e.g. inactive Aadhaar-linked mobile). Try in person at the distributor (fingerprint/iris where available)."
+  explain_kn: "ಆ್ಯಪ್‌ನಲ್ಲಿ ಮುಖ ಸ್ಕ್ಯಾನ್ ಅಥವಾ OTP ವಿಫಲವಾಗುತ್ತದೆ, ಹೆಚ್ಚಾಗಿ ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಮೊಬೈಲ್ ಬಂದ್ ಆಗಿದ್ದಾಗ. ಏಜೆನ್ಸಿಯಲ್ಲಿ ಹೆಬ್ಬೆರಳಿನಿಂದ, ಮತ್ತು ಯಂತ್ರ ಇದ್ದಲ್ಲಿ ಐರಿಸ್‌ನಿಂದ, ಮಾಡಬಹುದು."
   office: {hi: "गैस डिस्ट्रीब्यूटर (एजेंसी)", en: "LPG distributor"}
+  office_kn: "ಗ್ಯಾಸ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ (ಏಜೆನ್ಸಿ)"
   ask_hi: "ऐप में मेरा आधार सत्यापन नहीं हो रहा। कृपया यहीं अंगूठे से, या आइरिस मशीन हो तो उससे, कर दीजिए।"
   ask_en: "App/face authentication keeps failing. Please authenticate me at the counter using fingerprint, or an iris device if you have one."
+  ask_kn: "ಆ್ಯಪ್‌ನಲ್ಲಿ ನನ್ನ ಆಧಾರ್ ಪರಿಶೀಲನೆ ಆಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಇಲ್ಲೇ ಹೆಬ್ಬೆರಳಿನಿಂದ, ಅಥವಾ ಐರಿಸ್ ಯಂತ್ರ ಇದ್ದರೆ ಅದರಿಂದ, ಮಾಡಿ."
   check_hi: "ऐप में नहीं हो रहा, तो क्या यहीं अंगूठे से आधार सत्यापन हो सकता है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "The app keeps failing: can you do offline biometric Aadhaar authentication for my LPG connection here?"
+  check_kn: "ಆ್ಯಪ್‌ನಲ್ಲಿ ಆಗುತ್ತಿಲ್ಲ; ಇಲ್ಲೇ ಹೆಬ್ಬೆರಳಿನಿಂದ ಆಧಾರ್ ಪರಿಶೀಲನೆ ಮಾಡಬಹುದೇ?"
   documents: [aadhaar, lpg_book, mobile]
   helplines: [lpg_helpline]
   match:
@@ -295,13 +350,18 @@ causes:
   schemes: [lpg]
   title_hi: "सिलेंडर मिला पर सब्सिडी खाते में नहीं आई"
   title_en: "Refill delivered but PAHAL subsidy not credited"
+  title_kn: "ಸಿಲಿಂಡರ್ ಸಿಕ್ಕಿತು, ಆದರೆ ಸಬ್ಸಿಡಿ ಖಾತೆಗೆ ಬಂದಿಲ್ಲ"
   explain_hi: "सब्सिडी आधार से जुड़े बैंक खाते में आती है। अक्सर आधार गैस कनेक्शन या बैंक से ठीक से नहीं जुड़ा होता।"
   explain_en: "PAHAL credit fails if Aadhaar isn't seeded to the LPG account or the bank account isn't Aadhaar/DBT-enabled. Check status on MyLPG.in with the 17-digit LPG ID."
+  explain_kn: "ಸಬ್ಸಿಡಿ ಆಧಾರ್‌ಗೆ ಜೋಡಿಸಿದ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ. ಹೆಚ್ಚಾಗಿ ಆಧಾರ್ ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಅಥವಾ ಬ್ಯಾಂಕ್‌ಗೆ ಸರಿಯಾಗಿ ಜೋಡಣೆ ಆಗಿರುವುದಿಲ್ಲ."
   office: {hi: "पहले गैस डिस्ट्रीब्यूटर; फिर बैंक शाखा", en: "Distributor first, then bank branch"}
+  office_kn: "ಮೊದಲು ಗ್ಯಾಸ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್; ನಂತರ ಬ್ಯಾಂಕ್ ಶಾಖೆ"
   ask_hi: "मेरी गैस सब्सिडी खाते में नहीं आ रही। देखिए मेरा आधार गैस कनेक्शन और बैंक खाते से सही जुड़ा है या नहीं।"
   ask_en: "PAHAL subsidy not credited. Please verify Aadhaar seeding on my LPG account and that my bank account is Aadhaar/DBT-enabled."
+  ask_kn: "ನನ್ನ ಗ್ಯಾಸ್ ಸಬ್ಸಿಡಿ ಖಾತೆಗೆ ಬರುತ್ತಿಲ್ಲ. ನನ್ನ ಆಧಾರ್ ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಸರಿಯಾಗಿ ಜೋಡಣೆಯಾಗಿದೆಯೇ ಎಂದು ನೋಡಿ."
   check_hi: "क्या मेरा आधार गैस कनेक्शन और बैंक खाते, दोनों से सही जुड़ा है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is Aadhaar seeded to my LPG account, and is my bank account Aadhaar/DBT-enabled?"
+  check_kn: "ನನ್ನ ಆಧಾರ್ ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ಮತ್ತು ಬ್ಯಾಂಕ್ ಖಾತೆ, ಎರಡಕ್ಕೂ ಸರಿಯಾಗಿ ಜೋಡಣೆಯಾಗಿದೆಯೇ?"
   documents: [aadhaar, lpg_book, passbook]
   helplines: [lpg_helpline]
   match:
@@ -318,13 +378,18 @@ causes:
   schemes: [lpg]
   title_hi: "eKYC न होने से गैस कनेक्शन लॉक है"
   title_en: "LPG connection locked for incomplete eKYC"
+  title_kn: "eKYC ಆಗದ ಕಾರಣ ಗ್ಯಾಸ್ ಸಂಪರ್ಕ ಲಾಕ್ ಆಗಿದೆ"
   explain_hi: "कुछ जगह eKYC न होने पर कनेक्शन लॉक कर दिया गया है। एजेंसी पर अंगूठा/आइरिस से पहचान के बाद 1–2 दिन में खुलता है।"
   explain_en: "Some connections were software-locked for incomplete eKYC; unlocking needs in-person biometric, then ~24–48 h."
+  explain_kn: "ಕೆಲವು ಕಡೆ eKYC ಆಗದಿದ್ದರೆ ಸಂಪರ್ಕವನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ. ಏಜೆನ್ಸಿಯಲ್ಲಿ ಹೆಬ್ಬೆರಳು/ಐರಿಸ್ ಗುರುತಿನ ನಂತರ 1–2 ದಿನದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ."
   office: {hi: "गैस डिस्ट्रीब्यूटर (एजेंसी)", en: "LPG distributor"}
+  office_kn: "ಗ್ಯಾಸ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಟರ್ (ಏಜೆನ್ಸಿ)"
   ask_hi: "मेरा कनेक्शन eKYC की वजह से बंद है। अभी मेरा बायोमेट्रिक eKYC कर दीजिए और बताइए कब खुलेगा।"
   ask_en: "My connection is locked for pending eKYC. Please do biometric eKYC now and confirm when it will be unlocked."
+  ask_kn: "ನನ್ನ ಸಂಪರ್ಕ eKYC ಕಾರಣದಿಂದ ಬಂದ್ ಆಗಿದೆ. ಈಗಲೇ ನನ್ನ ಬಯೋಮೆಟ್ರಿಕ್ eKYC ಮಾಡಿ, ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಎಂದು ಹೇಳಿ."
   check_hi: "क्या मेरा गैस कनेक्शन eKYC की वजह से लॉक है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my LPG connection locked for pending biometric eKYC?"
+  check_kn: "ನನ್ನ ಗ್ಯಾಸ್ ಸಂಪರ್ಕ eKYC ಕಾರಣದಿಂದ ಲಾಕ್ ಆಗಿದೆಯೇ?"
   documents: [aadhaar, lpg_book, mobile]
   helplines: [lpg_helpline]
   match:
@@ -341,13 +406,18 @@ causes:
   schemes: [pm_kisan]
   title_hi: "PM-किसान eKYC बाकी है"
   title_en: "PM-KISAN eKYC pending"
+  title_kn: "PM-ಕಿಸಾನ್ eKYC ಬಾಕಿ ಇದೆ"
   explain_hi: "PM-किसान का पैसा पाने के लिए eKYC ज़रूरी है। यह पूरा नहीं हुआ है।"
   explain_en: "eKYC is mandatory for PM-KISAN payment; status shows e-KYC: No."
+  explain_kn: "PM-ಕಿಸಾನ್ ಹಣ ಪಡೆಯಲು eKYC ಕಡ್ಡಾಯ. ಅದು ಇನ್ನೂ ಪೂರ್ತಿ ಆಗಿಲ್ಲ."
   office: {hi: "CSC केंद्र (बायोमेट्रिक), या PM-किसान ऐप (चेहरा पहचान) / पोर्टल (OTP)", en: "CSC / State Seva Kendra (biometric eKYC), or PM-KISAN app face authentication, or OTP eKYC on pmkisan.gov.in"}   # S_PMK_EKYC_NOTE
+  office_kn: "CSC ಕೇಂದ್ರ (ಬಯೋಮೆಟ್ರಿಕ್), ಅಥವಾ PM-ಕಿಸಾನ್ ಆ್ಯಪ್ (ಮುಖ ಗುರುತು) / ಪೋರ್ಟಲ್ (OTP)"
   ask_hi: "मेरा PM-किसान eKYC कर दीजिए।"
   ask_en: "Please complete my PM-KISAN eKYC (biometric/face)."
+  ask_kn: "ನನ್ನ PM-ಕಿಸಾನ್ eKYC ಮಾಡಿಕೊಡಿ."
   check_hi: "क्या मेरा PM-किसान eKYC पूरा हो गया है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is my PM-KISAN e-KYC status 'Yes'?"
+  check_kn: "ನನ್ನ PM-ಕಿಸಾನ್ eKYC ಪೂರ್ತಿ ಆಗಿದೆಯೇ?"
   documents: [aadhaar, mobile]
   helplines: [pmkisan_helpline, kisan_emitra]
   match:
@@ -364,13 +434,18 @@ causes:
   schemes: [pm_kisan]
   title_hi: "PM-किसान में ज़मीन का रिकॉर्ड नहीं जुड़ा"
   title_en: "PM-KISAN land seeding pending"
+  title_kn: "PM-ಕಿಸಾನ್‌ನಲ್ಲಿ ಜಮೀನಿನ ದಾಖಲೆ ಜೋಡಣೆ ಆಗಿಲ್ಲ"
   explain_hi: "आपकी ज़मीन का रिकॉर्ड PM-किसान से नहीं जुड़ा है, इसलिए किस्त रुकी है।"
   explain_en: "Land seeding is mandatory; status shows Land Seeding: No."
+  explain_kn: "ನಿಮ್ಮ ಜಮೀನಿನ ದಾಖಲೆ PM-ಕಿಸಾನ್‌ಗೆ ಜೋಡಣೆ ಆಗಿಲ್ಲ, ಅದಕ್ಕೇ ಕಂತು ನಿಂತಿದೆ."
   office: {hi: "तहसील/पटवारी या कृषि विभाग कार्यालय", en: "Tehsil/patwari or district agriculture office"}
+  office_kn: "ತಹಸೀಲ್/ಪಟವಾರಿ ಅಥವಾ ಕೃಷಿ ಇಲಾಖೆ ಕಚೇರಿ"
   ask_hi: "मेरी ज़मीन का रिकॉर्ड PM-किसान में जोड़ दीजिए।"
   ask_en: "Please complete land seeding for my PM-KISAN record."
+  ask_kn: "ನನ್ನ ಜಮೀನಿನ ದಾಖಲೆಯನ್ನು PM-ಕಿಸಾನ್‌ಗೆ ಜೋಡಿಸಿ."
   check_hi: "क्या मेरी ज़मीन का रिकॉर्ड PM-किसान से जुड़ा है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is land seeding complete for my PM-KISAN record (Land Seeding: Yes)?"
+  check_kn: "ನನ್ನ ಜಮೀನಿನ ದಾಖಲೆ PM-ಕಿಸಾನ್‌ಗೆ ಜೋಡಣೆಯಾಗಿದೆಯೇ?"
   documents: [aadhaar, land_doc]
   helplines: [pmkisan_helpline]
   match:
@@ -388,13 +463,18 @@ causes:
   schemes: [scholarship]
   title_hi: "खाते में आधार जुड़ा है, पर सरकारी पैसे (DBT) के लिए चालू नहीं"
   title_en: "Account Aadhaar-linked but not DBT-seeded"
+  title_kn: "ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಿಸಲಾಗಿದೆ, ಆದರೆ ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ (DBT) ಚಾಲೂ ಇಲ್ಲ"
   explain_hi: "खाते में आधार जुड़ा होना और सरकारी पैसे के लिए चालू होना अलग बात है। स्कॉलरशिप उसी खाते में आती है जो DBT के लिए चालू हो।"
   explain_en: "Linking Aadhaar to an account ≠ DBT seeding on NPCI. Scholarships need a DBT-enabled seeded account."
+  explain_kn: "ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಿಸುವುದು ಮತ್ತು ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ ಚಾಲೂ ಮಾಡುವುದು ಬೇರೆ ಬೇರೆ. ವಿದ್ಯಾರ್ಥಿವೇತನ DBT ಗಾಗಿ ಚಾಲೂ ಇರುವ ಖಾತೆಗೇ ಬರುತ್ತದೆ."
   office: {hi: "बैंक शाखा", en: "Bank branch"}
+  office_kn: "ಬ್ಯಾಂಕ್ ಶಾಖೆ"
   ask_hi: "मेरे खाते में आधार जोड़कर NPCI पर DBT के लिए चालू कर दीजिए। सिर्फ़ आधार लिंक करना काफ़ी नहीं है।"
   ask_en: "Please seed this account for DBT on the NPCI mapper (not just Aadhaar-link it)."
+  ask_kn: "ನನ್ನ ಖಾತೆಗೆ ಆಧಾರ್ ಜೋಡಿಸಿ NPCI ನಲ್ಲಿ DBT ಗಾಗಿ ಚಾಲೂ ಮಾಡಿ. ಆಧಾರ್ ಲಿಂಕ್ ಮಾಡುವುದು ಮಾತ್ರ ಸಾಕಾಗುವುದಿಲ್ಲ."
   check_hi: "क्या मेरा खाता सिर्फ़ आधार से लिंक है, या सरकारी पैसे (DBT) के लिए भी चालू है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is this account only Aadhaar-linked, or also seeded for DBT on the NPCI mapper?"
+  check_kn: "ನನ್ನ ಖಾತೆ ಆಧಾರ್‌ಗೆ ಲಿಂಕ್ ಮಾತ್ರ ಆಗಿದೆಯೇ, ಅಥವಾ ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ (DBT) ಚಾಲೂ ಕೂಡ ಇದೆಯೇ?"
   documents: [aadhaar, passbook]
   helplines: [npci_ussd]
   match:
@@ -411,11 +491,15 @@ causes:
   schemes: ["*"]
   title_hi: "पक्का कारण पता नहीं — काउंटर पर ये पूछें"
   title_en: "Cause unclear — questions to ask at the counter"
+  title_kn: "ಖಚಿತ ಕಾರಣ ಗೊತ್ತಿಲ್ಲ — ಕೌಂಟರ್‌ನಲ್ಲಿ ಇವನ್ನು ಕೇಳಿ"
   explain_hi: "मुझे पक्का नहीं पता। यह पर्ची बैंक या CSC पर दिखाइए, वे आपका DBT स्टेटस देखकर बता देंगे।"
   explain_en: "Insufficient information. Ask the counter to check DBT status and the items below."
+  explain_kn: "ನನಗೆ ಖಚಿತವಾಗಿ ಗೊತ್ತಿಲ್ಲ. ಈ ಚೀಟಿಯನ್ನು ಬ್ಯಾಂಕ್ ಅಥವಾ CSC ಯಲ್ಲಿ ತೋರಿಸಿ, ಅವರು ನಿಮ್ಮ DBT ಸ್ಥಿತಿ ನೋಡಿ ಹೇಳುತ್ತಾರೆ."
   office: {hi: "बैंक शाखा या CSC", en: "Bank branch or CSC"}
+  office_kn: "ಬ್ಯಾಂಕ್ ಶಾಖೆ ಅಥವಾ CSC"
   ask_hi: "मेरा DBT स्टेटस देखिए: (1) आधार NPCI पर इसी खाते से जुड़ा है? (2) खाता KYC की वजह से बंद तो नहीं? (3) इस साल का सत्यापन दर्ज है?"
   ask_en: "Please check my DBT status: (1) Is Aadhaar seeded & NPCI-mapped to this account? (2) Is the account KYC-frozen? (3) Is this year's verification/eKYC recorded?"
+  ask_kn: "ನನ್ನ DBT ಸ್ಥಿತಿ ನೋಡಿ: (1) ಆಧಾರ್ NPCI ನಲ್ಲಿ ಇದೇ ಖಾತೆಗೆ ಜೋಡಣೆಯಾಗಿದೆಯೇ? (2) KYC ಕಾರಣದಿಂದ ಖಾತೆ ನಿಂತಿಲ್ಲ ತಾನೇ? (3) ಈ ವರ್ಷದ ಪರಿಶೀಲನೆ ದಾಖಲಾಗಿದೆಯೇ?"
   documents: [aadhaar, passbook, pension_id]
   helplines: []
   match: {fallback: true}

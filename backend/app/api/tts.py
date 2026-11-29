@@ -2,12 +2,15 @@
 
 - /tts: Sarvam Bulbul v4 Flash → audio/mpeg. Without a key: 404 ErrorResponse(invalid_request)
   + `X-Provider-Note: SARVAM_API_KEY not set` (client falls back to speechSynthesis / text).
-- practice.mp3: the pre-rendered slow clip of the session's decided cause
-  (`audio/causes/{CAUSE}/ask_slow.mp3`) → Sarvam slow TTS of the cause's Hindi ask → 404.
+- practice.mp3: the pre-rendered slow clip of the session's decided cause in the session
+  language (path from app.engine.audio.clip_path_for_key, key `cause.{CAUSE}.ask_slow`) →
+  Sarvam slow TTS of the cause's ask in that language (kn: Kannada ask, falling back to the
+  Hindi ask when no Kannada text exists, DECISIONS #66) → 404.
 """
 
 from __future__ import annotations
 
+import inspect
 import re
 import time
 from collections import OrderedDict
@@ -97,14 +100,36 @@ async def tts(req: TtsRequest, request: Request, prov: TTSProvider = Depends(get
     return Response(content=audio, media_type="audio/mpeg", headers=_MP3)
 
 
-def _cause_ask_hi(request: Request, cause_id: str) -> str | None:
+def clip_rel(key: str, lang: str = "hi") -> str | None:
+    """Clip path for a key in a language, by the engine's rule (never re-implemented here).
+    None when the engine has no language-segmented paths yet and lang is not Hindi."""
+    try:
+        from app.engine.audio import clip_path_for_key
+    except ImportError:
+        return None
+    try:
+        if "lang" in inspect.signature(clip_path_for_key).parameters:
+            return clip_path_for_key(key, lang=lang)
+    except (TypeError, ValueError):
+        pass
+    return clip_path_for_key(key) if lang == "hi" else None
+
+
+def _cause_ask(request: Request, cause_id: str, lang: str) -> tuple[str, str] | None:
+    """(text, tts_lang) of the cause's ask for this session language."""
     kn = getattr(request.app.state, "knowledge", None)
     if kn is None:
         return None
     try:
-        return kn.cause(cause_id).ask.hi
+        ask = kn.cause(cause_id).ask
     except Exception:  # unknown cause / knowledge not loaded yet
         return None
+    if lang == "kn":
+        text = getattr(ask, "kn", None)
+        if isinstance(text, str) and text.strip():
+            return text.strip(), "kn"
+    text = getattr(ask, "hi", None)   # en sessions still practise the Hindi sentence they say at the counter
+    return (text, "hi") if isinstance(text, str) and text.strip() else None
 
 
 @router.get("/case/{session_id}/practice.mp3",
@@ -117,18 +142,22 @@ async def practice(session_id: str, request: Request, store=Depends(get_store),
     cause_id = session.decision.cause_id
     if not _CAUSE_ID.match(cause_id):
         return error_json(404, "invalid_request")
-    clip = find_clip(f"causes/{cause_id}/ask_slow.mp3")
+    lang = "kn" if getattr(session, "lang", "hi") == "kn" else "hi"
+    rel = clip_rel(f"cause.{cause_id}.ask_slow", lang)
+    clip = find_clip(rel) if rel else None
     if clip is not None:
         return FileResponse(clip, media_type="audio/mpeg", headers=_MP3)
     cache = _practice_cache(request)
-    if cause_id in cache:
-        cache.move_to_end(cause_id)
-        return Response(content=cache[cause_id], media_type="audio/mpeg", headers=_MP3)
-    text = _cause_ask_hi(request, cause_id) if prov.available else None
-    if text:
-        audio = await _synth(request, prov, text, "hi", True)
+    ck = f"{lang}:{cause_id}"
+    if ck in cache:
+        cache.move_to_end(ck)
+        return Response(content=cache[ck], media_type="audio/mpeg", headers=_MP3)
+    ask = _cause_ask(request, cause_id, lang) if prov.available else None
+    if ask:
+        text, tts_lang = ask
+        audio = await _synth(request, prov, text, tts_lang, True)
         if audio is not None:
-            cache[cause_id] = audio
+            cache[ck] = audio
             while len(cache) > _PRACTICE_CACHE_MAX:
                 cache.popitem(last=False)
             return Response(content=audio, media_type="audio/mpeg", headers=_MP3)

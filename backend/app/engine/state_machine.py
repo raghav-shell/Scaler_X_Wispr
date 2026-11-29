@@ -28,7 +28,7 @@ from . import audio
 from .decide import (
     FALLBACK, OVERRIDE_SLOTS, STATE_SIDE, STATUS_MATCH, STATUS_READBACK, decide, decode_status, override_sure,
 )
-from .explain import build_explanation, form_cause_id
+from .explain import build_explanation, form_cause_id, kn_text
 from .extract_llm import merge as merge_llm
 from .extract_rules import LPG_SYMPTOMS, SCHEME_FAMILY, Extraction, extract
 from .questions import BY_ID, SINCE_TILES, Question, diagnostic_asked, next_question
@@ -72,6 +72,7 @@ STATE_ICON = "map"
 PRE_DECISION = {State.CONSENT, State.LISTEN_STORY, State.ASK_SCHEME, State.CONFIRM, State.CONFIRM_FIX,
                 State.ASK_Q, State.CONTRADICTION, State.STATUS_TEXT, State.OUT_OF_SCOPE}
 SHOW_DECISION = {State.EXPLAIN, State.SLIP, State.ANOTHER}
+LANGS = ("hi", "en", "kn")
 CONTROL_WORDS = {"repeat": Control.repeat, "back": Control.back, "restart": Control.restart, "skip": Control.skip}
 
 
@@ -89,7 +90,7 @@ def _p(kn, key: str, helper: bool = False):
 
 def _prompt(kn, key: str, s: Session, helper_variant: bool = True) -> Prompt:
     k, t = _p(kn, key, helper_variant and s.helper_mode)
-    return Prompt(key=key, text_hi=t.hi, text_en=t.en, audio_sequence=audio.sequence([k], kn, s.lang))
+    return Prompt(key=key, text_hi=t.hi, text_en=t.en, text_kn=kn_text(t), audio_sequence=audio.sequence([k], kn, s.lang))
 
 
 def _tile_label(kn, tile_id: str):
@@ -103,7 +104,8 @@ def _tile(kn, tile_id: str, label_key: str | None = None) -> Tile:
     lt = kn.prompts[label_key] if label_key else _tile_label(kn, tile_id)
     icon = ICONS.get(tile_id) or (STATE_ICON if tile_id.startswith("state.") else
                                   ICONS.get(tile_id.split(".")[-1], "circle-help"))
-    return Tile(id=tile_id, label_hi=lt.hi, label_en=lt.en, icon=icon, audio_url=audio.tile_audio(tile_id, kn))
+    return Tile(id=tile_id, label_hi=lt.hi, label_en=lt.en, label_kn=kn_text(lt), icon=icon,
+                audio_url=audio.tile_audio(tile_id, kn))
 
 
 def _yes_no(kn) -> list[Tile]:
@@ -145,12 +147,13 @@ def _since_key(n: int | None) -> str | None:
 
 def _confirm_prompt(kn, s: Session, prefix: str | None = None) -> Prompt:
     sl = s.slots
-    keys, his, ens = [], [], []
+    keys, his, ens, kns = [], [], [], []
     if prefix:
         k, t = _p(kn, prefix, s.helper_mode)
         keys.append(k)
         his.append(t.hi)
         ens.append(t.en)
+        kns.append(kn_text(t))
     sk, st = _p(kn, f"frag.scheme.{sl.scheme}", s.helper_mode)
     tail = kn.prompts[f"frag.tail.{sl.symptom}"]
     since_key = _since_key(sl.since_months)
@@ -158,9 +161,11 @@ def _confirm_prompt(kn, s: Session, prefix: str | None = None) -> Prompt:
     q = kn.prompts["confirm_q"]
     keys += [sk] + ([since_key] if since_key else []) + [f"frag.tail.{sl.symptom}", "confirm_q"]
     his.append(" ".join(x for x in (st.hi, since.hi if since else None, tail.hi, q.hi) if x))
+    # Kannada keeps the Hindi order: [scheme] [since] [tail] [question]
+    kns.append(" ".join(x for x in (kn_text(st), kn_text(since) if since else None, kn_text(tail), kn_text(q)) if x))
     en_core = " ".join(x for x in (st.en, tail.en, since.en if since else None) if x)
     ens.append(f"{en_core}. {q.en}")
-    return Prompt(key="confirm", text_hi=" ".join(his), text_en=" ".join(ens),
+    return Prompt(key="confirm", text_hi=" ".join(his), text_en=" ".join(ens), text_kn=" ".join(kns),
                   audio_sequence=audio.sequence(keys, kn, s.lang))
 
 
@@ -257,7 +262,7 @@ def _check_prompt(kn, s: Session, marker: str) -> Prompt:
         string = _status_string(kn, cid, s)
         k, t = _p(kn, "check.status", s.helper_mode)
         return Prompt(key="check.status", text_hi=f"{t.hi} “{string}”?", text_en=f"{t.en} “{string}”?",
-                      audio_sequence=[])
+                      text_kn=f"{kn_text(t)} “{string}”?", audio_sequence=[])
     return _prompt(kn, f"check.{what}", s)
 
 
@@ -281,12 +286,15 @@ def _combine(kn, s: Session, first_key: str, base: Prompt) -> Prompt:
     k, t = _p(kn, first_key, s.helper_mode)
     seq = audio.sequence([k], kn, s.lang)
     return Prompt(key=first_key, text_hi=f"{t.hi} {base.text_hi}", text_en=f"{t.en} {base.text_en}",
+                  text_kn=f"{kn_text(t)} {base.text_kn or base.text_hi}",
                   audio_sequence=(seq + base.audio_sequence) if seq and base.audio_sequence else [])
 
 
 def render(s: Session, kn, req: TurnRequest | None = None, prompt_key: str | None = None,
            prefix_key: str | None = None, sensitive: bool = False, transcript: str | None = None) -> TurnResponse:
     screen, prompt, options, prog = _default_view(s, kn)
+    if s.lang == "kn":                      # Kannada tile clips (tiles/kn/<id>.mp3) when rendered
+        options = [o.model_copy(update={"audio_url": audio.tile_audio(o.id, kn, "kn")}) for o in options]
     if prompt_key is not None:
         prompt = _prompt(kn, prompt_key, s)
     if prefix_key is not None:
@@ -322,6 +330,7 @@ def render(s: Session, kn, req: TurnRequest | None = None, prompt_key: str | Non
         escalation_url=esc_url,
         queued_problem=s.slots.queued_schemes[0] if s.slots.queued_schemes else None,
         ref=s.ref if s.decision is not None else None,
+        lang=s.lang,
     )
 
 
@@ -537,7 +546,8 @@ def _control(t: _Turn, ctrl: Control, lang: str | None = None) -> TurnResponse:
         _restart(t)
         return t.respond()
     if ctrl == Control.switch_lang:
-        s.lang = lang or ("en" if s.lang == "hi" else "hi")
+        # explicit target (TurnRequest.lang_target / spoken "Kannada"); else toggle: hi|kn → en, en → hi
+        s.lang = lang or ("hi" if s.lang == "en" else "en")
         return t.respond()
     if ctrl in (Control.helper_on, Control.helper_off):
         s.helper_mode = ctrl == Control.helper_on
@@ -973,7 +983,7 @@ def _step(t: _Turn) -> TurnResponse:
     if req.kind == "control":
         if req.control is None:
             return _control(t, Control.repeat)
-        return _control(t, req.control)
+        return _control(t, req.control, req.lang_target if req.control == Control.switch_lang else None)
 
     # 2. keypad (phone channel): 1..n = n-th option, 0 = repeat, * = back, # = restart
     tile: str | None = None
@@ -1005,10 +1015,10 @@ def _step(t: _Turn) -> TurnResponse:
         ex = extract(clean, kn.lexicon, t.now, question=q if q in BY_ID else None)
         if ex.control is not None:
             c = ex.control
-            if c == "lang_en":
-                return _control(t, Control.switch_lang, "en")
-            if c == "lang_hi":
-                return _control(t, Control.switch_lang, "hi")
+            if c.startswith("lang_") and c[5:] in LANGS:
+                return _control(t, Control.switch_lang, c[5:])
+            if c not in CONTROL_WORDS:
+                return _control(t, Control.repeat)
             return _control(t, CONTROL_WORDS[c])
         if req.kind == "speech" and req.confidence and 0 < req.confidence < LOW_ASR and s.state != State.CONSENT:
             t.retry()

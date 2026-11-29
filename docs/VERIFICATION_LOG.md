@@ -85,3 +85,36 @@ Newer outage evidence (Odisha): OrissaPOST 10 Nov 2026 (https://www.orissapost.c
 - [ ] Open S_NPCI_FAQ and S_LS_PMK from a browser (blocked for automated fetch) and log them here.
 - [ ] Confirm the PMK land-seeding office from an official page.
 - [ ] Re-check the Odisha status (15 Nov payments) before the demo.
+
+## Kannada text — machine-written, NOT reviewed by a fluent speaker (30 Nov 2026, knowledge-curator, F19)
+
+DECISIONS #65/#66. Claude wrote every `kn` value below as a translation of the existing **Hindi** line, and checked it against the English for meaning. No fact, office, document or remedy was added; the extra detail that exists only in English (RBI circular number, MyLPG.in, the Rajasthan percentages, the OMC app names) was deliberately left out. No `verified` flag or `last_verified` date was changed: the flags are about the facts, and Kannada wording has no evidence behind it yet. Until a fluent speaker signs off below, `kn` slips and forms print the "unverified translation" footer (DECISIONS #66).
+
+**Coverage (validator: missing `kn` = WARN, `{…}` in `kn` = ERROR, ಸೀಡ…/ಮ್ಯಾಪ…/seed/mapper = ERROR, NPCI in `check_kn` = ERROR, `explain_kn` > 2 sentences = WARN):**
+
+| File | Fields with Kannada | Count |
+|---|---|---|
+| `backend/app/data/causes.yaml` | `title_kn`, `explain_kn`, `office_kn`, `ask_kn`, `check_kn` for all 17 causes (the fallback cause has no check) | 84 |
+| `backend/app/data/causes.yaml` DOCS | `kn` for aadhaar, passbook, pension_id, photo, mobile, lpg_book, panchayat_letter, land_doc, consent_form | 9 |
+| `backend/app/data/helplines.yaml` | `kn` for all 7 helplines | 7 |
+| `backend/app/data/forms.yaml` | `npci_seeding_consent.title_kn` | 1 |
+| `backend/app/data/outages.yaml` | `OD_NSAP_TREASURY_2026.summary_kn` | 1 |
+| `backend/app/data/prompts.yaml` | `kn:` values belong to dialogue-engineer and are not covered here | — |
+
+**Choices the reviewer should check:**
+- "Seeding/linking" is written as **ಜೋಡಣೆ / ಜೋಡಿಸಿ** ("joining"), not ಸೀಡಿಂಗ್. "Active for DBT" is written as **ಚಾಲೂ**. Is that what people and bank staff say in Karnataka, or is ಲಿಂಕ್ more natural?
+- Office and document names are kept as in the source, transliterated, and **not** swapped for Karnataka equivalents, because a localised office would be an unsourced office: ಬ್ಲಾಕ್ ಕಚೇರಿ (Block office), BDO/SDM, ತಹಸೀಲ್/ಪಟವಾರಿ (tehsil/patwari), ಇ-ಮಿತ್ರ (e-Mitra), ಖತೌನಿ/RoR (land record). The reviewer should say for each whether a local equivalent exists (taluk office, village accountant/ಗ್ರಾಮ ಲೆಕ್ಕಿಗ, RTC/ಪಹಣಿ, Bapuji/Grama One centres), and **any change of office needs a source first** (log it here).
+- Acronyms kept as people say them: Aadhaar → ಆಧಾರ್; PM-KISAN → PM-ಕಿಸಾನ್; NPCI, DBT, KYC, eKYC, OTP, CSC, IFSC, LPG, PPO, CPGRAMS in Latin script; numbers 14567, 155261, 14568, 1800-2333-555 and *99*99*1# unchanged.
+- "Pension" → ಪಿಂಚಣಿ; "life certificate" → ಜೀವಂತ ಪ್ರಮಾಣ; "scholarship" → ವಿದ್ಯಾರ್ಥಿವೇತನ; "installment" → ಕಂತು; "slip" → ಚೀಟಿ; "helpline" → ಸಹಾಯವಾಣಿ; "fingerprint" → ಹೆಬ್ಬೆರಳು (thumb), the same choice as Hindi अंगूठा.
+- First-person lines (`ask_kn`, `check_kn`, the fallback `explain_kn`) use Kannada verb forms that carry no gender, so the persona needs no gender marking.
+
+**Reviewer checklist (fluent Kannada speaker; tick and sign):**
+- [ ] Every `explain_kn` sounds natural when spoken aloud to an elderly villager: ≤ 2 short sentences, no English jargon.
+- [ ] Every `ask_kn` is something a person can say at a bank, CSC or gas agency counter and be understood.
+- [ ] Every `check_kn` is a clear yes/no question.
+- [ ] `title_kn` and `office_kn` are short enough for a phone screen and a printed slip.
+- [ ] The meaning matches the Hindi line in every row (nothing added, nothing dropped).
+- [ ] DOCS labels, the 7 helpline labels, the form title and the Odisha outage summary are correct.
+- [ ] Office/document names: decide whether to keep the transliteration or use a local term (needs a source if the office changes).
+- [ ] Spelling and the ZWNJ in forms like ಆಧಾರ್‌ಗೆ / ಆ್ಯಪ್‌ನಲ್ಲಿ render correctly on the printed slip (Noto Sans Kannada).
+- [ ] Reviewer name/initials, date, and any corrections are logged in this section; after that the "unverified translation" footer can be removed (main session, DECISIONS).

@@ -1,7 +1,7 @@
 <!doctype html>
 {# Action Slip, A5 portrait, bilingual (docs/02 §10). Black and white friendly: no meaning
    is carried by colour; banners are bordered boxes. Text only from the view model. #}
-<html lang="hi">
+<html lang="{{ lc }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,14 @@ html { font-family: "Noto Sans Slip", "Noto Sans Devanagari Slip"; color: #000; 
 body { margin: 0; font-size: 8.6pt; line-height: 1.2; }
 @media screen { body { max-width: 148mm; margin: 0 auto; padding: 4mm; font-size: 15px; } }
 :lang(hi) { font-family: "Noto Sans Devanagari Slip", "Noto Sans Slip"; }
+{% if lc == "kn" %}
+html { font-family: "Noto Sans Slip", "Noto Sans Kannada Slip", "Noto Sans Devanagari Slip"; }
+:lang(kn) { font-family: "Noto Sans Kannada Slip", "Noto Sans Devanagari Slip", "Noto Sans Slip"; }
+/* Kannada glyphs are taller than Devanagari: tighten so the document keeps its page count. */
+@media print { body { font-size: 8.6pt; line-height: 1.16; } }
+html[lang="kn"] .row { margin: .8mm 0; }
+html[lang="kn"] .foot { font-size: 6pt; line-height: 1.08; margin-top: 1.2mm; }
+{% endif %}
 .head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5pt solid #000; padding-bottom: 2mm; }
 .head h1 { font-size: 11pt; margin: 0 0 1mm 0; }
 .head .meta { font-size: 9pt; }
@@ -46,34 +54,34 @@ ul.carry li { margin: 0 0 .6mm 0; break-inside: avoid; }
 <section class="slip">
   <div class="head">
     <div>
-      <h1>{{ brand.productName }} — {{ L.doc_title.en }} / <span lang="hi">{{ L.doc_title.hi }}</span></h1>
+      <h1>{{ brand.productName }} — {{ L.doc_title.en }} / <span lang="{{ lc }}">{{ L.doc_title.hi }}</span></h1>
       <div class="meta"><span class="ref">{{ L.ref.en }}: {{ ref }}</span></div>
-      <div class="meta">{{ L.date.en }} / <span lang="hi">{{ L.date.hi }}</span>: {{ date }}</div>
+      <div class="meta">{{ L.date.en }} / <span lang="{{ lc }}">{{ L.date.hi }}</span>: {{ date }}</div>
     </div>
     <div class="qr">{{ qr | safe }}</div>
   </div>
 
   {% if unverified %}
-  <div class="banner" data-test="unverified-banner"><span lang="hi">{{ L.unverified_banner.hi }}</span> / {{ L.unverified_banner.en }}</div>
+  <div class="banner" data-test="unverified-banner"><span lang="{{ lc }}">{{ L.unverified_banner.hi }}</span> / {{ L.unverified_banner.en }}</div>
   {% endif %}
 
   <div class="row">
-    <span class="label"><span lang="hi">{{ L.problem.hi }}</span> / {{ L.problem.en }}:</span>
-    <span class="hi" lang="hi">{{ problem.hi }}</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.problem.hi }}</span> / {{ L.problem.en }}:</span>
+    <span class="hi" lang="{{ lc }}">{{ problem.hi }}</span>
     <span class="en">{{ problem.en }}</span>
   </div>
 
   <div class="row">
     {% set cl = L.cause_unsure if low_confidence else L.cause %}
-    <span class="label"><span lang="hi">{{ cl.hi }}</span> / {{ cl.en }}:</span>
-    <span class="hi" lang="hi">{{ title.hi }}</span>
+    <span class="label"><span lang="{{ lc }}">{{ cl.hi }}</span> / {{ cl.en }}:</span>
+    <span class="hi" lang="{{ lc }}">{{ title.hi }}</span>
     <span class="en">{{ title.en }}</span>
   </div>
 
   {% for o in outages %}
   <div class="banner note" data-test="outage">
-    {% if o.fresh %}<span lang="hi">{{ L.outage_active.hi }}</span> / {{ L.outage_active.en }}:{% else %}<span lang="hi">{{ L.outage_stale.hi }}</span> / {{ L.outage_stale.en }}:{% endif %}
-    <span class="hi" lang="hi">{{ o.summary.hi }}</span><span class="en">{{ o.summary.en }} ({{ L.source.en }}: {{ o.source }})</span>
+    {% if o.fresh %}<span lang="{{ lc }}">{{ L.outage_active.hi }}</span> / {{ L.outage_active.en }}:{% else %}<span lang="{{ lc }}">{{ L.outage_stale.hi }}</span> / {{ L.outage_stale.en }}:{% endif %}
+    <span class="hi" lang="{{ lc }}">{{ o.summary.hi }}</span><span class="en">{{ o.summary.en }} ({{ L.source.en }}: {{ o.source }})</span>
   </div>
   {% endfor %}
 
@@ -81,67 +89,67 @@ ul.carry li { margin: 0 0 .6mm 0; break-inside: avoid; }
   <div class="row{% if primary %} banner{% endif %}" data-test="escalation">
     {% if primary %}
     {# State-side: the cause's own office text names where to complain (causes.yaml). #}
-    <span class="label"><span lang="hi">{{ L.escalate_primary.hi }}</span> / {{ L.escalate_primary.en }}:</span>
-    <span class="hi" lang="hi">{{ office.hi }}</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.escalate_primary.hi }}</span> / {{ L.escalate_primary.en }}:</span>
+    <span class="hi" lang="{{ lc }}">{{ office.hi }}</span>
     <span class="en">{{ office.en }}</span>
     {% else %}
-    <span class="label"><span lang="hi">{{ L.escalate.hi }}</span> / {{ L.escalate.en }}:</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.escalate.hi }}</span> / {{ L.escalate.en }}:</span>
     {% if not letter %}{# with a letter on page 2, the letter itself says where to send it #}
-    <span class="hi" lang="hi">{{ L.escalate_text.hi }}</span>
+    <span class="hi" lang="{{ lc }}">{{ L.escalate_text.hi }}</span>
     <span class="en">{{ L.escalate_text.en }}</span>
     {% endif %}
     {% endif %}
-    {% if letter %}<span class="small" style="font-weight:400"><span lang="hi">{{ L.escalate_letter_note.hi }}</span> / {{ L.escalate_letter_note.en }}</span>{% endif %}
+    {% if letter %}<span class="small" style="font-weight:400"><span lang="{{ lc }}">{{ L.escalate_letter_note.hi }}</span> / {{ L.escalate_letter_note.en }}</span>{% endif %}
   </div>
   {% endmacro %}
 
   {% if no_bank_visit %}
-  <div class="banner strong" data-test="no-bank-visit"><span lang="hi">{{ L.no_bank_visit.hi }}</span> / {{ L.no_bank_visit.en }}</div>
+  <div class="banner strong" data-test="no-bank-visit"><span lang="{{ lc }}">{{ L.no_bank_visit.hi }}</span> / {{ L.no_bank_visit.en }}</div>
   {{ escalation_block(true) }}
   {% endif %}
 
   {% if not no_bank_visit %}
   <div class="row" data-test="go-to">
-    <span class="label"><span lang="hi">{{ L.go_to.hi }}</span> / {{ L.go_to.en }}:</span>
-    <span class="hi" lang="hi">{{ office.hi }}</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.go_to.hi }}</span> / {{ L.go_to.en }}:</span>
+    <span class="hi" lang="{{ lc }}">{{ office.hi }}</span>
     <span class="en">{{ office.en }}</span>
   </div>
   {% endif %}
 
   <div class="row">
     {% if low_confidence %}
-    <span class="label"><span lang="hi">{{ L.check_questions.hi }}</span> / {{ L.check_questions.en }}:</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.check_questions.hi }}</span> / {{ L.check_questions.en }}:</span>
     <ol class="checks" data-test="checks">
       {% for c in checks %}
-      <li><span class="hi" lang="hi">{{ c.hi }}</span><span class="en">{{ c.en }}</span></li>
+      <li><span class="hi" lang="{{ lc }}">{{ c.hi }}</span><span class="en">{{ c.en }}</span></li>
       {% endfor %}
     </ol>
     {% else %}
-    <span class="label"><span lang="hi">{{ L.say.hi }}</span> / {{ L.say.en }}:</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.say.hi }}</span> / {{ L.say.en }}:</span>
     <div class="ask">
-      <span class="hi" lang="hi">“{{ ask.hi }}”</span>
+      <span class="hi" lang="{{ lc }}">“{{ ask.hi }}”</span>
       <span class="en">“{{ ask.en }}”</span>
     </div>
     {% endif %}
   </div>
 
   <div class="row">
-    <span class="label"><span lang="hi">{{ L.carry.hi }}</span> / {{ L.carry.en }}:</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.carry.hi }}</span> / {{ L.carry.en }}:</span>
     <ul class="carry">
       {% for d in documents %}
-      <li><span class="box"></span><span lang="hi">{{ d.hi }}</span> / {{ d.en }}</li>
+      <li><span class="box"></span><span lang="{{ lc }}">{{ d.hi }}</span> / {{ d.en }}</li>
       {% endfor %}
     </ul>
     {% if also_take %}
-    <div class="also" data-test="also-take"><span class="box"></span><b><span lang="hi">{{ L.also_take.hi }}</span> / {{ L.also_take.en }}:</b> <span lang="hi">{{ also_take.hi }}</span> / {{ also_take.en }}</div>
+    <div class="also" data-test="also-take"><span class="box"></span><b><span lang="{{ lc }}">{{ L.also_take.hi }}</span> / {{ L.also_take.en }}:</b> <span lang="{{ lc }}">{{ also_take.hi }}</span> / {{ also_take.en }}</div>
     {% endif %}
   </div>
 
   {% if helplines %}
   <div class="row" data-test="helplines">
-    <span class="label"><span lang="hi">{{ L.helpline.hi }}</span> / {{ L.helpline.en }}:</span>
+    <span class="label"><span lang="{{ lc }}">{{ L.helpline.hi }}</span> / {{ L.helpline.en }}:</span>
     {% for h in helplines %}
-    <span class="hi"><span lang="hi">{{ h.hi }}</span> / {{ h.en }}{% if not h.verified %} (<span lang="hi">{{ L.helpline_confirm.hi }}</span> / {{ L.helpline_confirm.en }}){% endif %}</span>
+    <span class="hi"><span lang="{{ lc }}">{{ h.hi }}</span> / {{ h.en }}{% if not h.verified %} (<span lang="{{ lc }}">{{ L.helpline_confirm.hi }}</span> / {{ L.helpline_confirm.en }}){% endif %}</span>
     {% endfor %}
   </div>
   {% endif %}
@@ -151,8 +159,9 @@ ul.carry li { margin: 0 0 .6mm 0; break-inside: avoid; }
   <div class="foot">
     {{ L.source.en }}: {% for s in sources %}{{ s.title }}{% if s.url %} — {{ s.url }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}
     ({{ L.last_verified.en }}: {{ last_verified }}).<br>
-    {{ L.disclaimer.en }} <span lang="hi">{{ L.disclaimer.hi }}</span><br>
-    {{ L.ref.en }}: {{ ref }} · {{ L.knowledge_version.en }}: {{ knowledge_version }}{% if helper %} · <span data-test="helper">{{ L.helper.en }} / <span lang="hi">{{ L.helper.hi }}</span></span>{% endif %}
+    {{ L.disclaimer.en }} <span lang="{{ lc }}">{{ L.disclaimer.hi }}</span><br>
+    {{ L.ref.en }}: {{ ref }} · {{ L.knowledge_version.en }}: {{ knowledge_version }}{% if helper %} · <span data-test="helper">{{ L.helper.en }} / <span lang="{{ lc }}">{{ L.helper.hi }}</span></span>{% endif %}
+    {% if kn_note %}<br><span data-test="kn-unreviewed"><span lang="kn">{{ kn_note.kn }}</span> / {{ kn_note.en }}</span>{% endif %}
   </div>
 </section>
 
@@ -160,28 +169,28 @@ ul.carry li { margin: 0 0 .6mm 0; break-inside: avoid; }
 <section class="page2 letter" data-test="letter">
   <div class="head">
     <div>
-      <h1><span lang="hi">{{ L.page2_title.hi }}</span> / {{ L.page2_title.en }}</h1>
+      <h1><span lang="{{ lc }}">{{ L.page2_title.hi }}</span> / {{ L.page2_title.en }}</h1>
       <div class="meta"><span class="ref">{{ L.ref.en }}: {{ ref }}</span> · {{ date }}</div>
     </div>
   </div>
-  <p><span class="hi" lang="hi">{{ letter.L.to_hi }}</span><span class="en">{{ letter.L.to_en }}</span></p>
-  <p><b><span class="hi" lang="hi">{{ letter.subject.hi }} ({{ letter.L.ref.hi }}: {{ ref }})</span><span class="en">{{ letter.subject.en }} ({{ letter.L.ref.en }}: {{ ref }})</span></b></p>
-  <p><span class="hi" lang="hi">{{ letter.L.intro_hi }}</span><span class="en">{{ letter.L.intro_en }}</span></p>
-  <p><b><span lang="hi">{{ letter.L.problem.hi }}</span> / {{ letter.L.problem.en }}:</b>
-     <span class="hi" lang="hi">{{ letter.problem.hi }}</span><span class="en">{{ letter.problem.en }}</span></p>
-  <p><b><span lang="hi">{{ letter.L.tried.hi }}</span> / {{ letter.L.tried.en }}:</b>
-    {% if letter.tried %}{% for t in letter.tried %}<span class="hi"><span lang="hi">{{ t.hi }}</span> / {{ t.en }}</span>{% endfor %}{% else %}{{ letter.L.tried_none.en }}{% endif %}</p>
-  <p><b><span lang="hi">{{ letter.L.cause.hi }}</span> / {{ letter.L.cause.en }}:</b>
-     <span class="hi" lang="hi">{{ letter.title.hi }}</span><span class="en">{{ letter.title.en }}</span></p>
-  <p><b><span lang="hi">{{ letter.L.request.hi }}</span> / {{ letter.L.request.en }}:</b>
-     <span class="hi" lang="hi">{{ letter.request.hi }}</span><span class="en">{{ letter.request.en }}</span></p>
-  <p><span class="hi" lang="hi">{{ letter.L.closing_hi }}</span><span class="en">{{ letter.L.closing_en }}</span></p>
-  <p><span class="hi" lang="hi">{{ letter.L.sign.hi }}</span><span class="en">{{ letter.L.sign.en }}</span></p>
+  <p><span class="hi" lang="{{ lc }}">{{ letter.L.to_hi }}</span><span class="en">{{ letter.L.to_en }}</span></p>
+  <p><b><span class="hi" lang="{{ lc }}">{{ letter.subject.hi }} ({{ letter.L.ref.hi }}: {{ ref }})</span><span class="en">{{ letter.subject.en }} ({{ letter.L.ref.en }}: {{ ref }})</span></b></p>
+  <p><span class="hi" lang="{{ lc }}">{{ letter.L.intro_hi }}</span><span class="en">{{ letter.L.intro_en }}</span></p>
+  <p><b><span lang="{{ lc }}">{{ letter.L.problem.hi }}</span> / {{ letter.L.problem.en }}:</b>
+     <span class="hi" lang="{{ lc }}">{{ letter.problem.hi }}</span><span class="en">{{ letter.problem.en }}</span></p>
+  <p><b><span lang="{{ lc }}">{{ letter.L.tried.hi }}</span> / {{ letter.L.tried.en }}:</b>
+    {% if letter.tried %}{% for t in letter.tried %}<span class="hi"><span lang="{{ lc }}">{{ t.hi }}</span> / {{ t.en }}</span>{% endfor %}{% else %}{{ letter.L.tried_none.en }}{% endif %}</p>
+  <p><b><span lang="{{ lc }}">{{ letter.L.cause.hi }}</span> / {{ letter.L.cause.en }}:</b>
+     <span class="hi" lang="{{ lc }}">{{ letter.title.hi }}</span><span class="en">{{ letter.title.en }}</span></p>
+  <p><b><span lang="{{ lc }}">{{ letter.L.request.hi }}</span> / {{ letter.L.request.en }}:</b>
+     <span class="hi" lang="{{ lc }}">{{ letter.request.hi }}</span><span class="en">{{ letter.request.en }}</span></p>
+  <p><span class="hi" lang="{{ lc }}">{{ letter.L.closing_hi }}</span><span class="en">{{ letter.L.closing_en }}</span></p>
+  <p><span class="hi" lang="{{ lc }}">{{ letter.L.sign.hi }}</span><span class="en">{{ letter.L.sign.en }}</span></p>
   {% if letter.online %}
-  <p class="small"><b><span lang="hi">{{ letter.L.also_file.hi }}</span> / {{ letter.L.also_file.en }}:</b>
-    {% for h in letter.online %}<span class="hi"><span lang="hi">{{ h.hi }}</span> / {{ h.en }}{% if not h.verified %} (<span lang="hi">{{ L.helpline_confirm.hi }}</span> / {{ L.helpline_confirm.en }}){% endif %}</span>{% endfor %}</p>
+  <p class="small"><b><span lang="{{ lc }}">{{ letter.L.also_file.hi }}</span> / {{ letter.L.also_file.en }}:</b>
+    {% for h in letter.online %}<span class="hi"><span lang="{{ lc }}">{{ h.hi }}</span> / {{ h.en }}{% if not h.verified %} (<span lang="{{ lc }}">{{ L.helpline_confirm.hi }}</span> / {{ L.helpline_confirm.en }}){% endif %}</span>{% endfor %}</p>
   {% endif %}
-  <div class="foot">{{ L.disclaimer.en }} · {{ L.ref.en }}: {{ ref }} · {{ L.knowledge_version.en }}: {{ knowledge_version }}</div>
+  <div class="foot">{{ L.disclaimer.en }} · {{ L.ref.en }}: {{ ref }} · {{ L.knowledge_version.en }}: {{ knowledge_version }}{% if kn_note %}<br><span lang="kn">{{ kn_note.kn }}</span> / {{ kn_note.en }}{% endif %}</div>
 </section>
 {% endif %}
 </body>

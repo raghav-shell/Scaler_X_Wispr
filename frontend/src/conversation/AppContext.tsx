@@ -1,6 +1,7 @@
 // Shared app context: the conversation, the voice driver and a few UI flags.
 import { createContext, useContext } from "react";
 import type { DemoScriptInfo } from "../api/client";
+import type { Lang } from "../i18n";
 import type { Conversation } from "./useConversation";
 import type { VoiceDriver } from "./useVoiceDriver";
 import type { VoiceHub } from "./voiceHub";
@@ -25,8 +26,8 @@ export interface AppCtx {
   tapTile(tileId: string): void;
   /** Send a global control (stops audio first). */
   control(c: Parameters<Conversation["sendControl"]>[0]): void;
-  /** Language toggle: unlocks audio (it is a tap), switches UI + server. */
-  toggleLang(): void;
+  /** Language choice (kn/hi/en): switches UI + voice + server (session stays). */
+  chooseLang(lang: Lang): void;
   /** Demo player (docs/08 §8): call inside the card tap (it unlocks audio). */
   startDemo(script: DemoScriptInfo, misheard: boolean): void;
   stopDemo(): void;

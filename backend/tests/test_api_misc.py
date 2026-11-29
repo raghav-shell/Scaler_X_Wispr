@@ -113,8 +113,24 @@ def test_providers_reports_degraded_and_fallback():
     s = Settings(sarvam_api_key="placeholder", gemini_api_key="placeholder")
     p = build_providers(s, ["sarvam_llm"])
     assert p.llm == "gemini" and p.degraded == ["sarvam_llm"] and p.stt == "sarvam"
-    p = build_providers(s, ["sarvam_llm", "gemini_llm", "sarvam_tts"])
+    p = build_providers(s, ["sarvam_llm", "gemini_llm", "sarvam_tts"], has_clips=True)
     assert p.llm == "lexicon" and p.tts == "prerendered"
+    p = build_providers(s, ["sarvam_tts"], has_clips=False)
+    assert p.tts == "browser"
+
+
+def test_providers_tts_depends_on_audio_manifest():
+    from app.api.providers import NO_CLIPS_NOTE
+
+    client, app, _ = make_client()  # fake knowledge has no audio_clips
+    body = client.get("/api/providers").json()
+    assert body["tts"] == "browser" and NO_CLIPS_NOTE in body["notes"]
+    app.state.knowledge.audio_clips = frozenset({"prompts/greet.mp3"})
+    body = client.get("/api/providers").json()
+    assert body["tts"] == "prerendered" and NO_CLIPS_NOTE not in body["notes"]
+    kclient, _, _ = make_client(settings=Settings(sarvam_api_key="placeholder"))
+    body = kclient.get("/api/providers").json()
+    assert body["tts"] == "sarvam" and NO_CLIPS_NOTE in body["notes"]
 
 
 def test_session_lost_after_restart_is_404_for_turn():
@@ -137,3 +153,17 @@ def test_injected_clock_drives_session_ttl():
     assert client.post("/api/turn", json=turn(sid, 1, tile_id="yes")).status_code == 200
     now[0] += timedelta(hours=25)
     _err(client.post("/api/turn", json=turn(sid, 2, tile_id="yes")), 404, "session_not_found")
+
+
+def test_stats_scenario_results(tmp_path):
+    client, app, _ = make_client()
+    app.state.scenario_results_path = tmp_path / "missing.json"
+    assert client.get("/api/stats").json()["scenario_results"] == {}
+    p = tmp_path / "scenario_results.json"
+    p.write_text('{"passed": 40, "total": 42, "cause_accuracy": 0.952, "golden_accuracy": 1.0,'
+                 ' "run_at": "2026-11-30T10:00:00Z", "transcript": "never shown", "x": null}')
+    app.state.scenario_results_path = p
+    assert client.get("/api/stats").json()["scenario_results"] == {
+        "passed": 40, "total": 42, "cause_accuracy": 0.952, "golden_accuracy": 1.0, "run_at": "2026-11-30T10:00:00Z"}
+    p.write_text("not json")
+    assert client.get("/api/stats").json()["scenario_results"] == {}

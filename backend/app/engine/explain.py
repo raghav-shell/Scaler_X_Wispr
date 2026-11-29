@@ -13,6 +13,11 @@ STATE_SIDE = "STATE_SIDE_BLOCK"
 ICON_MAP = {"book": "book-open", "file": "file-text", "phone": "smartphone", "form": "clipboard-list"}
 
 
+def kn_text(lt) -> str:
+    """The Kannada text of a LocalText-like object (``.kn``), falling back to Hindi (DECISIONS #66)."""
+    return getattr(lt, "kn", None) or lt.hi
+
+
 def icon(name: str) -> str:
     return ICON_MAP.get(name, name)
 
@@ -43,13 +48,14 @@ def build_explanation(decision: Decision, slots: Slots, kn, session_id: str, lan
         item = kn.docs.get(d)
         if item is None:
             continue
-        docs.append(Tile(id=f"doc.{d}", label_hi=item.hi, label_en=item.en, icon=icon(item.icon),
-                         audio_url=tile_audio(f"doc.{d}", kn)))
+        docs.append(Tile(id=f"doc.{d}", label_hi=item.hi, label_en=item.en, label_kn=kn_text(item),
+                         icon=icon(item.icon), audio_url=tile_audio(f"doc.{d}", kn, lang)))
     helplines = []
     for h in cause.helplines:
         item = kn.helplines.get(h)
         if item is not None:
-            helplines.append(HelplineRef(id=item.id, label_hi=item.hi, label_en=item.en, verified=item.verified))
+            helplines.append(HelplineRef(id=item.id, label_hi=item.hi, label_en=item.en, label_kn=kn_text(item),
+                                         verified=item.verified))
     helplines.sort(key=lambda h: not h.verified)          # verified first (docs/04 §2)
     sources = []
     for s in cause.sources:
@@ -72,13 +78,16 @@ def build_explanation(decision: Decision, slots: Slots, kn, session_id: str, lan
     return Explanation(
         title_hi=cause.title.hi,
         title_en=cause.title.en,
+        title_kn=kn_text(cause.title),
         explain=Prompt(key=f"cause.{cid}.explain", text_hi=cause.explain.hi, text_en=cause.explain.en,
-                       audio_sequence=sequence([f"cause.{cid}.explain"], kn, lang)),
+                       text_kn=kn_text(cause.explain), audio_sequence=sequence([f"cause.{cid}.explain"], kn, lang)),
         office_hi=cause.office.hi,
         office_en=cause.office.en,
+        office_kn=kn_text(cause.office),
         no_bank_visit=cid == STATE_SIDE,
-        ask=Prompt(key=f"cause.{cid}.ask", text_hi=cause.ask.hi, text_en=cause.ask.en,
-                   audio_sequence=sequence([f"cause.{cid}.ask"], kn, "hi")),
+        # counter sentence: spoken in Hindi for hi/en sessions, in Kannada for kn sessions
+        ask=Prompt(key=f"cause.{cid}.ask", text_hi=cause.ask.hi, text_en=cause.ask.en, text_kn=kn_text(cause.ask),
+                   audio_sequence=sequence([f"cause.{cid}.ask"], kn, "kn" if lang == "kn" else "hi")),
         ask_en=cause.ask.en,
         practice_audio_url=f"/api/case/{session_id}/practice.mp3",
         documents=docs,

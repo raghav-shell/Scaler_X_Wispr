@@ -1,4 +1,4 @@
-// Browser Web Speech input, hi-IN (docs/03 §6, docs/08 S2, §6).
+// Browser Web Speech input, hi-IN / kn-IN / en-IN (docs/03 §6, docs/08 S2, §6; F19).
 // - no-speech / network / aborted → resolve null (the conversation re-asks or offers tiles)
 // - not-allowed / service-not-allowed → reject Error("mic_denied")
 // - Android auto-stop: Chrome on Android ends recognition after a short pause even mid-sentence;
@@ -6,7 +6,7 @@
 import { VOICE } from "./config";
 import { isAndroid } from "./capabilities";
 import { getSpeechRecognitionCtor, type SpeechRec, type SpeechRecEvent } from "./speechDom";
-import type { Heard } from "./types";
+import type { Heard, VoiceLang } from "./types";
 import { langTag, MicDeniedError, type ListenHooks, type VoiceIn } from "./VoiceIn";
 
 export function joinFinals(parts: string[]): string {
@@ -25,7 +25,7 @@ export class WebSpeechIn implements VoiceIn {
   private rec: SpeechRec | null = null;
   private finish: (() => void) | null = null;
 
-  listen(lang: "hi" | "en", hooks: ListenHooks): Promise<Heard | null> {
+  listen(lang: VoiceLang, hooks: ListenHooks): Promise<Heard | null> {
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) return Promise.resolve(null);
     this.stop();

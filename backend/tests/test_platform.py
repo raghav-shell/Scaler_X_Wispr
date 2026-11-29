@@ -47,7 +47,10 @@ def test_health(client):
 
 def test_providers_without_keys(client):
     body = client.get("/api/providers").json()
-    assert body["stt"] == "browser" and body["tts"] == "prerendered"
+    from app.knowledge import load_knowledge
+
+    assert body["stt"] == "browser"
+    assert body["tts"] == ("prerendered" if load_knowledge().audio_clips else "browser")
     assert body["llm"] == "lexicon" and body["ocr"] == "off"
     assert any("SARVAM_API_KEY not set" in n for n in body["notes"])
     assert any("GEMINI_API_KEY not set" in n for n in body["notes"])

@@ -3,6 +3,7 @@ import { ArrowLeft, Languages, Repeat, RotateCcw } from "lucide-react";
 import { useApp } from "../conversation/AppContext";
 import { useT } from "../i18n";
 import { localPrompt } from "../conversation/localPrompts";
+import { LangChoice } from "./LangChoice";
 
 /**
  * Global controls on every screen after consent (docs/08 §1.5, F31): repeat · back ·
@@ -11,9 +12,10 @@ import { localPrompt } from "../conversation/localPrompts";
  * replays locally.
  */
 export function ControlsBar() {
-  const { conv, voice, control, toggleLang } = useApp();
+  const { conv, voice, control, chooseLang } = useApp();
   const t = useT();
   const [confirmRestart, setConfirmRestart] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const r = conv.response;
   if (!r || r.screen === "consent") return null;
   const allowed = new Set(r.controls ?? []);
@@ -51,6 +53,18 @@ export function ControlsBar() {
           </div>
         </div>
       )}
+      {langOpen && (
+        <div className="mb-2 rounded-2xl border-2 border-brand bg-white p-2" data-testid="lang-panel">
+          <p className="mb-2 text-xl font-bold">{t("lang_label")}</p>
+          <LangChoice
+            disabled={busy}
+            onChoose={(l) => {
+              setLangOpen(false);
+              chooseLang(l);
+            }}
+          />
+        </div>
+      )}
       <div className="flex gap-1">
         <button
           type="button"
@@ -86,6 +100,7 @@ export function ControlsBar() {
           className={`${btn} text-brand`}
           disabled={!allowed.has("restart") || busy}
           onClick={() => {
+            setLangOpen(false);
             setConfirmRestart(true);
             void voice.say(localPrompt("restart_confirm"));
           }}
@@ -97,9 +112,11 @@ export function ControlsBar() {
           type="button"
           data-control="switch_lang"
           className={`${btn} text-brand`}
-          disabled={busy}
-          onClick={toggleLang}
-          lang={conv.lang === "hi" ? "en" : "hi"}
+          aria-expanded={langOpen}
+          onClick={() => {
+            setConfirmRestart(false);
+            setLangOpen((o) => !o);
+          }}
         >
           <Languages size={26} aria-hidden="true" />
           <span>{t("ctl_lang")}</span>

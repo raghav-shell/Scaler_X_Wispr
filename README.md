@@ -1,0 +1,187 @@
+<!--
+  PRODUCT NAME IS A PLACEHOLDER. The app reads its name only from shared/brand.json
+  (productName / productNameHi / tagline). "Haq Saathi" below is the current value there;
+  if the name changes, update brand.json and search-and-replace this file and docs/submission/.
+-->
+
+# Haq Saathi (हक़ साथी)
+
+**A voice-first helper for Indians whose government money stopped. You tell it your story in Hindi or Hinglish. It finds the likely cause, says which office can fix it, and prints a bilingual slip with the exact sentence to say at the counter.**
+
+> *Kisan e-Mitra tells you your status. Haq Saathi tells your bank what to do. **Spoken in your language, printed in theirs.***
+
+Old-age, widow and disability pensions, LPG subsidy, PM-KISAN and scholarships often stop for reasons nobody explains to the person. Typical causes are an Aadhaar number not seeded to the bank, a KYC freeze, a life certificate that was never recorded, or a fingerprint that won't scan. The status, if anyone can see it, is in English behind an OTP. The fix is usually at a different office from the one showing the status. Haq Saathi:
+
+- listens to the story;
+- confirms what it heard;
+- asks at most 3 short questions;
+- uses **deterministic, sourced rules** to pick the likely cause;
+- explains it aloud;
+- prints an **Action Slip** in Hindi and English: office, exact sentence, documents and helpline, plus an escalation draft for state-side or unclear cases.
+
+For Aadhaar-seeding problems it also prints the bank's **seeding consent form**. The form is pre-filled except the Aadhaar and account numbers, which the person writes by hand. A helper (relative, CSC operator, bank agent) can run the app for someone else.
+
+---
+
+## 1. Quick start (no keys, no `.env`)
+
+```bash
+git clone https://github.com/raghav-shell/Scaler_X_Wispr.git && cd Scaler_X_Wispr
+docker compose up --build
+# open http://localhost:3000. Works with NO keys (Demo Mode, picture tiles, browser speech in Chrome)
+```
+
+One container serves the React app and the API on port 3000. Nothing at build or startup needs a key, a login, a gated model or a paid API. Without keys, the status chip says `SARVAM_API_KEY not set — using browser speech` and the app keeps working.
+
+## 2. How to try it
+
+1. **The 60-second judge demo (no mic needed):**
+   - On the home screen tap **60-second demo**, then **"Pension stopped, fingerprint failed"** (G1).
+   - A scripted conversation plays through the *real* engine and UI, with English captions.
+   - The other demos are G2 "whole village's pension stopped" (*don't travel, escalate*), G3 "gas cylinder at full price" and G5 "pension never came, Aadhaar not seeded" (slip **plus the pre-filled bank form**).
+   - The **Simulate mishearing** toggle replays each demo with noisy transcripts, so you can see the app recover.
+2. **Tap-only (no mic, any browser):** tap **Haan** at consent, then answer every step with the picture tiles (scheme → problem → questions). Every golden flow can be finished this way.
+3. **Your own voice (Chrome desktop or Android Chrome):** press the mic and speak Hindi, for example *"Meri budhapa pension teen mahine se nahi aayi."* Then confirm, answer up to 3 questions and open the slip.
+4. On the slip:
+   - **🔊 Practice what to say** reads the counter sentence slowly, phrase by phrase.
+   - **Why this answer?** shows the facts used, the rule that matched (with its source) and the causes ruled out.
+   - You can download the PDF or image, share it, or save it on this device.
+
+Spoken controls work everywhere: *"dobara"* (repeat), *"wapas"* (back), *"shuru se"* (start over).
+
+## 3. Optional keys (`.env.example`)
+
+Copy `.env.example` to `.env` and fill in only what you have. **Never commit `.env`.**
+
+| Variable | What it adds | Without it |
+|---|---|---|
+| `SARVAM_API_KEY` | Sarvam Saaras v4 speech-to-text (`codemix` Hinglish), Bulbul v4 Flash Hindi voice, sarvam-105b slot extraction | Browser speech (Chrome `hi-IN`) + browser `speechSynthesis` + the keyword/lexicon extractor |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Gemini 2.5 Flash-Lite as an alternative slot extractor (redacted text only, never audio) | Lexicon extractor |
+| `SESSION_DB` | SQLite file for sessions and anonymous stats | In memory, 24 h TTL |
+| `PORT`, `LOG_LEVEL`, `SESSION_TTL_HOURS`, `DEBUG`, `TRUST_PROXY` | Server settings | Defaults |
+
+Every key-dependent feature degrades gracefully: a key error, timeout or outage falls back to the keyless path for that turn, and the conversation continues.
+
+## 4. How it works: *the AI listens and reads; the rules decide*
+
+```mermaid
+flowchart TD
+  U["Person or helper<br/>speaks Hindi/Hinglish, taps tiles,<br/>or reads out a status SMS"] --> V["Browser (React PWA)<br/>Web Speech hi-IN · Sarvam recorder · tiles · Demo"]
+  V -->|"POST /api/turn (contracts.py)"| R["redact()<br/>Aadhaar / account / OTP / phone digits removed first"]
+  R --> X["extract slots<br/>lexicon rules ⊕ optional LLM (Sarvam/Gemini)<br/>LLM fills slots only"]
+  X --> S["state machine<br/>confirm → ≤3 questions (info-gain)"]
+  S --> D["decide()<br/>deterministic rules over causes.yaml<br/>+ outages.yaml, with a decision trace"]
+  D --> E["Explanation (spoken) + Why panel"]
+  D --> P["Slip A5 PDF/PNG · NPCI consent form A4 · escalation draft"]
+  K[("Knowledge (validated YAML)<br/>causes · lexicon · prompts · forms · outages · helplines · sources")] --> D
+  K --> S
+```
+
+In plain words:
+
+- **Server-driven.** The backend owns the session and tells the frontend which screen to show next. The frontend holds no business rules.
+- **Pure engine.** `backend/app/engine/` is deterministic Python with no I/O: `step(session, event, knowledge, now, new_ref)`. The same input always gives the same output, so every flow is unit-tested and replayable.
+- **The LLM never decides.** When a key is set, an LLM may turn speech into structured slots (scheme, symptom, since when). The **cause, office, documents and sentence always come from `causes.yaml`**, chosen by rules. We built it this way because real speech-recognition errors hurt LLM form-filling badly: ARMMAN's FormBharo preprint (arXiv, Aug 2026) reports accuracy losses of up to about 41 points.
+- **Confirm before deciding.** Any key fact below 0.8 confidence is read back. A summary is confirmed before the diagnosis.
+- **Status-optional.** The spoken story alone gives a useful slip. A typed or read-out status string sharpens it (helper mode).
+- **Never a dead end.** Every step works by voice or by picture tiles, and every failure has a spoken next step.
+
+Stack: Python 3.11, FastAPI, Pydantic v2, Jinja2 + WeasyPrint (correct Devanagari shaping), `qrcode`, `rapidfuzz`; React + TypeScript + Vite PWA, Tailwind. Noto Sans Devanagari is bundled locally, so the app uses no font CDN.
+
+## 5. Causes covered
+
+These tables are generated from `backend/app/data/causes.yaml` and `sources.yaml` (knowledge version `fe297d663252`). **"Verified" means a teammate or agent opened the cited source and it supports the office and the ask** (log: `docs/VERIFICATION_LOG.md`). No bank officer has reviewed the asks yet, and no helpline has been called. Unverified causes appear on screen and on the slip with *"Kripya counter par confirm karein / please confirm at the counter"*. **There are 16 specific causes plus one fallback (`UNKNOWN_GENERAL_CHECK`). 8 of the 16 are flagged verified**, and one of those (`PMK_LAND_SEEDING_PENDING`) was carried from 28 Nov without an official source for its office.
+
+| Cause id | Schemes | What it means | Office on the slip | Verified | Last checked | Sources |
+|---|---|---|---|---|---|---|
+| `AADHAAR_NOT_SEEDED_NPCI` | Pension (all), PM-KISAN, LPG, Scholarship | Aadhaar not seeded to bank account / NPCI mapper inactive | Home bank branch | yes | 2026-11-29 | [S_PFMS](https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf), [S_I4I](https://www.ideasforindia.in/topics/governance/consent-to-nothing-aadhaar-based-payment-systems-in-welfare.html), [S_PMK_PORTAL](https://pmkisan.gov.in/), [S_NPCI_FAQ](https://npci.org.in/what-we-do/nach/faqs/customers) |
+| `AADHAAR_MAPPED_OTHER_ACCOUNT` | Pension (all), PM-KISAN, LPG, Scholarship | DBT may be mapped to a different account | Branch of the account where DBT is wanted | **no** | 2026-11-29 | [S_I4I](https://www.ideasforindia.in/topics/governance/consent-to-nothing-aadhaar-based-payment-systems-in-welfare.html), [S_NPCI_FAQ](https://npci.org.in/what-we-do/nach/faqs/customers), [S_BANK_FORMS](https://www.indusind.com/content/dam/indusind-corporate/request-forms/English/consent-form-aadhaar-seeding.pdf) |
+| `BANK_KYC_FROZEN` | Pension (all), PM-KISAN, LPG, Scholarship | Account frozen/inoperative due to pending KYC | Home bank branch | yes | 2026-11-29 | [S_RBI](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12750&Mode=0), [S_PFMS](https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf) |
+| `ACCOUNT_CLOSED_OR_INVALID` | Pension (all), PM-KISAN, LPG, Scholarship | Account closed, or invalid account/IFSC (e.g. after bank merger) | Scheme office (pension: block/district social welfare; PM-KISAN: agriculture office/CSC; LPG: distributor) | yes | 2026-11-29 | [S_PFMS](https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf) |
+| `NAME_DOB_MISMATCH` | Pension (all), PM-KISAN, LPG, Scholarship | Name/DOB mismatch across Aadhaar, bank and scheme records | Bank branch first; Aadhaar Seva Kendra if Aadhaar is wrong | **no** (sources disagree on the first office) | 2026-11-29 | [S_RBI](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12750&Mode=0), [S_RTIWIKI](https://righttoinformation.wiki/check-status/nsap-payment-stuck), [S_PRINT_RAJ](https://theprint.in/ground-reports/rajasthans-elderly-are-victims-of-digital-murder-ekyc-gaps-leave-lakhs-without-pension/2347032) |
+| `PEN_LIFE_CERT_NOT_RECORDED` | Pension (all) | Annual life certificate / verification not recorded | CSC/e-Mitra or Block office (state-specific) | **no** | 2026-11-29 | [S_RTIWIKI](https://righttoinformation.wiki/check-status/nsap-payment-stuck), [S_PRINT_RAJ](https://theprint.in/ground-reports/rajasthans-elderly-are-victims-of-digital-murder-ekyc-gaps-leave-lakhs-without-pension/2347032) |
+| `PEN_BIOMETRIC_FAIL_VERIFICATION` | Pension (all) | Verification blocked because fingerprint/face authentication fails | Block office (rural: BDO; urban: SDM) | **no** (sourced for Rajasthan only) | 2026-11-29 | [S_PRINT_RAJ](https://theprint.in/ground-reports/rajasthans-elderly-are-victims-of-digital-murder-ekyc-gaps-leave-lakhs-without-pension/2347032), [S_WIRE_BIO](https://thewire.in/rights/no-match-rajasthans-push-for-facial-authentication-on-pensioners-leaves-many-behind) |
+| `PEN_MARKED_DEAD_OR_MIGRATED` | Pension (all) | Wrongly marked deceased / migrated in records | Gram panchayat/ward, then Block office | **no** (sourced for Rajasthan only) | 2026-11-29 | [S_PRINT_RAJ](https://theprint.in/ground-reports/rajasthans-elderly-are-victims-of-digital-murder-ekyc-gaps-leave-lakhs-without-pension/2347032) |
+| `STATE_SIDE_BLOCK` | Pension (all), PM-KISAN, LPG, Scholarship | Systemic/state-side failure (software, budget or batch issue) | No bank visit: escalate to District Social Welfare Officer / CPGRAMS / state helpline | yes | 2026-11-29 | [S_101_ODISHA](https://101reporters.com/article/civic/Odishas_pension_disruption_leaves_elderly_beneficiaries_in_limbo) |
+| `LPG_NOT_AUTHENTICATED` | LPG | Aadhaar biometric authentication for LPG not completed | LPG distributor (showroom or at refill delivery), or the OMC app (IndianOil ONE / HelloBPCL / HP PAY) | yes | 2026-11-29 | [S_LPG_PRINT](https://theprint.in/economy/lpg-subsidy-aadhaar-biometric-authentication-mandatory-for-subsidised-refills-from-oct-1/3047670/) |
+| `LPG_AUTH_FAILING` | LPG | LPG Aadhaar authentication attempts failing (face/finger/mobile) | LPG distributor | **no** | 2026-11-29 | [S_LPG_GR](https://www.goodreturns.in/lw/wealth/companies/lpg-ekyc-deadline-passed-ekyc-failed-not-working-indane-hp-gas-bharat-gas-what-to-do-1528809.html) |
+| `LPG_SUBSIDY_NOT_CREDITED` | LPG | Refill delivered but PAHAL subsidy not credited | Distributor first, then bank branch | yes | 2026-11-29 | [S_LPG_SHRIRAM](https://www.shriramfinance.in/articles/bbps/2026/how-to-check-your-bharat-gas-subsidy-status) |
+| `LPG_CONNECTION_LOCKED` | LPG | LPG connection locked for incomplete eKYC | LPG distributor | **no** (reported locally, Chhattisgarh) | 2026-11-29 | [S_LPG_PATRIKA](https://www.patrika.com/en/dhamtari-news/chhattisgarh-lpg-ekyc-not-done-gas-connection-locked-dhamtari-20954892) |
+| `PMK_EKYC_PENDING` | PM-KISAN | PM-KISAN eKYC pending | CSC / State Seva Kendra (biometric eKYC), or PM-KISAN app face authentication, or OTP eKYC on pmkisan.gov.in | yes | 2026-11-29 | [S_LS_PMK](https://eparlib.sansad.in/bitstream/123456789/2994453/1/AU2707_9wqkqP.pdf), [S_PMK_PORTAL](https://pmkisan.gov.in/), [S_PMK_EKYC_NOTE](https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf) |
+| `PMK_LAND_SEEDING_PENDING` | PM-KISAN | PM-KISAN land seeding pending | Tehsil/patwari or district agriculture office | yes (carried from 28 Nov; office not re-checked) | 2026-11-28 | [S_LS_PMK](https://eparlib.sansad.in/bitstream/123456789/2994453/1/AU2707_9wqkqP.pdf), [S_PMK_PORTAL](https://pmkisan.gov.in/) |
+| `SCH_LINKED_NOT_SEEDED` | Scholarship | Account Aadhaar-linked but not DBT-seeded | Bank branch | **no** | 2026-11-29 | S_SIH25059 (secondary mirror, no public URL), [S_PFMS](https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf), [S_I4I](https://www.ideasforindia.in/topics/governance/consent-to-nothing-aadhaar-based-payment-systems-in-welfare.html) |
+| `UNKNOWN_GENERAL_CHECK` | All | Cause unclear: questions to ask at the counter | Bank branch or CSC | yes | 2026-11-29 | [S_PFMS](https://gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf), [S_RBI](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=12750&Mode=0) |
+
+`UNKNOWN_GENERAL_CHECK` is the honest fallback. The app says *"Mujhe pakka nahi pata — yeh parchi CSC/bank par dikhaiye"*, and the slip lists the questions to ask at the counter.
+
+### Printable form (`forms.yaml`)
+
+| Form | Printed for | Pre-filled | Always blank (written by hand) | Verified | Sources |
+|---|---|---|---|---|---|
+| `npci_seeding_consent`: Aadhaar seeding consent for DBT (NPCI mapper), bilingual, A4 | `AADHAAR_NOT_SEEDED_NPCI`, `AADHAAR_MAPPED_OTHER_ACCOUNT` (with a "previous bank" line) | Scheme purpose, slip ref; bank, branch and previous bank only if the person said them | Name, account number, Aadhaar number, signature, date | **no**: no bank officer has looked at a printout yet | [S_NPCI_FAQ](https://npci.org.in/what-we-do/nach/faqs/customers) (cited; could not be opened by our 29 Nov automated check), [S_BANK_FORMS](https://www.indusind.com/content/dam/indusind-corporate/request-forms/English/consent-form-aadhaar-seeding.pdf) (IndusInd form, opened 29 Nov; layout matches) |
+
+The form's footer says: *"Prepared from the NPCI Aadhaar seeding consent form format. If the branch prefers its own form, fill that one; this sheet has the same information. Guidance, not an official document."*
+
+### Known outages (`outages.yaml`)
+
+| Entry | State / scheme | Since | Status | Last checked | Sources |
+|---|---|---|---|---|---|
+| `OD_NSAP_TREASURY_2026`: NSAP pensions disrupted by a state DBT payment-platform integration (SNA-SPARSH / IFMS) | Odisha / pensions | 2026-04 | **resolved** | 2026-11-29 | [101Reporters, 9 Sep 2026](https://101reporters.com/article/civic/Odishas_pension_disruption_leaves_elderly_beneficiaries_in_limbo); [OrissaPOST, 10 Nov 2026](https://www.orissapost.com/?p=906164) (about 19 lakh beneficiaries' issues addressed; the rest attributed to individual e-KYC issues); [Outlook Money, 27 Sep 2026](https://www.outlookmoney.com/retirement/pension/odisha-pension-dues-2033-lakh-beneficiaries-to-get-pending-payments-by-october) |
+
+Only an `active` entry checked within the last 30 days sends a person straight to "don't travel, escalate". The Odisha entry is marked resolved, so it does not override anything today. A village where everyone is still unpaid still reaches the state-side outcome through the question *"क्या गाँव में बाकी लोगों का पैसा भी रुका है?"* ("Has the money of other people in the village also stopped?"). The override mechanism is tested with a test-only injected outage (scenarios `G7_*`).
+
+Helplines (`helplines.yaml`) are shown with *"(please confirm)"* when unverified and are never the main spoken step. Currently unverified: LPG 1800-2333-555 and NPCI `*99*99*1#`. All sources: `backend/app/data/sources.yaml`; research sources: `research/SOURCES.md`.
+
+## 6. Privacy
+
+- **No Aadhaar or account numbers are stored.** The app never asks for a full Aadhaar or account number, OTP, PIN or password. The server redacts these before any logging, LLM call or storage: 12-digit Aadhaar-like runs, 9–18-digit account-like runs, OTP/PIN followed by digits, and 10-digit mobile numbers. If someone starts saying one, the app interrupts: *"Poora number mat boliye, sirf aakhri 4 ank kaafi hain."*
+- **The optional LLM gets no digits from sensitive numbers at all** (DECISIONS #59). At most the last 4 digits are kept on the session or slip, and they never leave the server.
+- **No audio is stored.** Raw audio is never persisted. Sessions live in memory (or optional SQLite) with a 24-hour TTL. Logs are structured events with no transcripts.
+- **Slips stay on your device** (IndexedDB), not on the server. The consent form's Aadhaar, account number, name and signature boxes are always blank.
+- **Where speech goes.** In Chrome, the browser's Web Speech API sends audio to Google's speech service; that is how Chrome speech recognition works. **The tap-only path sends no audio anywhere.** The Sarvam path sends audio to Sarvam instead of Google. Sarvam's data-retention terms are not yet confirmed, so Sarvam speech-to-text is used only where Web Speech is unavailable (DECISIONS #38, #56). Real user audio is never sent to free tiers that train on data.
+- A spoken consent line starts every session, and saying "Nahi" ends it.
+- Every cause carries its source and last-verified date. Repo fixtures use obviously fake numbers only.
+
+## 7. Limitations (honest)
+
+- **No government API access.** We diagnose from what the person says or shows. We cannot see their real status.
+- **Causes and procedures vary by state.** Rules carry sources and last-verified dates and say "confirm at the counter". 8 of the 16 specific causes are still unverified, and several pension offices are sourced for Rajasthan only.
+- **We can't release money.** We shorten the path to the office that can.
+- **Speech recognition on elderly, dialect and noisy audio is imperfect.** We mitigate it with confirm-back, read-back below 0.8 confidence, and picture tiles.
+- **The consent form follows NPCI's format, but each bank has its own layout.** A branch may ask the person to fill its own form; the sheet still has all the information they need.
+- **The outages list is curated by hand and can go out of date.** Entries older than 30 days never override the diagnosis.
+- **Hindi + Hinglish are the tested languages.** **Kannada is in progress** (DECISIONS #65–#67): Kannada voice input, prompts, causes and a Kannada + English slip are being added. **All Kannada text is unverified until a fluent speaker checks it.** Other languages are planned. Without a Sarvam key the Hindi voice is the browser's `speechSynthesis` voice, whose quality depends on the phone. Pre-rendered Sarvam clips are generated by `scripts/render_prompts.py` (needs a key) and are not in the repo yet.
+- **Not built yet:** photo/OCR of status SMS, the offline Vosk profile, phone-call/IVR and WhatsApp follow-up (Round 3 plan in `docs/07`).
+- **Small-n evidence.** See §8 and `docs/submission/testing_results.md`.
+
+## 8. Tests
+
+```bash
+cd backend && pytest -q                 # engine, knowledge, slip, API and scenario suite
+python scripts/run_scenarios.py         # cause accuracy over backend/tests/scenarios.yaml → docs/submission/scenario_results.md
+python scripts/validate_data.py         # schema + cross-reference checks on all YAML
+docker compose up -d --build && (cd e2e && npm ci && npx playwright test)   # browser tests at 360×800 against the container
+scripts/preflight.sh                    # fresh-clone hackathon gate check
+```
+
+Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag**). These are **demonstrated on scripted conversations written by our team, not on real users**:
+
+| Check | Result |
+|---|---|
+| `pytest` | **1,019 passed** |
+| Scenario suite: scenarios passing every check | **76/76** |
+| Cause accuracy, all scenarios with an expected cause | **74/74** |
+| Cause accuracy, golden flows G1–G7 by voice, by tiles only, and with simulated mishearing | **21/21** |
+| Average user turns to the decision / to the slip (golden flows) | **3.4 / 4.4** (longest: tap-only G1, 6 to the decision and 7 to the slip) |
+| `validate_data.py` | 17 cause entries (16 + fallback), 21 sources, 7 helplines, 1 form, 1 outage, 195 prompts: **0 errors** (3 warnings: two sources have no public URL) |
+| Playwright e2e (Chromium, mobile 360×800) | **31/31 passed** (specs 01–10, qa-evaluator run on the working tree, docs/submission/feature_audit.md): home, demo G1, tap-only G3, mic denied → tiles, network drop, refresh/resume, controls, spoken "dobara", sensitive-number redaction, "thinking" line |
+| `scripts/preflight.sh` (fresh-clone gate) | `[[not run yet: run on a fresh clone before tagging]]` |
+| Real-user tests | `[[TESTING: n testers, unaided completion, median time to slip, expert agreement — see docs/submission/testing_results.md]]`. If no tests happen, write: "Not yet tested with real users." |
+
+"Simulated mishearing" means scripted noisy transcripts (for example *"meri budapa pinshan tin mahine se nahi ai"*). It is not a measure of speech-recognition accuracy on real audio.
+
+## 9. Team
+
+**Team RE:SET**: Kanishka Mangal, Sarvagya Sharma, Raghav Sharma.
+
+Built during the **Scaler × Wispr Flow "Build for Bharat / India Runs on Voice" hackathon (27–30 Nov 2026)**, Round 2, theme *Public infrastructure and civic services*. Specs: `docs/`. Decision log: `docs/DECISIONS.md`. Research sources: `research/SOURCES.md`. Licence: Apache-2.0 (`LICENSE`).

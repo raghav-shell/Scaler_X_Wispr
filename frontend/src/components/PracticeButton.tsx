@@ -25,18 +25,18 @@ export function PracticeButton({ ex }: { ex: Explanation }) {
   const t = useT();
   const lang = useLang();
   const [active, setActive] = useState<number | null>(null);
-  const sentence = pick(lang, ex.ask.text_hi, ex.ask.text_en);
+  const sentence = pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn);
   const parts = phrases(sentence);
 
   const playSlow = () => {
     const url = ex.practice_audio_url;
-    void voice.say(url ? textPrompt("practice", ex.ask.text_hi, ex.ask.text_en, url) : ex.ask);
+    void voice.say(url ? textPrompt("practice", ex.ask.text_hi, ex.ask.text_en, url, ex.ask.text_kn) : ex.ask);
   };
 
   const playPhrases = async () => {
     for (let i = 0; i < parts.length; i++) {
       setActive(i);
-      await voice.say(textPrompt("practice_phrase", parts[i], parts[i]));
+      await voice.say(textPrompt("practice_phrase", parts[i], parts[i], null, parts[i]));
       await sleep(1500); // time to repeat it aloud
     }
     setActive(null);

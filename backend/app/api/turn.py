@@ -158,7 +158,8 @@ async def post_turn(
         created = session.created_at if session.created_at.tzinfo else session.created_at.replace(tzinfo=timezone.utc)
         seconds = (now - created).total_seconds()
         stats.session_completed(new_session.decision.cause_id, seconds, body.seq, new_session.tester_tag)
-    if newly_decided:
+    lang_switched = new_session.decision is not None and new_session.lang != session.lang
+    if newly_decided or lang_switched:  # the slip is bilingual but ordered by session lang (DECISIONS #71)
         task = _prerender_task(kn)
         if task is not None:
             background.add_task(task, new_session.model_copy(deep=True))

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import type { Tile as TileT } from "../api/client";
 import { pick, useLang } from "../i18n";
 import { Icon } from "./icons";
+import { EnLine } from "./EnLine";
 
 const YES = new Set(["check", "yes", "circle-check"]);
 
@@ -25,7 +26,7 @@ export function Tile({
   const lang = useLang();
   const timer = useRef<number | null>(null);
   const held = useRef(false);
-  const label = pick(lang, tile.label_hi, tile.label_en);
+  const label = pick(lang, tile.label_hi, tile.label_en, tile.label_kn);
   const primary = YES.has(tile.icon);
 
   const down = () => {
@@ -65,6 +66,7 @@ export function Tile({
     >
       <Icon name={tile.icon} size={big ? 48 : 40} />
       <span className="break-words leading-tight [overflow-wrap:anywhere]">{label}</span>
+      <EnLine text={tile.label_en} className={`leading-tight [overflow-wrap:anywhere] ${primary ? "text-white" : ""}`} />
     </button>
   );
 }

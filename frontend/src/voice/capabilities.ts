@@ -1,7 +1,7 @@
 // S0 capability detection (docs/08 S0, docs/03 §6). Pure helpers + small browser probes.
 import { VOICE } from "./config";
 import { getSpeechRecognitionCtor } from "./speechDom";
-import type { Capabilities, InputMode } from "./types";
+import type { Capabilities, InputMode, VoiceLang } from "./types";
 
 export interface ProviderInfo {
   stt: string; // "browser" | "sarvam"
@@ -62,7 +62,7 @@ export function detectInitial(): Capabilities & { getUserMedia: boolean } {
   const getUserMedia = hasGetUserMedia();
   const online = typeof navigator === "undefined" ? true : navigator.onLine !== false;
   const inputMode = chooseInputMode({ recognition, mediaRecorder, getUserMedia, micDenied: false }, NO_PROVIDERS);
-  return { recognition, mediaRecorder, getUserMedia, hindiVoice: false, online, inputMode };
+  return { recognition, mediaRecorder, getUserMedia, hindiVoice: false, kannadaVoice: false, online, inputMode };
 }
 
 export async function fetchProviders(): Promise<ProviderInfo> {
@@ -80,7 +80,7 @@ export async function fetchProviders(): Promise<ProviderInfo> {
   }
 }
 
-// ---- Hindi speechSynthesis voice ----
+// ---- Hindi / Kannada speechSynthesis voice ----
 
 let voicesCache: SpeechSynthesisVoice[] = [];
 
@@ -102,12 +102,17 @@ export function warmVoices(): void {
   }
 }
 
-export function pickVoice(lang: "hi" | "en"): SpeechSynthesisVoice | null {
+const VOICE_PREFS: Record<VoiceLang, string[]> = {
+  hi: ["hi-in", "hi"],
+  kn: ["kn-in", "kn"],
+  en: ["en-in", "en-gb", "en-us", "en"],
+};
+
+export function pickVoice(lang: VoiceLang): SpeechSynthesisVoice | null {
   const s = synth();
   const list = voicesCache.length ? voicesCache : s ? s.getVoices() : [];
   const norm = (v: SpeechSynthesisVoice) => v.lang.replace("_", "-").toLowerCase();
-  const want = lang === "hi" ? ["hi-in", "hi"] : ["en-in", "en-gb", "en-us", "en"];
-  for (const w of want) {
+  for (const w of VOICE_PREFS[lang] ?? VOICE_PREFS.hi) {
     const local = list.find((v) => norm(v).startsWith(w) && v.localService);
     if (local) return local;
     const any = list.find((v) => norm(v).startsWith(w));
@@ -116,30 +121,45 @@ export function pickVoice(lang: "hi" | "en"): SpeechSynthesisVoice | null {
   return null;
 }
 
-let hindiProbe: Promise<boolean> | null = null;
+const voiceProbes: Partial<Record<VoiceLang, Promise<boolean>>> = {};
+let probeChain: Promise<unknown> = Promise.resolve();
+let probing = 0;
 
 /**
- * Real Hindi voice check. MUST start synchronously inside the unlock gesture.
- * Memoized per page: speechSynthesis is page-global, so a second controller must not probe again
- * (a new probe would cancel live speech). A negative result is retried once voices have loaded.
- * Android may list hi-IN voices that are not installed and then speak English or nothing,
- * so a listed voice only counts if a (silent) test utterance actually starts within ~1.5 s.
- * Never rejects, never hangs.
+ * Real voice check for Hindi or Kannada. The Hindi check MUST start synchronously inside the
+ * unlock gesture; later checks (Kannada after a language switch) rely on sticky user activation.
+ * Memoized per page and language: speechSynthesis is page-global, so a second controller must not
+ * probe again (a new probe would cancel live speech). A negative result is retried once voices
+ * have loaded. Android may list hi-IN/kn-IN voices that are not installed and then speak English
+ * or nothing, so a listed voice only counts if a (silent) test utterance actually starts within
+ * ~1.5 s. Probes run one after another (each cancels speechSynthesis). Never rejects, never hangs.
  */
-export function checkHindiVoiceSync(sample: string): Promise<boolean> {
-  if (!hindiProbe) {
-    const p = probeHindiVoice(sample);
-    hindiProbe = p;
+export function checkVoiceSync(lang: "hi" | "kn", sample: string): Promise<boolean> {
+  let p = voiceProbes[lang];
+  if (!p) {
+    // Starts now (inside the gesture) unless another probe is running; then it queues behind it.
+    const run = () => probeVoice(lang, sample);
+    probing++;
+    p = (probing === 1 ? run() : probeChain.then(run, run)).finally(() => {
+      probing--;
+    });
+    voiceProbes[lang] = p;
+    probeChain = p;
     void p.then((ok) => {
-      if (!ok && !pickVoice("hi")) hindiProbe = null; // voices may not have loaded yet
+      if (!ok && !pickVoice(lang)) delete voiceProbes[lang]; // voices may not have loaded yet
     });
   }
-  return hindiProbe;
+  return p;
 }
 
-function probeHindiVoice(sample: string): Promise<boolean> {
+/** Back-compat name used by the Hindi unlock path. */
+export function checkHindiVoiceSync(sample: string): Promise<boolean> {
+  return checkVoiceSync("hi", sample);
+}
+
+function probeVoice(lang: VoiceLang, sample: string): Promise<boolean> {
   const s = synth();
-  const voice = pickVoice("hi");
+  const voice = pickVoice(lang);
   if (!s || !voice || typeof SpeechSynthesisUtterance === "undefined") return Promise.resolve(false);
   return new Promise<boolean>((resolve) => {
     let settled = false;

@@ -1,6 +1,6 @@
 """HTML → PDF (WeasyPrint) → PNG (pdftoppm) with the bundled Noto fonts only.
 
-Devanagari shaping is done by Pango + HarfBuzz inside WeasyPrint (DECISIONS #7, #42).
+Devanagari and Kannada shaping is done by Pango + HarfBuzz inside WeasyPrint (DECISIONS #7, #42).
 The fonts are loaded through @font-face from ``backend/app/slip/fonts/``; the URL
 fetcher refuses everything else (no network, no other files), so a slip can never
 pull in a remote resource and never silently falls back to a system font file.
@@ -24,6 +24,12 @@ FONT_FILES = {
     ("Noto Sans Devanagari", 700): "NotoSansDevanagari-Bold.ttf",
 }
 
+# Kannada (F19, DECISIONS #65/#66): only emitted for kn documents, so hi output is unchanged.
+KANNADA_FONT_FILES = {
+    ("Noto Sans Kannada", 400): "NotoSansKannada-Regular.ttf",
+    ("Noto Sans Kannada", 700): "NotoSansKannada-Bold.ttf",
+}
+
 # The web build serves the same files at /fonts/ (frontend/public/fonts → static/fonts).
 WEB_FONT_BASE = "/fonts/"
 
@@ -32,10 +38,16 @@ class RenderUnavailable(RuntimeError):
     """A system tool (WeasyPrint libs, pdftoppm) is missing; callers fall back to HTML."""
 
 
-def font_face_css(fmt: str) -> str:
-    """@font-face rules. PDF: file URLs inside FONTS_DIR. HTML (browser): /fonts/ URLs."""
+def font_face_css(fmt: str, lang: str = "hi") -> str:
+    """@font-face rules. PDF: file URLs inside FONTS_DIR. HTML (browser): /fonts/ URLs.
+
+    ``lang == "kn"`` adds Noto Sans Kannada; other languages get exactly the original rules.
+    """
     rules = []
-    for (family, weight), name in FONT_FILES.items():
+    files = dict(FONT_FILES)
+    if lang == "kn":
+        files.update(KANNADA_FONT_FILES)
+    for (family, weight), name in files.items():
         if fmt == "pdf":
             src = (FONTS_DIR / name).as_uri()
         else:

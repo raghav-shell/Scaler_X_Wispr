@@ -39,7 +39,7 @@ export function responsePrompts(resp: TurnResponse): Prompt[] {
   const out: Prompt[] = [];
   if (resp.screen === "explanation" && ex) {
     out.push(ex.explain);
-    out.push(textPrompt("office", ex.office_hi, ex.office_en));
+    out.push(textPrompt("office", ex.office_hi, ex.office_en, null, ex.office_kn));
     out.push(ex.ask);
     const dup = out.some((p) => p.key === resp.prompt.key || (p.text_hi && resp.prompt.text_hi.includes(p.text_hi)));
     if (!dup) out.push(resp.prompt);

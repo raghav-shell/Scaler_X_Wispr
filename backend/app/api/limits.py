@@ -21,7 +21,7 @@ from app.errors import ApiError, _PROMPT_KEYS
 
 MAX_BODY = 64 * 1024
 MAX_AUDIO_BODY = 2 * 1024 * 1024 + 64 * 1024  # 2 MB audio + multipart overhead
-AUDIO_PATHS = ("/api/stt",)
+AUDIO_PATHS = ("/api/stt", "/api/ocr")  # audio / image uploads
 TURNS_PER_MIN = 60
 
 

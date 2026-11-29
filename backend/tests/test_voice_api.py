@@ -496,3 +496,178 @@ def test_render_path_rule_matches_engine():
                 "cause.BANK_KYC_FROZEN.ask_slow"):
         assert rp.clip_path_for_prompt(key) == clip_path_for_key(key) == rp._clip_path_fallback(key)
     assert rp.clip_path_for_prompt("../etc") is None
+
+
+# ───────────────────────── Kannada (F19, DECISIONS #65–#66), mocked HTTP ─────────────────────────
+
+def test_stt_kannada_language_hint():
+    rec = Recorder(stt_ok("ನನ್ನ ಪಿಂಚಣಿ ಬಂದಿಲ್ಲ"))
+    prov = SarvamSTT(FAKE_KEY, transport=httpx.MockTransport(rec), convert=False)
+    c = TestClient(make_app(with_key(), stt=prov))
+    r = c.post("/api/stt", files={"file": ("a.webm", b"\x1a\x45\xdf\xa3voice", "audio/webm")},
+               data={"lang": "kn"})
+    assert r.status_code == 200 and r.json()["text"] == "ನನ್ನ ಪಿಂಚಣಿ ಬಂದಿಲ್ಲ"
+    raw = rec.requests[0].content.decode("utf-8", "replace")
+    assert "kn-IN" in raw and "hi-IN" not in raw
+    assert "codemix" in raw                          # Saaras v4: all modes for kn-IN
+
+
+def test_stt_unknown_lang_falls_back_to_hindi():
+    rec = Recorder(stt_ok("x"))
+    prov = SarvamSTT(FAKE_KEY, transport=httpx.MockTransport(rec), convert=False)
+    c = TestClient(make_app(with_key(), stt=prov))
+    c.post("/api/stt", files={"file": ("a.webm", b"xx", "audio/webm")}, data={"lang": "zz"})
+    assert "hi-IN" in rec.requests[0].content.decode("latin-1")
+
+
+def test_tts_kannada_payload_uses_kannada_female_speaker():
+    from app.providers.tts_sarvam import (SARVAM_TTS_SPEAKER_KN, SARVAM_TTS_SPEAKER_KN_FALLBACK,
+                                          speaker_for)
+    p = tts_payload("ನಮಸ್ಕಾರ", "kn")
+    assert p["language_code"] == "kn-IN"
+    assert p["speaker"] == SARVAM_TTS_SPEAKER_KN == speaker_for("kn")
+    # a v4-flash Kannada persona (speaker must belong to the model), never the male chetan_*
+    for s in (SARVAM_TTS_SPEAKER_KN, SARVAM_TTS_SPEAKER_KN_FALLBACK):
+        assert "_kn_" in s and not s.startswith("chetan")
+    assert tts_payload("x", "hi")["speaker"] == SARVAM_TTS_SPEAKER
+
+
+def test_tts_endpoint_kannada():
+    rec = Recorder(tts_ok)
+    c = TestClient(make_app(with_key(), tts=SarvamTTS(FAKE_KEY, transport=httpx.MockTransport(rec))))
+    r = c.post("/api/tts", json={"text": "ನಮಸ್ಕಾರ", "lang": "kn"})
+    assert r.status_code == 200 and r.content == MP3
+    sent = json.loads(rec.requests[0].content)
+    assert sent["language_code"] == "kn-IN" and sent["speaker"].endswith(("_conversation", "_narration"))
+
+
+def _knowledge_kn(ask_kn: str | None):
+    cause = SimpleNamespace(ask=SimpleNamespace(hi="Mera KYC update kijiye", en="Please update my KYC", kn=ask_kn))
+    return SimpleNamespace(cause=lambda cid: cause)
+
+
+def _kn_session(app: FastAPI) -> str:
+    s = Session(id="s-kn-1", created_at=NOW, updated_at=NOW, lang="kn",
+                decision=Decision(cause_id="BANK_KYC_FROZEN", confidence=0.9, low_confidence=False, verified=True))
+    app.state.store.put(s)
+    return s.id
+
+
+def test_practice_kannada_session_speaks_kannada_ask(tmp_path, monkeypatch):
+    monkeypatch.setattr(tts_api, "AUDIO_DIRS", (tmp_path / "none",))
+    rec = Recorder(tts_ok)
+    app = make_app(with_key(), tts=SarvamTTS(FAKE_KEY, transport=httpx.MockTransport(rec)),
+                   knowledge=_knowledge_kn("ನನ್ನ KYC ಅಪ್‌ಡೇಟ್ ಮಾಡಿ"))
+    sid = _kn_session(app)
+    r = TestClient(app).get(f"/api/case/{sid}/practice.mp3")
+    assert r.status_code == 200
+    sent = json.loads(rec.requests[0].content)
+    assert sent["text"] == "ನನ್ನ KYC ಅಪ್‌ಡೇಟ್ ಮಾಡಿ" and sent["language_code"] == "kn-IN"
+    assert sent["pace"] == PACE_SLOW
+
+
+def test_practice_kannada_without_kn_text_uses_hindi(tmp_path, monkeypatch):
+    monkeypatch.setattr(tts_api, "AUDIO_DIRS", (tmp_path / "none",))
+    rec = Recorder(tts_ok)
+    app = make_app(with_key(), tts=SarvamTTS(FAKE_KEY, transport=httpx.MockTransport(rec)),
+                   knowledge=_knowledge_kn(None))
+    sid = _kn_session(app)
+    assert TestClient(app).get(f"/api/case/{sid}/practice.mp3").status_code == 200
+    sent = json.loads(rec.requests[0].content)
+    assert sent["text"] == "Mera KYC update kijiye" and sent["language_code"] == "hi-IN"
+
+
+def test_practice_kannada_never_serves_hindi_clip(tmp_path, monkeypatch):
+    d = tmp_path / "audio" / "causes" / "BANK_KYC_FROZEN"
+    d.mkdir(parents=True)
+    (d / "ask_slow.mp3").write_bytes(MP3)        # the Hindi clip path
+    monkeypatch.setattr(tts_api, "AUDIO_DIRS", (tmp_path / "audio",))
+    app = make_app(no_key(), knowledge=_knowledge_kn("ಕನ್ನಡ"))
+    sid = _kn_session(app)
+    rel = tts_api.clip_rel("cause.BANK_KYC_FROZEN.ask_slow", "kn")
+    assert rel != "causes/BANK_KYC_FROZEN/ask_slow.mp3"
+    r = TestClient(app).get(f"/api/case/{sid}/practice.mp3")
+    assert r.status_code == 404                  # no kn clip, no key → client falls back
+
+
+def _data_dir_kn(tmp_path: Path) -> Path:
+    d = tmp_path / "data"
+    d.mkdir()
+    (d / "prompts.yaml").write_text(
+        "greet: {hi: 'Namaste', en: 'Hello', kn: 'ನಮಸ್ಕಾರ'}\n"
+        "tile:\n  'yes': {hi: 'Haan', en: 'Yes', kn: 'ಹೌದು'}\n", encoding="utf-8")
+    (d / "causes.yaml").write_text(
+        "causes:\n- id: TEST_CAUSE\n  explain_hi: 'samjhaana'\n  explain_kn: 'ವಿವರಣೆ'\n"
+        "  ask_hi: 'kripya theek kijiye'\n  ask_kn: 'ದಯವಿಟ್ಟು ಸರಿ ಮಾಡಿ'\n", encoding="utf-8")
+    return d
+
+
+def test_render_kannada_jobs_follow_engine_paths(tmp_path):
+    rp = _render_module()
+    from app.engine import audio as engine_audio
+    jobs, skipped = rp.build_jobs(_data_dir_kn(tmp_path), None)
+    hi_rels = {j.rel for j in jobs if j.lang == "hi"}
+    kn = [j for j in jobs if j.lang == "kn"]
+    assert not hi_rels & {j.rel for j in kn}       # a Kannada clip never overwrites a Hindi one
+    if rp._engine_has_lang():
+        by = {j.key: j for j in kn}
+        assert by["greet"].text == "ನಮಸ್ಕಾರ"
+        assert by["cause.TEST_CAUSE.ask_slow"].slow is True
+        for j in kn:
+            assert j.rel == engine_audio.clip_path_for_key(j.key, lang="kn")
+        assert by["greet"].text_hash() != next(j for j in jobs if j.key == "greet" and j.lang == "hi").text_hash()
+    else:
+        assert not kn
+        assert any(k.startswith("[kn] ") and "language-segmented" in r for k, r in skipped)
+    # --lang hi renders Hindi only
+    only_hi, _ = rp.build_jobs(tmp_path / "data", None, ("hi",))
+    assert all(j.lang == "hi" for j in only_hi)
+
+
+def test_render_dry_run_lists_kannada(tmp_path, monkeypatch, capsys):
+    rp = _render_module()
+    monkeypatch.delenv("SARVAM_API_KEY", raising=False)
+    assert rp.main(["--dry-run", "--no-client-lines", "--data", str(_data_dir_kn(tmp_path)),
+                    "--out", str(tmp_path / "audio")]) == 0
+    out = capsys.readouterr().out
+    assert "kn: chaitra_kn_conversation" in out and "per language:" in out
+    assert ("  new   kn " in out) if rp._engine_has_lang() else ("[kn] greet" in out)
+
+
+def _fake_lang_paths(monkeypatch):
+    """Simulate the language-segmented engine rule (whatever its exact layout) for both paths."""
+    from app.engine import audio as engine_audio
+    orig = engine_audio.clip_path_for_key
+    base = orig if "lang" not in __import__("inspect").signature(orig).parameters else None
+
+    def fake(key, lang="hi"):
+        p = base(key) if base else orig(key, lang="hi")
+        return p if lang == "hi" else f"{lang}/{p}"
+    monkeypatch.setattr(engine_audio, "clip_path_for_key", fake)
+
+
+def test_render_kannada_with_lang_aware_engine(tmp_path, monkeypatch):
+    _fake_lang_paths(monkeypatch)
+    rp = _render_module()
+    jobs, _ = rp.build_jobs(_data_dir_kn(tmp_path), None)
+    kn = {j.rel: j for j in jobs if j.lang == "kn"}
+    assert set(kn) == {"kn/prompts/greet.mp3", "kn/tiles/yes.mp3", "kn/causes/TEST_CAUSE/explain.mp3",
+                       "kn/causes/TEST_CAUSE/ask.mp3", "kn/causes/TEST_CAUSE/ask_slow.mp3"}
+    fake = FakeTTS()
+    done, failed = asyncio.run(rp.render(list(kn.values()), tmp_path / "audio", {"clips": {}}, fake, gap_s=0))
+    assert done == 5 and not failed and all(lang == "kn" for _, lang, _ in fake.calls)
+    m = json.loads((tmp_path / "audio" / "manifest.json").read_text(encoding="utf-8"))
+    assert m["clips"]["kn/prompts/greet.mp3"]["lang"] == "kn"
+    assert m["voice"]["speakers"]["kn-IN"] == "chaitra_kn_conversation"
+
+
+def test_practice_kannada_prerendered_clip(tmp_path, monkeypatch):
+    _fake_lang_paths(monkeypatch)
+    d = tmp_path / "audio" / "kn" / "causes" / "BANK_KYC_FROZEN"
+    d.mkdir(parents=True)
+    (d / "ask_slow.mp3").write_bytes(MP3 + b"kn")
+    monkeypatch.setattr(tts_api, "AUDIO_DIRS", (tmp_path / "audio",))
+    app = make_app(no_key(), knowledge=_knowledge_kn("ಕನ್ನಡ"))
+    sid = _kn_session(app)
+    r = TestClient(app).get(f"/api/case/{sid}/practice.mp3")
+    assert r.status_code == 200 and r.content == MP3 + b"kn"

@@ -1,6 +1,6 @@
 // Demo input: "hears" text pushed by the demo player (no mic). Resolves null after the no-speech window.
 import { VOICE } from "./config";
-import type { Heard } from "./types";
+import type { Heard, VoiceLang } from "./types";
 import type { ListenHooks, VoiceIn } from "./VoiceIn";
 
 export class DemoIn implements VoiceIn {
@@ -17,7 +17,7 @@ export class DemoIn implements VoiceIn {
     } else this.queue.push(text);
   }
 
-  async listen(_lang: "hi" | "en", hooks: ListenHooks): Promise<Heard | null> {
+  async listen(_lang: VoiceLang, hooks: ListenHooks): Promise<Heard | null> {
     const text =
       this.queue.shift() ??
       (await new Promise<string | null>((resolve) => {

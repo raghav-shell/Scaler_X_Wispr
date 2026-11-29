@@ -6,6 +6,7 @@ import { localPrompt } from "../conversation/localPrompts";
 import { useTiles } from "../conversation/useTiles";
 import { pick, useLang, useT } from "../i18n";
 import { BigText } from "../components/BigText";
+import { EnLine } from "../components/EnLine";
 import { MicButton } from "../components/MicButton";
 import { MicHints } from "../components/MicHints";
 import { ScreenShell } from "../components/ScreenShell";
@@ -108,8 +109,8 @@ export function Slip() {
   };
 
   const shareText = ex
-    ? t("slip_share_text", { office: pick(lang, ex.office_hi, ex.office_en), ask: pick(lang, ex.ask.text_hi, ex.ask.text_en) })
-    : pick(lang, r.prompt.text_hi, r.prompt.text_en);
+    ? t("slip_share_text", { office: pick(lang, ex.office_hi, ex.office_en, ex.office_kn), ask: pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn) })
+    : pick(lang, r.prompt.text_hi, r.prompt.text_en, r.prompt.text_kn);
 
   const doShare = async () => {
     try {
@@ -143,6 +144,7 @@ export function Slip() {
       causeId: r.decision?.cause_id ?? "UNKNOWN",
       titleHi: ex.title_hi,
       titleEn: ex.title_en,
+      titleKn: ex.title_kn ?? null,
       savedAt: new Date().toISOString(),
       explanation: ex,
       slipHtml: html,
@@ -174,16 +176,21 @@ export function Slip() {
           <p className="mb-2">{t("slip_preview_missing")}</p>
           {ex && (
             <>
-              <p className="font-bold">{pick(lang, ex.title_hi, ex.title_en)}</p>
+              <p className="font-bold">{pick(lang, ex.title_hi, ex.title_en, ex.title_kn)}</p>
+              <EnLine text={ex.title_en} />
               <p className="mt-2">
-                <b>{t("ex_where")}:</b> {pick(lang, ex.office_hi, ex.office_en)}
+                <b>{t("ex_where")}:</b> {pick(lang, ex.office_hi, ex.office_en, ex.office_kn)}
               </p>
+              <EnLine text={ex.office_en} />
               <p className="mt-2">
-                <b>{t("ex_say")}:</b> “{pick(lang, ex.ask.text_hi, ex.ask.text_en)}”
+                <b>{t("ex_say")}:</b> “{pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn)}”
               </p>
               <p lang="en" className="mt-1 text-ink/80">“{ex.ask_en}”</p>
               <p className="mt-2">
-                <b>{t("ex_carry")}:</b> {(ex.documents ?? []).map((d) => pick(lang, d.label_hi, d.label_en)).join(", ")}
+                <b>{t("ex_carry")}:</b> {(ex.documents ?? []).map((d) => pick(lang, d.label_hi, d.label_en, d.label_kn)).join(", ")}
+              </p>
+              <p lang="en" className="mt-1 text-ink/80">
+                {lang === "kn" && (ex.documents ?? []).map((d) => d.label_en).join(", ")}
               </p>
             </>
           )}

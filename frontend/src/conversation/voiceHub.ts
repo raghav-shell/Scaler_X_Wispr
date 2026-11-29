@@ -8,6 +8,10 @@ import type { Heard, Prompt, VoiceControllerExt, VoiceState } from "../voice/typ
 import type { Lang } from "../i18n";
 
 type Listener<T> = (v: T) => void;
+// The voice layer's language type. Kannada ("kn", F19) is passed through as-is; the cast
+// keeps this compiling whether or not the voice layer's type already lists "kn".
+type VoiceLang = Parameters<VoiceControllerExt["setLang"]>[0];
+const vl = (l: Lang) => l as VoiceLang;
 
 export class VoiceHub {
   private ctl: VoiceControllerExt;
@@ -28,7 +32,7 @@ export class VoiceHub {
 
   private build(): VoiceControllerExt {
     // voice/index.ts returns the extended controller (VoiceControllerExt).
-    const c = createVoiceController({ lang: this.lang, demo: this.demo }) as VoiceControllerExt;
+    const c = createVoiceController({ lang: vl(this.lang), demo: this.demo }) as VoiceControllerExt;
     this.offs.forEach((off) => off());
     this.offs = [
       c.onState((s) => {
@@ -58,7 +62,7 @@ export class VoiceHub {
   setLang(lang: Lang): void {
     if (lang === this.lang) return;
     this.lang = lang;
-    this.ctl.setLang(lang);
+    this.ctl.setLang(vl(lang));
   }
 
   setDemo(demo: boolean): void {
@@ -73,11 +77,11 @@ export class VoiceHub {
   async play(prompt: Prompt, lang?: Lang): Promise<void> {
     if (!this._unlocked) return;
     if (!lang || lang === this.lang) return this.ctl.play(prompt);
-    this.ctl.setLang(lang);
+    this.ctl.setLang(vl(lang));
     try {
       await this.ctl.play(prompt);
     } finally {
-      this.ctl.setLang(this.lang);
+      this.ctl.setLang(vl(this.lang));
     }
   }
 

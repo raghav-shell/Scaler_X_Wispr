@@ -4,6 +4,7 @@
 npci_seeding_consent:
   title_hi: "आधार को बैंक खाते से जोड़ने और DBT के लिए NPCI पर चालू करने का सहमति पत्र"   # plain Hindi (no सीडिंग/मैपर)
   title_en: "Consent for Aadhaar seeding and DBT (NPCI mapper)"
+  title_kn: "ಆಧಾರ್ ಅನ್ನು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜೋಡಿಸಲು ಮತ್ತು ಸರ್ಕಾರಿ ಹಣಕ್ಕಾಗಿ (DBT) NPCI ನಲ್ಲಿ ಚಾಲೂ ಮಾಡಲು ಒಪ್ಪಿಗೆ ಪತ್ರ"   # Kannada, unreviewed (F19)
   template: consent_form.html.j2
   fields_blank_always: [name, account_no, aadhaar_no, signature, date]   # never pre-filled, never stored
   fields_prefill_if_said: [bank_name, branch, previous_bank]             # only if the person said them

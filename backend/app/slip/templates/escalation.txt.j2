@@ -42,3 +42,6 @@
 {%- endfor %}
 {% endif %}
 {{ L.ref.en }}: {{ ref }} · {{ date }}
+{% if kn_note %}
+{{ kn_note.kn }} / {{ kn_note.en }}
+{% endif %}

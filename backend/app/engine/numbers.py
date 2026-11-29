@@ -1,4 +1,4 @@
-"""Number words → ints for Hindi (Devanagari + Latin) and English, and the
+"""Number words → ints for Hindi (Devanagari + Latin), Kannada (script + Latin) and English, and the
 "since when" duration parser (scout report docs/scout/hindi-number-words-digit-detection.md).
 
 Pure and table driven. Numbers become a duration only next to a unit word
@@ -42,24 +42,52 @@ _HI_RAW: dict[int, str] = {
     98: "atthanve अट्ठानवे", 99: "ninyanve निन्यानवे", 100: "sau hundred सौ",
 }
 
+# Kannada (F19): Kannada script + common Latin ("Kanglish") spellings. 0–19 and the tens are
+# listed; 21–99 are built as <tens stem> + <unit suffix> (ಮೂವತ್ತು → ಮೂವತ್ತ + ೊಂದು = ಮೂವತ್ತೊಂದು).
+_KN_BASE: dict[int, str] = {
+    0: "ಸೊನ್ನೆ sonne", 1: "ಒಂದು ondu", 2: "ಎರಡು eradu yeradu", 3: "ಮೂರು mooru muru", 4: "ನಾಲ್ಕು nalku naalku",
+    5: "ಐದು aidu aydu", 6: "ಆರು aaru", 7: "ಏಳು elu yelu", 8: "ಎಂಟು entu yentu", 9: "ಒಂಬತ್ತು ombattu ombhattu",
+    10: "ಹತ್ತು hattu", 11: "ಹನ್ನೊಂದು hannondu", 12: "ಹನ್ನೆರಡು hanneradu", 13: "ಹದಿಮೂರು hadimooru",
+    14: "ಹದಿನಾಲ್ಕು hadinalku", 15: "ಹದಿನೈದು hadinaidu", 16: "ಹದಿನಾರು hadinaaru", 17: "ಹದಿನೇಳು hadinelu",
+    18: "ಹದಿನೆಂಟು hadinentu", 19: "ಹತ್ತೊಂಬತ್ತು hattombattu", 20: "ಇಪ್ಪತ್ತು ippattu", 30: "ಮೂವತ್ತು moovattu",
+    40: "ನಲವತ್ತು nalavattu", 50: "ಐವತ್ತು aivattu", 60: "ಅರವತ್ತು aravattu", 70: "ಎಪ್ಪತ್ತು eppattu",
+    80: "ಎಂಬತ್ತು embattu", 90: "ತೊಂಬತ್ತು tombattu", 100: "ನೂರು nooru",
+}
+_KN_UNIT_SUFFIX = {1: ("ೊಂದು", "ondu"), 2: ("ೆರಡು", "eradu"), 3: ("ಮೂರು", "mooru"), 4: ("ನಾಲ್ಕು", "nalku"),
+                   5: ("ೈದು", "aidu"), 6: ("ಾರು", "aaru"), 7: ("ೇಳು", "elu"), 8: ("ೆಂಟು", "entu"),
+                   9: ("ೊಂಬತ್ತು", "ombattu")}
+KN_WORDS: dict[int, list[str]] = {n: w.split() for n, w in _KN_BASE.items()}
+for _tens in range(20, 100, 10):
+    _kn_word, _lat = KN_WORDS[_tens][0], KN_WORDS[_tens][1]
+    for _u, (_suf, _lsuf) in _KN_UNIT_SUFFIX.items():
+        _join = "a" if _u in (3, 4) else ""
+        KN_WORDS[_tens + _u] = [_kn_word[:-1] + _suf, _lat[:-1] + _join + _lsuf]
+
 WORD_TO_INT: dict[str, int] = {}
 for _n, _words in _HI_RAW.items():
     for _w in _words.split():
         if _w.endswith("_"):
             continue
         WORD_TO_INT.setdefault(normalize(_w), _n)
+for _n, _ws in KN_WORDS.items():      # Hindi wins any clash (setdefault); test_kannada checks none matter
+    for _w in _ws:
+        WORD_TO_INT.setdefault(normalize(_w), _n)
 
 # Fractions only matter for durations ("dedh saal" = 18 months).
 _FRACTIONS = {normalize(w): v for w, v in {
     "dedh": 1.5, "derh": 1.5, "डेढ़": 1.5, "dhai": 2.5, "ढाई": 2.5, "adha": 0.5, "aadha": 0.5, "आधा": 0.5,
     "sava": 1.25, "सवा": 1.25,
+    "ಒಂದೂವರೆ": 1.5, "onduvare": 1.5, "ಎರಡೂವರೆ": 2.5, "eraduvare": 2.5, "ಅರ್ಧ": 0.5, "ardha": 0.5,
 }.items()}
 
 # unit → months per unit
 _UNITS_RAW = {
-    1.0: "mahina mahine mahino mahinon mahine mahiney mahene month months maheena महीना महीने महीनों माह",
-    12.0: "sal saal saalon varsh baras year years साल सालों वर्ष बरस",
-    0.25: "hafta hafte week weeks हफ्ता हफ्ते सप्ताह",
+    1.0: "mahina mahine mahino mahinon mahine mahiney mahene month months maheena महीना महीने महीनों माह "
+         "ತಿಂಗಳು ತಿಂಗಳ ತಿಂಗಳಿಂದ ತಿಂಗಳಿನಿಂದ ತಿಂಗಳುಗಳಿಂದ ತಿಂಗಳಾಯಿತು ತಿಂಗಳಾಯ್ತು ತಿಂಗಳಾಗಿದೆ ತಿಂಗಳಿಂದಲೂ "
+         "tingalu tingala tingalinda thingalu thingalinda tingla tinglinda",
+    12.0: "sal saal saalon varsh baras year years साल सालों वर्ष बरस "
+          "ವರ್ಷ ವರ್ಷದಿಂದ ವರ್ಷಗಳಿಂದ ವರ್ಷವಾಯಿತು ವರ್ಷಾಯಿತು ವರ್ಷದಿಂದಲೂ varsha varshadinda varshagalinda",
+    0.25: "hafta hafte week weeks हफ्ता हफ्ते सप्ताह ವಾರ ವಾರದಿಂದ ವಾರಗಳಿಂದ ವಾರವಾಯಿತು varadinda",
 }
 UNIT_MONTHS: dict[str, float] = {}
 for _m, _words in _UNITS_RAW.items():
@@ -77,10 +105,18 @@ for _m, _words in _MONTHS_RAW.items():
     for _w in _words.split():
         if not _w.endswith("_"):
             MONTH_NAMES[normalize(_w)] = _m
+# Kannada month names; "since March" is one fused token (ಮಾರ್ಚ್‌ನಿಂದ, ಜನವರಿಯಿಂದ) or name + ಇಂದ/ನಿಂದ.
+_KN_MONTHS = {1: "ಜನವರಿ", 2: "ಫೆಬ್ರವರಿ", 3: "ಮಾರ್ಚ್", 4: "ಏಪ್ರಿಲ್", 5: "ಮೇ", 6: "ಜೂನ್", 7: "ಜುಲೈ", 8: "ಆಗಸ್ಟ್",
+              9: "ಸೆಪ್ಟೆಂಬರ್", 10: "ಅಕ್ಟೋಬರ್", 11: "ನವೆಂಬರ್", 12: "ಡಿಸೆಂಬರ್"}
+MONTH_SINCE: dict[str, int] = {}
+for _m, _name in _KN_MONTHS.items():
+    MONTH_NAMES[normalize(_name)] = _m
+    for _suf in ("ನಿಂದ", "ಯಿಂದ", "ಇಂದ", "ದಿಂದ"):
+        MONTH_SINCE[normalize(_name + _suf)] = _m
 for _ambiguous in ("mar", "jan", "sep"):     # "mar" = died, "jan" = people: need "se" right after
     MONTH_NAMES.pop(_ambiguous, None)
 
-_SE = {normalize(w) for w in ("se", "से", "since", "from")}
+_SE = {normalize(w) for w in ("se", "से", "since", "from", "ಇಂದ", "ನಿಂದ", "inda", "ninda")}
 _YEAR_WORDS = {normalize(w) for w in ("saal bhar", "sal bhar")}
 
 
@@ -128,6 +164,11 @@ def parse_since_months(toks: list[str], now: datetime | None = None) -> int | No
         if unit == 1.0 and i > 0 and toks[i - 1] in {"ek", normalize("एक")}:
             return 1
     if now is not None:
+        for tok in toks:
+            m = MONTH_SINCE.get(tok)
+            if m is not None:
+                diff = (now.month - m) % 12
+                return diff if diff > 0 else 12
         for i, tok in enumerate(toks[:-1]):
             m = MONTH_NAMES.get(tok)
             if m is not None and toks[i + 1] in _SE:

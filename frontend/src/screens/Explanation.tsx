@@ -4,6 +4,7 @@ import { useApp } from "../conversation/AppContext";
 import { textPrompt } from "../conversation/localPrompts";
 import { useTiles } from "../conversation/useTiles";
 import { pick, useLang, useT } from "../i18n";
+import { EnLine } from "../components/EnLine";
 import { BigText } from "../components/BigText";
 import { ExplanationCard } from "../components/ExplanationCard";
 import { Icon } from "../components/icons";
@@ -40,7 +41,9 @@ export function Honesty({ ex, decision }: { ex: ExplanationT; decision: Decision
           {(decision?.alternatives ?? []).length > 0 && (
             <ul className="mt-2 list-disc pl-6">
               {decision!.alternatives!.map((a) => (
-                <li key={a.cause_id}>{pick(lang, a.check_hi, a.check_en)}</li>
+                <li key={a.cause_id}>{pick(lang, a.check_hi, a.check_en, a.check_kn)}
+                  <EnLine text={a.check_en} />
+                </li>
               ))}
             </ul>
           )}
@@ -95,24 +98,29 @@ export function Explanation() {
   const docs = ex.documents ?? [];
   return (
     <ScreenShell>
-      <h1 className="text-[1.6rem] font-bold leading-snug text-brand">{pick(lang, ex.title_hi, ex.title_en)}</h1>
+      <h1 className="text-[1.6rem] font-bold leading-snug text-brand">
+        {pick(lang, ex.title_hi, ex.title_en, ex.title_kn)}
+        <EnLine text={ex.title_en} />
+      </h1>
       <Honesty ex={ex} decision={r.decision} />
 
       <ExplanationCard title={t("ex_what")} icon={<MessageSquareText size={26} />} onReplay={() => void voice.say(ex.explain)} tone="strong">
-        <p>{pick(lang, ex.explain.text_hi, ex.explain.text_en)}</p>
+        <p>{pick(lang, ex.explain.text_hi, ex.explain.text_en, ex.explain.text_kn)}</p>
+        <EnLine text={ex.explain.text_en} className="mt-1" />
       </ExplanationCard>
 
       <ExplanationCard
         title={t("ex_where")}
         icon={<Building2 size={26} />}
-        onReplay={() => void voice.say(textPrompt("office", ex.office_hi, ex.office_en))}
+        onReplay={() => void voice.say(textPrompt("office", ex.office_hi, ex.office_en, null, ex.office_kn))}
       >
-        <p className="font-bold">{pick(lang, ex.office_hi, ex.office_en)}</p>
+        <p className="font-bold">{pick(lang, ex.office_hi, ex.office_en, ex.office_kn)}</p>
+        <EnLine text={ex.office_en} />
         {ex.no_bank_visit && <p className="mt-1 font-bold text-brand">{t("ex_no_bank")}</p>}
       </ExplanationCard>
 
       <ExplanationCard title={t("ex_say")} icon={<MessageSquareText size={26} />} onReplay={() => void voice.say(ex.ask)}>
-        <p className="font-bold">“{pick(lang, ex.ask.text_hi, ex.ask.text_en)}”</p>
+        <p className="font-bold">“{pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn)}”</p>
         <PracticeButton ex={ex} />
       </ExplanationCard>
 
@@ -127,7 +135,8 @@ export function Explanation() {
                   className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-brand/25 bg-paper p-2 text-center text-xl"
                 >
                   <Icon name={d.icon} size={36} />
-                  <span className="leading-tight [overflow-wrap:anywhere]">{pick(lang, d.label_hi, d.label_en)}</span>
+                  <span className="leading-tight [overflow-wrap:anywhere]">{pick(lang, d.label_hi, d.label_en, d.label_kn)}</span>
+                  <EnLine text={d.label_en} className="leading-tight break-words" />
                 </button>
               </li>
             ))}
@@ -145,7 +154,7 @@ export function Explanation() {
           <ul className="flex flex-col gap-1">
             {ex.helplines!.map((h) => (
               <li key={h.id}>
-                {pick(lang, h.label_hi, h.label_en)} {!h.verified && <span className="text-ink/75">{t("ex_confirm_tag")}</span>}
+                {pick(lang, h.label_hi, h.label_en, h.label_kn)} {!h.verified && <span className="text-ink/75">{t("ex_confirm_tag")}</span>}
               </li>
             ))}
           </ul>

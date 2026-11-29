@@ -126,3 +126,8 @@ cd frontend && npm run dev           # local UI dev (proxy /api → :3000 or :80
 - Run **qa-evaluator** after each feature and **gatekeeper** before every merge to `main`. One FAIL = don't merge.
 - Never let two agents edit the same file at the same time. Shared files (`requirements.txt`, `package.json`) are changed one agent at a time.
 - Each agent ends with the report format in docs/09 §3; route its "needs from other agents" lines.
+
+## 10. Team rules and hand-off (added 30 Nov 2026)
+- **Commits and PRs show only the repo owner's name.** Never add `Co-Authored-By: Claude`, "Generated with Claude Code" or any AI attribution.
+- **Never narrow scope** to save time or usage; order the work instead.
+- **Current state, in-progress work and next steps are in `HANDOFF.md`.** Read it before doing anything else. Decisions #1–#71 are in `docs/DECISIONS.md`; Codex agents use `AGENTS.md`.

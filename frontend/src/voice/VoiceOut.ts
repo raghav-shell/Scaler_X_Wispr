@@ -1,38 +1,70 @@
 // Output chain (docs/03 §11–§12): pre-rendered audio_sequence → POST /api/tts (Sarvam) →
-// speechSynthesis (only with a real Hindi voice) → text only. Every play() settles; stop() ends it.
+// speechSynthesis (only with a real Hindi / Kannada voice) → text only. Every play() settles; stop() ends it.
+// Kannada sessions (F19) speak `text_kn`; without it they speak the Hindi line (DECISIONS #66).
 import { getAudioContext, isUnlocked } from "./audio";
 import { pickVoice } from "./capabilities";
 import { VOICE } from "./config";
-import type { Prompt } from "./types";
+import { bufferRate, synthRate } from "./practice";
+import type { Prompt, VoiceLang } from "./types";
 
 export type OutputPath = "clips" | "tts" | "synth" | "text" | "none";
 
+/** Pacing for one play() (F25 practice, DECISIONS #71 demo speed). */
+export interface PlayOptions {
+  /** Speed multiplier (demo 1.5×); default 1. */
+  rate?: number;
+  /** Practice: slow TTS (pace 0.8), speechSynthesis 0.8, normal-speed clips at 0.85. */
+  practice?: boolean;
+  /** The clips are already slow (practice.mp3 / ask_slow): do not slow them again. */
+  clipsAreSlow?: boolean;
+}
+
 export interface OutputPlan {
   text: string;
+  /** Language of `text` (a kn prompt without text_kn is spoken in Hindi). */
+  speakLang: VoiceLang;
   clips: string[];
   steps: OutputPath[];
 }
 
 /** Pure: which outputs to try, in order, for this prompt. */
+/** Pure: the line to speak for this session language and the language it is in. */
+export function pickSpokenText(prompt: Prompt, lang: VoiceLang): { text: string; speakLang: VoiceLang } {
+  const kn = (prompt.text_kn ?? "").trim();
+  if (lang === "kn" && kn) return { text: kn, speakLang: "kn" };
+  if (lang === "en" && prompt.text_en) return { text: prompt.text_en, speakLang: "en" };
+  if (prompt.text_hi) return { text: prompt.text_hi, speakLang: "hi" };
+  return { text: prompt.text_en || "", speakLang: "en" };
+}
+
 export function planOutput(
   prompt: Prompt,
-  lang: "hi" | "en",
-  o: { unlocked: boolean; webAudio: boolean; sarvamTts: boolean; hindiVoice: boolean; enVoice: boolean },
+  lang: VoiceLang,
+  o: {
+    unlocked: boolean;
+    webAudio: boolean;
+    sarvamTts: boolean;
+    hindiVoice: boolean;
+    kannadaVoice?: boolean;
+    enVoice: boolean;
+  },
 ): OutputPlan {
-  const text = (lang === "hi" ? prompt.text_hi : prompt.text_en) || prompt.text_hi || prompt.text_en || "";
-  if (!prompt.speak || !o.unlocked) return { text, clips: [], steps: ["none"] };
-  // Pre-rendered clips are Hindi (docs/03 §11); in English mode they are skipped.
-  const clips = lang === "hi" ? (prompt.audio_sequence ?? []).filter(Boolean) : [];
+  const { text, speakLang } = pickSpokenText(prompt, lang);
+  if (!prompt.speak || !o.unlocked) return { text, speakLang, clips: [], steps: ["none"] };
+  // Pre-rendered clips exist for Hindi and Kannada (the server builds audio_sequence for the
+  // session language, docs/03 §11); in English mode they are skipped.
+  const clips = lang !== "en" ? (prompt.audio_sequence ?? []).filter(Boolean) : [];
   const steps: OutputPath[] = [];
   if (clips.length) steps.push("clips");
   if (o.sarvamTts && text) steps.push("tts");
-  if (text && (lang === "hi" ? o.hindiVoice : o.enVoice)) steps.push("synth");
+  const voiceOk = speakLang === "hi" ? o.hindiVoice : speakLang === "kn" ? !!o.kannadaVoice : o.enVoice;
+  if (text && voiceOk) steps.push("synth");
   steps.push("text");
-  return { text, clips, steps };
+  return { text, speakLang, clips, steps };
 }
 
-export function textOnlyDelayMs(text: string): number {
-  return Math.min(VOICE.textOnlyMaxMs, text.length * VOICE.textOnlyMsPerChar);
+export function textOnlyDelayMs(text: string, rate: number = 1): number {
+  return Math.round(Math.min(VOICE.textOnlyMaxMs, text.length * VOICE.textOnlyMsPerChar) / (rate > 0 ? rate : 1));
 }
 
 class LruCache<V> {
@@ -84,10 +116,13 @@ export class VoiceOut {
   playingSince: number | null = null;
   sarvamTts = false;
   hindiVoice = false;
+  kannadaVoice = false;
   /** Last path actually used (for the helpers' status chip). */
   lastPath: OutputPath = "none";
 
-  async play(prompt: Prompt, lang: "hi" | "en"): Promise<void> {
+  async play(prompt: Prompt, lang: VoiceLang, opts: PlayOptions = {}): Promise<void> {
+    const rate = opts.rate ?? 1;
+    const practice = !!opts.practice;
     this.stop();
     this.playingSince = null;
     const ac = new AbortController();
@@ -98,6 +133,7 @@ export class VoiceOut {
       webAudio: !!ctx,
       sarvamTts: this.sarvamTts,
       hindiVoice: this.hindiVoice,
+      kannadaVoice: this.kannadaVoice,
       enVoice: !!pickVoice("en"),
     });
     for (const step of plan.steps) {
@@ -105,17 +141,26 @@ export class VoiceOut {
       this.lastPath = step;
       try {
         if (step === "none") return;
-        if (step === "clips" && (await this.playClips(plan.clips, ac.signal))) return;
-        if (step === "tts" && (await this.playTts(plan.text, lang, ac.signal))) return;
-        if (step === "synth" && (await this.playSynth(plan.text, lang, ac.signal))) return;
+        if (step === "clips" && (await this.playClips(plan.clips, ac.signal, bufferRate(rate, practice && !opts.clipsAreSlow)))) return;
+        if (step === "tts" && (await this.playTts(plan.text, plan.speakLang, ac.signal, practice, bufferRate(rate, false)))) return;
+        if (step === "synth" && (await this.playSynth(plan.text, plan.speakLang, ac.signal, synthRate(rate, practice)))) return;
         if (step === "text") {
-          await this.sleep(textOnlyDelayMs(plan.text), ac.signal);
+          await this.sleep(textOnlyDelayMs(plan.text, rate), ac.signal);
           return;
         }
       } catch {
         /* try next step */
       }
     }
+  }
+
+  /** Silent pause (between practice phrases); stop() ends it early. Resolves false if stopped. */
+  async pause(ms: number): Promise<boolean> {
+    this.stop();
+    const ac = new AbortController();
+    this.abort = ac;
+    await this.sleep(ms, ac.signal);
+    return !ac.signal.aborted;
   }
 
   /** Preload clips (e.g. tile labels) into the decoded cache. Never throws. */
@@ -165,7 +210,7 @@ export class VoiceOut {
     return buf;
   }
 
-  private async playClips(urls: string[], signal: AbortSignal): Promise<boolean> {
+  private async playClips(urls: string[], signal: AbortSignal, pbr: number = 1): Promise<boolean> {
     const ctx = getAudioContext();
     if (!ctx || !urls.length) return false;
     // Decode the whole line first; if any part is missing, the whole line goes to TTS (docs/03 §11).
@@ -175,10 +220,10 @@ export class VoiceOut {
     } catch {
       return false;
     }
-    return this.playBuffers(ctx, bufs, signal);
+    return this.playBuffers(ctx, bufs, signal, pbr);
   }
 
-  private playBuffers(ctx: AudioContext, bufs: AudioBuffer[], signal: AbortSignal): Promise<boolean> {
+  private playBuffers(ctx: AudioContext, bufs: AudioBuffer[], signal: AbortSignal, pbr: number = 1): Promise<boolean> {
     if (signal.aborted) return Promise.resolve(true);
     return new Promise<boolean>((resolve) => {
       let t = ctx.currentTime + 0.03;
@@ -187,9 +232,10 @@ export class VoiceOut {
       bufs.forEach((b, i) => {
         const s = ctx.createBufferSource();
         s.buffer = b;
+        s.playbackRate.value = pbr;
         s.connect(ctx.destination);
         s.start(t);
-        t += b.duration + (i < bufs.length - 1 ? gap : 0);
+        t += b.duration / pbr + (i < bufs.length - 1 ? gap : 0);
         srcs.push(s);
       });
       this.sources = srcs;
@@ -209,15 +255,21 @@ export class VoiceOut {
     });
   }
 
-  private async playTts(text: string, lang: "hi" | "en", signal: AbortSignal): Promise<boolean> {
+  private async playTts(
+    text: string,
+    lang: VoiceLang,
+    signal: AbortSignal,
+    slow: boolean = false,
+    pbr: number = 1,
+  ): Promise<boolean> {
     const ctx = getAudioContext();
     if (!ctx) return false;
-    const key = `tts:${lang}:${text}`;
+    const key = `tts:${lang}:${slow ? "slow" : "n"}:${text}`;
     let buf = this.cache.get(key);
     if (!buf) {
       const res = await fetchWithTimeout(
         "/api/tts",
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang, slow: false }) },
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang, slow }) },
         VOICE.ttsFetchMs,
         signal,
       );
@@ -225,10 +277,10 @@ export class VoiceOut {
       buf = await decode(ctx, await res.arrayBuffer());
       this.cache.set(key, buf);
     }
-    return this.playBuffers(ctx, [buf], signal);
+    return this.playBuffers(ctx, [buf], signal, pbr);
   }
 
-  private playSynth(text: string, lang: "hi" | "en", signal: AbortSignal): Promise<boolean> {
+  private playSynth(text: string, lang: VoiceLang, signal: AbortSignal, rate: number = 0.9): Promise<boolean> {
     const voice = pickVoice(lang);
     if (!voice || typeof SpeechSynthesisUtterance === "undefined") return Promise.resolve(false);
     const s = window.speechSynthesis;
@@ -248,14 +300,14 @@ export class VoiceOut {
       const u = new SpeechSynthesisUtterance(text);
       u.voice = voice;
       u.lang = voice.lang;
-      u.rate = 0.9;
+      u.rate = rate;
       u.onstart = () => {
         started = true;
         this.playingSince = performance.now();
       };
       u.onend = () => done(true);
       u.onerror = () => done(started);
-      const watchdog = setTimeout(() => done(true), text.length * VOICE.synthMsPerChar + VOICE.synthExtraMs);
+      const watchdog = setTimeout(() => done(true), (text.length * VOICE.synthMsPerChar) / Math.min(1, rate) + VOICE.synthExtraMs);
       // If it never starts, the voice is not really there: fall back to text.
       const startTimer = setTimeout(() => {
         if (!started) {

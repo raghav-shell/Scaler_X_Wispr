@@ -2,7 +2,7 @@
 {# NPCI Aadhaar seeding consent form, A4 portrait, bilingual (docs/02 §10.1).
    Name, account number, Aadhaar number, signature and date are ALWAYS blank:
    this template has no variable for them, so nothing can ever be filled in. #}
-<html lang="hi">
+<html lang="{{ lc }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,15 @@ html { font-family: "Noto Sans Slip", "Noto Sans Devanagari Slip"; color: #000; 
 body { margin: 0; font-size: 11.5pt; line-height: 1.4; }
 @media screen { body { max-width: 210mm; margin: 0 auto; padding: 6mm; font-size: 17px; } }
 :lang(hi) { font-family: "Noto Sans Devanagari Slip", "Noto Sans Slip"; }
+{% if lc == "kn" %}
+html { font-family: "Noto Sans Slip", "Noto Sans Kannada Slip", "Noto Sans Devanagari Slip"; }
+:lang(kn) { font-family: "Noto Sans Kannada Slip", "Noto Sans Devanagari Slip", "Noto Sans Slip"; }
+/* Kannada glyphs are taller than Devanagari: tighten so the document keeps its page count. */
+@media print { body { font-size: 11.5pt; line-height: 1.32; } }
+html[lang="kn"] p { margin: 2mm 0; }
+html[lang="kn"] .field { margin: 2.5mm 0; }
+html[lang="kn"] .foot { margin-top: 4mm; font-size: 8.5pt; }
+{% endif %}
 h1 { font-size: 14pt; margin: 0 0 4mm 0; border-bottom: 1.5pt solid #000; padding-bottom: 2mm; }
 p { margin: 2.5mm 0; }
 .hi, .en { display: block; }
@@ -32,57 +41,58 @@ p { margin: 2.5mm 0; }
 </style>
 </head>
 <body>
-<h1><span class="hi" lang="hi">{{ title.hi }}</span><span class="en">{{ title.en }}</span></h1>
+<h1><span class="hi" lang="{{ lc }}">{{ title.hi }}</span><span class="en">{{ title.en }}</span></h1>
 
-<p data-test="to"><span class="hi" lang="hi">{{ to.hi }}</span><span class="en">{{ to.en }}</span></p>
+<p data-test="to"><span class="hi" lang="{{ lc }}">{{ to.hi }}</span><span class="en">{{ to.en }}</span></p>
 
-<p><b><span class="en">{{ L.subject_en }}</span><span class="hi" lang="hi">{{ L.subject_hi }}</span></b></p>
+<p><b><span class="en">{{ L.subject_en }}</span><span class="hi" lang="{{ lc }}">{{ L.subject_hi }}</span></b></p>
 
 <div class="field" data-test="name">
-  <span class="label">{{ L.name.en }} / <span lang="hi">{{ L.name.hi }}</span>:</span>
+  <span class="label">{{ L.name.en }} / <span lang="{{ lc }}">{{ L.name.hi }}</span>:</span>
   <span class="line"></span>
-  <span class="hand">({{ L.by_hand.en }} / <span lang="hi">{{ L.by_hand.hi }}</span>)</span>
+  <span class="hand">({{ L.by_hand.en }} / <span lang="{{ lc }}">{{ L.by_hand.hi }}</span>)</span>
 </div>
 
 <div class="field" data-test="account">
-  <span class="label">{{ L.account.en }} / <span lang="hi">{{ L.account.hi }}</span>:</span><br>
+  <span class="label">{{ L.account.en }} / <span lang="{{ lc }}">{{ L.account.hi }}</span>:</span><br>
   <span class="boxes">{% for _ in range(account_boxes) %}<span class="b"></span>{% endfor %}</span>
-  <span class="hand">({{ L.by_hand.en }} / <span lang="hi">{{ L.by_hand.hi }}</span>)</span>
+  <span class="hand">({{ L.by_hand.en }} / <span lang="{{ lc }}">{{ L.by_hand.hi }}</span>)</span>
 </div>
 
 <div class="field" data-test="aadhaar">
-  <span class="label">{{ L.aadhaar.en }} / <span lang="hi">{{ L.aadhaar.hi }}</span>:</span><br>
+  <span class="label">{{ L.aadhaar.en }} / <span lang="{{ lc }}">{{ L.aadhaar.hi }}</span>:</span><br>
   <span class="boxes">{% for g in range(aadhaar_groups) %}{% for _ in range(4) %}<span class="b"></span>{% endfor %}{% if not loop.last %}<span class="gap"></span>{% endif %}{% endfor %}</span>
-  <span class="hand">({{ L.by_hand_counter.en }} / <span lang="hi">{{ L.by_hand_counter.hi }}</span>)</span>
+  <span class="hand">({{ L.by_hand_counter.en }} / <span lang="{{ lc }}">{{ L.by_hand_counter.hi }}</span>)</span>
 </div>
 
-<p><span class="en">{{ L.consent_en }}</span><span class="hi" lang="hi">{{ L.consent_hi }}</span></p>
+<p><span class="en">{{ L.consent_en }}</span><span class="hi" lang="{{ lc }}">{{ L.consent_hi }}</span></p>
 
 {% if show_previous_bank %}
 <div class="field" data-test="previous-bank">
   <span class="en">{{ L.prev_bank_en }} {% if previous_bank %}<span class="prefilled">{{ previous_bank }}</span>{% else %}<span class="line"></span>{% endif %}</span>
-  <span class="hi" lang="hi">{{ L.prev_bank_hi }}</span>
-  <span class="en">{{ L.move_en }}</span><span class="hi" lang="hi">{{ L.move_hi }}</span>
+  <span class="hi" lang="{{ lc }}">{{ L.prev_bank_hi }}</span>
+  <span class="en">{{ L.move_en }}</span><span class="hi" lang="{{ lc }}">{{ L.move_hi }}</span>
 </div>
 {% endif %}
 
 {% if authorise %}
-<p><span class="chk"></span>{{ L.authorise_en }}<span class="hi" lang="hi">{{ L.authorise_hi }}</span></p>
+<p><span class="chk"></span>{{ L.authorise_en }}<span class="hi" lang="{{ lc }}">{{ L.authorise_hi }}</span></p>
 {% endif %}
 
-<p><b>{{ L.purpose.en }} / <span lang="hi">{{ L.purpose.hi }}</span>:</b> <span lang="hi">{{ purpose.hi }}</span> / {{ purpose.en }}
+<p><b>{{ L.purpose.en }} / <span lang="{{ lc }}">{{ L.purpose.hi }}</span>:</b> <span lang="{{ lc }}">{{ purpose.hi }}</span> / {{ purpose.en }}
   {% if ref %}&nbsp;&nbsp;&nbsp;<b>{{ L.ref.en }}:</b> {{ ref }}{% endif %}
 </p>
-<p><b>{{ L.date.en }} / <span lang="hi">{{ L.date.hi }}</span>:</b> <span class="line" style="min-width:45mm" data-test="date"></span></p>
+<p><b>{{ L.date.en }} / <span lang="{{ lc }}">{{ L.date.hi }}</span>:</b> <span class="line" style="min-width:45mm" data-test="date"></span></p>
 
 <div class="field" data-test="signature">
-  <span class="label">{{ L.signature.en }} / <span lang="hi">{{ L.signature.hi }}</span>:</span>
+  <span class="label">{{ L.signature.en }} / <span lang="{{ lc }}">{{ L.signature.hi }}</span>:</span>
   <span class="sign"></span>
 </div>
 
 <div class="foot">
   {{ footer_en }} {{ L.not_stored_en }}<br>
-  <span lang="hi">{{ L.footer_hi }} {{ L.not_stored_hi }}</span>
+  <span lang="{{ lc }}">{{ L.footer_hi }} {{ L.not_stored_hi }}</span>
+  {% if kn_note %}<br><span data-test="kn-unreviewed"><span lang="kn">{{ kn_note.kn }}</span> / {{ kn_note.en }}</span>{% endif %}
 </div>
 </body>
 </html>

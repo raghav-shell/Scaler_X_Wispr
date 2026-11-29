@@ -3,7 +3,8 @@ import { CalendarClock, Check, Clock, Trash2, X } from "lucide-react";
 import { postOutcome } from "../api/client";
 import { useApp } from "../conversation/AppContext";
 import { localPrompt, textPrompt } from "../conversation/localPrompts";
-import { pick, useLang, useT } from "../i18n";
+import { locale, pick, useLang, useT } from "../i18n";
+import { EnLine } from "../components/EnLine";
 import { BackBar } from "../components/BackBar";
 import { Icon } from "../components/icons";
 import { deleteSlip, listSlips, storageAvailable, updateOutcome, type SavedSlip } from "../storage/savedSlips";
@@ -40,7 +41,7 @@ export function Saved() {
     else if (o === "not_resolved") void voice.say(localPrompt("outcome_no"));
     else {
       // Replay office + sentence (docs/08 S9 "Abhi gaye nahi").
-      await voice.say(textPrompt("office", ex.office_hi, ex.office_en));
+      await voice.say(textPrompt("office", ex.office_hi, ex.office_en, null, ex.office_kn));
       await voice.say(ex.ask);
     }
   };
@@ -55,9 +56,11 @@ export function Saved() {
 
         {open ? (
           <section className="flex flex-col gap-4">
-            <h2 className="text-[1.5rem] font-bold text-brand">{pick(lang, open.titleHi, open.titleEn)}</h2>
+            <h2 className="text-[1.5rem] font-bold text-brand">{pick(lang, open.titleHi, open.titleEn, open.titleKn)}
+              <EnLine text={open.titleEn} />
+            </h2>
             <p className="text-xl">
-              {new Date(open.savedAt).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN")} {open.ref ? `· ${open.ref}` : ""}
+              {new Date(open.savedAt).toLocaleDateString(locale(lang))} {open.ref ? `· ${open.ref}` : ""}
             </p>
             <p className="text-[1.6rem] font-bold">{t("saved_did_it_work")}</p>
             <div className="grid grid-cols-3 gap-2">
@@ -85,16 +88,18 @@ export function Saved() {
               <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl">
                 <p className="font-bold">{t("outcome_recap")}</p>
                 <p className="mt-2">
-                  <b>{t("ex_where")}:</b> {pick(lang, open.explanation.office_hi, open.explanation.office_en)}
+                  <b>{t("ex_where")}:</b> {pick(lang, open.explanation.office_hi, open.explanation.office_en, open.explanation.office_kn)}
                 </p>
+                <EnLine text={open.explanation.office_en} />
                 <p className="mt-2">
-                  <b>{t("ex_say")}:</b> “{pick(lang, open.explanation.ask.text_hi, open.explanation.ask.text_en)}”
+                  <b>{t("ex_say")}:</b> “{pick(lang, open.explanation.ask.text_hi, open.explanation.ask.text_en, open.explanation.ask.text_kn)}”
                 </p>
                 <ul className="mt-2 grid grid-cols-2 gap-2">
                   {(open.explanation.documents ?? []).map((d) => (
                     <li key={d.id} className="flex flex-col items-center gap-1 rounded-xl bg-paper p-2 text-center">
                       <Icon name={d.icon} size={32} />
-                      <span className="[overflow-wrap:anywhere]">{pick(lang, d.label_hi, d.label_en)}</span>
+                      <span className="[overflow-wrap:anywhere]">{pick(lang, d.label_hi, d.label_en, d.label_kn)}</span>
+                      <EnLine text={d.label_en} className="[overflow-wrap:anywhere]" />
                     </li>
                   ))}
                 </ul>
@@ -122,9 +127,9 @@ export function Saved() {
                 >
                   <CalendarClock size={32} className="shrink-0 text-brand" aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="block text-xl font-bold [overflow-wrap:anywhere]">{pick(lang, s.titleHi, s.titleEn)}</span>
+                    <span className="block text-xl font-bold [overflow-wrap:anywhere]">{pick(lang, s.titleHi, s.titleEn, s.titleKn)}</span>
                     <span className="block text-xl text-ink/75">
-                      {new Date(s.savedAt).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN")}
+                      {new Date(s.savedAt).toLocaleDateString(locale(lang))}
                       {s.outcome ? ` · ${t(s.outcome === "resolved" ? "outcome_yes" : s.outcome === "not_resolved" ? "outcome_no" : "outcome_not_visited")}` : ""}
                     </span>
                   </span>

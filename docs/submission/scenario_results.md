@@ -1,11 +1,11 @@
 # Scenario results
 
-Generated 2026-11-29 18:34 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge fe297d663252). Scripted conversations through the real rule engine, no keys, no LLM.
+Generated 2026-11-29 23:43 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge b46904c9e019). Scripted conversations through the real rule engine, no keys, no LLM.
 
 | Metric | Value |
 |---|---|
-| Scenarios passing every check | 72/72 (100%) |
-| Cause accuracy (all scenarios with an expected cause) | 70/70 (100%) |
+| Scenarios passing every check | 76/76 (100%) |
+| Cause accuracy (all scenarios with an expected cause) | 74/74 (100%) |
 | Cause accuracy (golden flows G1–G7, voice + tap + mishearing) | 21/21 (100%) |
 | Average user turns to the decision (golden) | 3.4 |
 | Average user turns to the slip (golden) | 4.4 |
@@ -84,3 +84,7 @@ Generated 2026-11-29 18:34 UTC by `scripts/run_scenarios.py` from `backend/tests
 | G7_resolved | outage, voice | PEN_LIFE_CERT_NOT_RECORDED | PEN_LIFE_CERT_NOT_RECORDED | 5 | – | yes |
 | RB_low_conf_others_affected | low_confidence, readback, voice | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 4 | – | yes |
 | RB_status_fuzzy_70_85 | status_text, helper, readback, voice | PMK_EKYC_PENDING | PMK_EKYC_PENDING | 4 | – | yes |
+| KN_G1_voice | kannada, language, voice | PEN_BIOMETRIC_FAIL_VERIFICATION | PEN_BIOMETRIC_FAIL_VERIFICATION | 5 | 6 | yes |
+| KN_G1_tap | kannada, language, tap_only | PEN_BIOMETRIC_FAIL_VERIFICATION | PEN_BIOMETRIC_FAIL_VERIFICATION | 6 | 7 | yes |
+| KN_G3_voice | kannada, language, voice | LPG_NOT_AUTHENTICATED | LPG_NOT_AUTHENTICATED | 3 | 4 | yes |
+| KN_G3_tap | kannada, language, tap_only | LPG_NOT_AUTHENTICATED | LPG_NOT_AUTHENTICATED | 4 | 5 | yes |

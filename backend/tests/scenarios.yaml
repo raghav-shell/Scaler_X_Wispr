@@ -1314,3 +1314,153 @@ scenarios:
       expect: {decision: true}
   expect:
     cause_id: PMK_EKYC_PENDING
+
+# ── Kannada (F19; DECISIONS #65/#66). Same engine and rules; only the language of input/output changes.
+- id: KN_G1_voice
+  title: G1 spoken in Kannada (pension stopped 3 months, thumb failed) in a kn session
+  tags: [kannada, language, voice]
+  session: {lang: kn}
+  mode: voice
+  turns:
+    - say: "ನನ್ನ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಮೂರು ತಿಂಗಳಿಂದ ಬಂದಿಲ್ಲ"
+      expect: {screen: confirm, lang: kn}
+    - say: "ಹೌದು, ಸರಿ"
+    - q: others_affected
+      say: "ನನ್ನದು ಮಾತ್ರ"
+    - q: life_cert_done
+      say: "ಗೊತ್ತಿಲ್ಲ"
+    - q: biometric_failed
+      say: "ಹೆಬ್ಬೆಟ್ಟು ಹತ್ತಲಿಲ್ಲ"
+      expect: {decision: true}
+    - to_slip: true
+      expect: {screen: slip}
+  expect:
+    cause_id: PEN_BIOMETRIC_FAIL_VERIFICATION
+    lang: kn
+    max_user_turns: 6
+    max_turns_to_slip: 6
+
+- id: KN_G1_tap
+  title: G1 by tiles only in a kn session
+  tags: [kannada, language, tap_only]
+  session: {lang: kn}
+  mode: tap
+  answers:
+    others_affected: "no"
+    life_cert_done: unknown
+    biometric_failed: finger
+  turns:
+    - tap: [pension, scheme.pension_unknown, scheme.pension_oldage]
+    - tap: [stopped, symptom.stopped]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+      expect: {screen: slip}
+  expect:
+    cause_id: PEN_BIOMETRIC_FAIL_VERIFICATION
+    lang: kn
+    max_user_turns: 6
+
+- id: KN_G3_voice
+  title: G3 spoken in Kannada (gas at full price, never authenticated) in a kn session
+  tags: [kannada, language, voice]
+  session: {lang: kn}
+  mode: voice
+  turns:
+    - say: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಈಗ ಪೂರ್ತಿ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆ, ಸಬ್ಸಿಡಿ ಇಲ್ಲ"
+      expect: {screen: confirm, lang: kn}
+    - say: "ಹೌದು"
+    - q: lpg_auth_done
+      say: "ಇಲ್ಲ"
+      expect: {decision: true}
+    - to_slip: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+    lang: kn
+    max_user_turns: 6
+    max_turns_to_slip: 6
+
+- id: KN_G3_tap
+  title: G3 by tiles only in a kn session
+  tags: [kannada, language, tap_only]
+  session: {lang: kn}
+  mode: tap
+  answers:
+    lpg_auth_done: "no"
+  turns:
+    - tap: [lpg, gas, scheme.lpg]
+    - tap: [lpg_full_price, symptom.lpg_full_price]
+    - confirm: "yes"
+    - auto: true
+    - to_slip: true
+  expect:
+    cause_id: LPG_NOT_AUTHENTICATED
+    lang: kn
+    max_user_turns: 6
+
+# ── Spoken controls on the tell and status-text screens (docs/08 §11.5), Hindi and Kannada.
+- id: CTRL_tell_spoken
+  title: 'At the tell screen: "dobara" repeats, "wapas" never errors, "shuru se" stays on a clean tell'
+  tags: [control, voice]
+  mode: voice
+  answers:
+    others_affected: haan sabki
+  turns:
+    - say: "dobara"
+      expect: {state: listen_story, same_as_previous: true}
+    - say: "wapas"
+      expect: {state_in: [listen_story, consent]}
+    - say: "shuru se"
+      optional_if_screen_not: [tell]
+      expect: {state_in: [listen_story, consent]}
+    - tap: ["yes"]
+      optional_if_screen_not: [consent]
+    - say: "Meri pension band ho gayi"
+    - confirm: "yes"
+    - auto: true
+  expect:
+    cause_id: STATE_SIDE_BLOCK
+
+- id: CTRL_status_text_spoken
+  title: 'At the status-text step (helper): "dobara" repeats, "wapas" goes back to confirm, "shuru se" restarts'
+  tags: [control, voice, helper, status_text]
+  session: {helper_mode: true}
+  mode: voice
+  turns:
+    - say: "Inka kisan samman nidhi ka paisa nahi aaya"
+    - confirm: "yes"
+      expect: {screen: status_text}
+    - say: "dobara"
+      expect: {screen: status_text, same_as_previous: true}
+    - say: "wapas"
+      expect: {state: confirm}
+    - confirm: "yes"
+      expect: {screen: status_text}
+    - say: "shuru se"
+      expect:
+        state_in: [listen_story, consent]
+        slots: {scheme: unknown, symptom: unknown}
+  expect:
+    cause_id: null
+
+- id: KN_CTRL_spoken
+  title: 'Kannada spoken controls: ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ (repeat) at tell, ಹಿಂದೆ (back) at a question, ಮೊದಲಿನಿಂದ ಶುರು ಮಾಡಿ (restart)'
+  tags: [control, voice, kannada, language]
+  session: {lang: kn}
+  mode: voice
+  turns:
+    - say: "ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ"
+      expect: {state: listen_story, same_as_previous: true, lang: kn}
+    - say: "ನನ್ನ ವೃದ್ಧಾಪ್ಯ ವೇತನ ಮೂರು ತಿಂಗಳಿಂದ ಬಂದಿಲ್ಲ"
+      expect: {screen: confirm}
+    - say: "ಹೌದು, ಸರಿ"
+    - q: others_affected
+      say: "ನನ್ನದು ಮಾತ್ರ"
+    - say: "ಹಿಂದೆ"
+      expect: {restores_previous: true}
+    - say: "ಮೊದಲಿನಿಂದ ಶುರು ಮಾಡಿ"
+      expect:
+        state_in: [listen_story, consent]
+        slots: {scheme: unknown, symptom: unknown}
+  expect:
+    cause_id: null

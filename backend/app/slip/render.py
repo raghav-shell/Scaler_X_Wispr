@@ -5,6 +5,12 @@ the decision, enumerated session slots, the ref and the date. Free text the pers
 (transcripts, RuleHit.detail_en) is never printed. The only free-text slots that may be
 printed are bank names on the consent form, and only if they contain no digit.
 
+Languages (F19, DECISIONS #65/#66): every document is bilingual, a *local* column plus
+English. The local column is Hindi, or Kannada for ``session.lang == "kn"``. In the view
+model each pair is ``{"hi": <local text>, "en": <English>}`` (the key name is kept so hi
+documents are byte-for-byte unchanged) and ``lc`` is the local language code used for
+the ``lang=`` attributes. A missing Kannada value falls back to Hindi.
+
 Public API (docs/PHASE1_INTERFACES §4):
     render_slip(session, kn, now, fmt)            -> bytes   fmt: "html" | "pdf" | "png"
     render_consent_form(session, kn, now, fmt)    -> bytes   fmt: "html" | "pdf"
@@ -78,10 +84,60 @@ def _fill_brand(value: Any, brand: dict[str, str]) -> Any:
     return value
 
 
-@lru_cache(maxsize=1)
-def load_labels() -> dict[str, Any]:
+def _localise(value: Any, lc: str) -> Any:
+    """Point every Hindi label at its Kannada twin for kn documents (Hindi if none).
+
+    Two shapes in labels.yaml: ``{hi, en, kn}`` dicts and ``<name>_hi`` / ``<name>_kn`` keys.
+    """
+    if isinstance(value, list):
+        return [_localise(v, lc) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {k: _localise(v, lc) for k, v in value.items()}
+    if lc == "hi":
+        return out
+    if "hi" in out and "en" in out and isinstance(out["hi"], str):
+        out["hi"] = out.get(lc) or out["hi"]
+    for key in list(out):
+        if key.endswith("_hi") and out.get(key[:-3] + "_" + lc):
+            out[key] = out[key[:-3] + "_" + lc]
+    return out
+
+
+@lru_cache(maxsize=4)
+def load_labels(lc: str = "hi") -> dict[str, Any]:
     raw = yaml.safe_load(LABELS_PATH.read_text(encoding="utf-8")) or {}
-    return _fill_brand(raw, load_brand())
+    return _localise(_fill_brand(raw, load_brand()), lc)
+
+
+def local_lang(session: Session) -> str:
+    """The non-English column printed on this session's documents."""
+    return "kn" if session.lang == "kn" else "hi"
+
+
+def _local(obj: Any, lc: str, hi_attr: str = "hi") -> str:
+    """Local text of a knowledge/contract object; Kannada falls back to Hindi when missing."""
+    if lc != "hi":
+        attr = hi_attr[:-2] + lc if hi_attr.endswith("hi") else lc
+        value = getattr(obj, attr, None)
+        if value:
+            return value
+    return getattr(obj, hi_attr)
+
+
+def _pair(obj: Any, lc: str) -> dict[str, str]:
+    return {"hi": _local(obj, lc), "en": obj.en}
+
+
+def kn_review_note(lc: str) -> dict[str, str] | None:
+    """The "not yet reviewed" footer for Kannada documents until a fluent reviewer signs off."""
+    if lc != "kn":
+        return None
+    review = load_labels().get("review", {})
+    note = review.get("kn_unreviewed_note")
+    if review.get("kn_reviewed") or not note:
+        return None
+    return {"kn": note["kn"], "en": note["en"]}
 
 
 @lru_cache(maxsize=1)
@@ -150,10 +206,12 @@ def _since_month(d: date, months: int) -> str:
 
 
 def _fill_since(text: str, session: Session, d: date, lang: str) -> str:
-    """Fill the {since} placeholder used in cause text (e.g. STATE_SIDE_BLOCK ask_en)."""
+    """Fill the {since} placeholder used in cause text (e.g. STATE_SIDE_BLOCK ask_en).
+
+    ``lang`` is the column: "hi" (the local column, Hindi or Kannada) or "en"."""
     if "{since}" not in text:
         return text
-    L = load_labels()["since"]
+    L = load_labels(local_lang(session))["since"]
     n = session.slots.since_months
     value = (
         L["fill_known"][lang].format(month=_since_month(d, n))
@@ -163,15 +221,15 @@ def _fill_since(text: str, session: Session, d: date, lang: str) -> str:
     return text.replace("{since}", value)
 
 
-def _scheme_label(scheme: str) -> dict[str, str]:
-    schemes = load_labels()["schemes"]
+def _scheme_label(scheme: str, lc: str = "hi") -> dict[str, str]:
+    schemes = load_labels(lc)["schemes"]
     return schemes.get(scheme, schemes["unknown"])
 
 
 def problem_text(session: Session) -> dict[str, str]:
-    L = load_labels()
+    L = load_labels(local_lang(session))
     s = session.slots
-    scheme = _scheme_label(s.scheme)
+    scheme = _scheme_label(s.scheme, local_lang(session))
     sym = L["symptoms"].get(s.symptom, L["symptoms"]["unknown"])
     out = {}
     for lang in ("hi", "en"):
@@ -235,11 +293,11 @@ def _explanation(session: Session, kn: Any) -> Any | None:
         return None
 
 
-def _helplines(cause: Any, kn: Any) -> list[dict[str, Any]]:
+def _helplines(cause: Any, kn: Any, lc: str = "hi") -> list[dict[str, Any]]:
     """Verified first; unverified ones are suffixed and never first (docs/04 §2, DECISIONS #14)."""
     items = [kn.helplines[h] for h in cause.helplines if h in kn.helplines]
     items.sort(key=lambda h: not h.verified)  # stable: keeps the cause's order within each group
-    return [{"hi": h.hi, "en": h.en, "verified": h.verified} for h in items]
+    return [{"hi": _local(h, lc), "en": h.en, "verified": h.verified} for h in items]
 
 
 def _sources(cause: Any, kn: Any) -> list[dict[str, str]]:
@@ -259,7 +317,7 @@ def _scheme_matches(pattern: str, scheme: str) -> bool:
     return pattern == scheme
 
 
-def _outages(session: Session, kn: Any, d: date) -> list[dict[str, Any]]:
+def _outages(session: Session, kn: Any, d: date, lc: str = "hi") -> list[dict[str, Any]]:
     """Outage notes to print (display only; the engine decides any override)."""
     state = session.slots.state_code
     if not state:
@@ -276,26 +334,26 @@ def _outages(session: Session, kn: Any, d: date) -> list[dict[str, Any]]:
             age = OUTAGE_FRESH_DAYS + 1
         src = kn.sources.get(o.source)
         out.append({
-            "id": o.id, "summary": {"hi": o.summary.hi, "en": o.summary.en},
+            "id": o.id, "summary": _pair(o.summary, lc),
             "fresh": 0 <= age <= OUTAGE_FRESH_DAYS,
             "source": src.title if src else o.source, "url": (src.url or "") if src else "",
         })
     return out
 
 
-def _checks(decision: Decision, ask: dict[str, str]) -> list[dict[str, str]]:
+def _checks(decision: Decision, ask: dict[str, str], lc: str = "hi") -> list[dict[str, str]]:
     """Low-confidence slips: the main ask plus the top alternatives' checks, 3 at most."""
     checks = [dict(ask)]
     for alt in decision.alternatives:
         if len(checks) >= 3:
             break
         if alt.check_hi and alt.check_en:
-            checks.append({"hi": alt.check_hi, "en": alt.check_en})
+            checks.append({"hi": _local(alt, lc, "check_hi"), "en": alt.check_en})
     return checks
 
 
 def _tried(session: Session) -> list[dict[str, str]]:
-    T = load_labels()["tried"]
+    T = load_labels(local_lang(session))["tried"]
     s = session.slots
     out = []
     if s.life_cert_done == "yes":
@@ -319,7 +377,8 @@ def slip_context(session: Session, kn: Any, now: datetime | None = None) -> dict
     decision = _require_decided(session)
     cause = kn.cause(decision.cause_id)
     d = _decision_date(session, now)
-    L = load_labels()
+    lc = local_lang(session)
+    L = load_labels(lc)
     expl = _explanation(session, kn)
 
     no_bank_visit = bool(expl.no_bank_visit) if expl is not None else cause.id == STATE_SIDE_CAUSE
@@ -327,35 +386,37 @@ def slip_context(session: Session, kn: Any, now: datetime | None = None) -> dict
     low = decision.low_confidence
 
     documents = [
-        {"hi": kn.docs[doc].hi, "en": kn.docs[doc].en} for doc in cause.documents if doc in kn.docs
+        _pair(kn.docs[doc], lc) for doc in cause.documents if doc in kn.docs
     ]
     choice = form_for(session, kn)
     also_take = None
     if choice is not None and choice.also_take:
-        also_take = {"hi": choice.form.title.hi, "en": choice.form.title.en}
+        also_take = _pair(choice.form.title, lc)
 
-    ask = {"hi": _fill_since(cause.ask.hi, session, d, "hi"), "en": _fill_since(cause.ask.en, session, d, "en")}
-    office = {"hi": cause.office.hi, "en": cause.office.en}
+    ask = {"hi": _fill_since(_local(cause.ask, lc), session, d, "hi"), "en": _fill_since(cause.ask.en, session, d, "en")}
+    office = _pair(cause.office, lc)
     escalation_page = no_bank_visit or low
 
     ctx = {
         "brand": load_brand(),
+        "lc": lc,
+        "kn_note": kn_review_note(lc),
         "L": L["slip"],
         "ref": session.ref,
         "date": fmt_date(d),
         "qr": qr_svg(qr_payload(session.ref, cause.id, d)),
         "problem": problem_text(session),
-        "title": {"hi": cause.title.hi, "en": cause.title.en},
+        "title": _pair(cause.title, lc),
         "low_confidence": low,
         "unverified": unverified,
         "no_bank_visit": no_bank_visit,
         "office": office,
         "ask": ask,
-        "checks": _checks(decision, ask) if low else [],
+        "checks": _checks(decision, ask, lc) if low else [],
         "documents": documents,
         "also_take": also_take,
-        "helplines": _helplines(cause, kn),
-        "outages": _outages(session, kn, d),
+        "helplines": _helplines(cause, kn, lc),
+        "outages": _outages(session, kn, d, lc),
         "sources": _sources(cause, kn),
         "last_verified": cause.last_verified,
         "knowledge_version": kn.version,
@@ -370,35 +431,39 @@ def escalation_context(session: Session, kn: Any, now: datetime | None = None) -
     decision = _require_decided(session)
     cause = kn.cause(decision.cause_id)
     d = _decision_date(session, now)
-    L = load_labels()["escalation"]
-    scheme = _scheme_label(session.slots.scheme)
+    lc = local_lang(session)
+    L = load_labels(lc)["escalation"]
+    scheme = _scheme_label(session.slots.scheme, lc)
     online = [
-        {"hi": h.hi, "en": h.en, "verified": h.verified}
+        {"hi": _local(h, lc), "en": h.en, "verified": h.verified}
         for hid, h in kn.helplines.items()
         if hid == "cpgrams"
     ]
-    for h in _helplines(cause, kn):
+    for h in _helplines(cause, kn, lc):
         if h not in online:
             online.append(h)
     online.sort(key=lambda h: not h["verified"])
     return {
         "L": L,
-        "Lslip": load_labels()["slip"],
+        "Lslip": load_labels(lc)["slip"],
+        "lc": lc,
+        "kn_note": kn_review_note(lc),
         "ref": session.ref,
         "date": fmt_date(d),
         "subject": {"hi": L["subject_hi"].format(scheme=scheme["hi"]), "en": L["subject_en"].format(scheme=scheme["en"])},
         "problem": problem_text(session),
         "tried": _tried(session),
-        "title": {"hi": cause.title.hi, "en": cause.title.en},
-        "request": {"hi": _fill_since(cause.ask.hi, session, d, "hi"), "en": _fill_since(cause.ask.en, session, d, "en")},
+        "title": _pair(cause.title, lc),
+        "request": {"hi": _fill_since(_local(cause.ask, lc), session, d, "hi"), "en": _fill_since(cause.ask.en, session, d, "en")},
         "online": online,
     }
 
 
-def _bank_display(name: str, blank: str, lang: str) -> str:
+def _bank_display(name: str, blank: str, lang: str, lc: str = "hi") -> str:
     """"SBI" -> "SBI Bank"; "Gramin Bank" stays as said; nothing said -> a blank line + "Bank"."""
-    suffix = load_labels()["consent_form"]["bank_suffix"]
-    if name and any(s.lower() in name.lower() for s in suffix.values()):
+    raw = load_labels()["consent_form"]["bank_suffix"]  # match the said name in any language
+    suffix = load_labels(lc)["consent_form"]["bank_suffix"]
+    if name and any(s.lower() in name.lower() for s in raw.values() if isinstance(s, str)):
         return name
     return f"{name or blank} {suffix[lang]}"
 
@@ -408,8 +473,9 @@ def consent_context(session: Session, kn: Any, now: datetime | None = None) -> d
     if choice is None:
         raise NoForm(session.id)
     F = choice.form
-    L = load_labels()["consent_form"]
-    scheme = _scheme_label(session.slots.scheme)
+    lc = local_lang(session)
+    L = load_labels(lc)["consent_form"]
+    scheme = _scheme_label(session.slots.scheme, lc)
     prefill_said = set(F.fields_prefill_if_said)
     bank = safe_said(session.slots.bank_name) if "bank_name" in prefill_said else ""
     prev = safe_said(session.slots.previous_bank) if "previous_bank" in prefill_said else ""
@@ -417,9 +483,11 @@ def consent_context(session: Session, kn: Any, now: datetime | None = None) -> d
     brand = load_brand()
     return {
         "brand": brand,
+        "lc": lc,
+        "kn_note": kn_review_note(lc),
         "L": L,
-        "title": {"hi": F.title.hi, "en": F.title.en},
-        "to": {lang: L[f"to_{lang}"].format(branch=blank, bank=_bank_display(bank, blank, lang)) for lang in ("hi", "en")},
+        "title": _pair(F.title, lc),
+        "to": {lang: L[f"to_{lang}"].format(branch=blank, bank=_bank_display(bank, blank, lang, lc)) for lang in ("hi", "en")},
         "show_previous_bank": choice.cause_id in PREVIOUS_BANK_CAUSES,
         "previous_bank": prev,
         "authorise": "authorise_bc_sarpanch_bdo" in F.optional_lines,
@@ -434,7 +502,7 @@ def consent_context(session: Session, kn: Any, now: datetime | None = None) -> d
 # ───────────────────────────── renderers ─────────────────────────────
 
 def _render_html(template: str, ctx: dict[str, Any], fmt: str) -> str:
-    html = _env().get_template(template).render(font_css=font_face_css(fmt), **ctx)
+    html = _env().get_template(template).render(font_css=font_face_css(fmt, ctx.get("lc", "hi")), **ctx)
     return html
 
 
@@ -473,6 +541,7 @@ def decision_hash(session: Session, kn: Any, now: datetime | None = None) -> str
         "decision": session.decision.model_dump(mode="json") if session.decision else None,
         "ref": session.ref,
         "date": _decision_date(session, now).isoformat(),
+        "lang": local_lang(session),  # a language switch after the decision re-renders
         "helper": session.helper_mode or s.helper_mode,
         "kn": getattr(kn, "version", ""),
         "slots": s.model_dump(mode="json", include={

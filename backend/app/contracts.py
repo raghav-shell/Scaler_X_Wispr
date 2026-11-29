@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 # ───────────────────────────── shared literals ─────────────────────────────
 
 Tri = Literal["yes", "no", "unknown"]
-Lang = Literal["hi", "en"]
+Lang = Literal["hi", "en", "kn"]  # kn added for F19 (DECISIONS #65, #66)
 Channel = Literal["web", "phone"]
 
 SchemeValue = Literal[
@@ -84,6 +84,7 @@ class Prompt(BaseModel):
     key: str = Field(description='prompts.yaml key, or a cause field key such as "cause.BANK_KYC_FROZEN.explain"')
     text_hi: str
     text_en: str
+    text_kn: str | None = Field(default=None, description="Kannada (F19); filled for kn sessions, else may be empty")
     audio_sequence: list[str] = Field(
         default_factory=list,
         description="Pre-rendered clip URLs played in order (docs/03 §11). Empty → TTS fallback chain.",
@@ -97,6 +98,7 @@ class Tile(BaseModel):
     id: str = Field(description='Stable answer id, e.g. "symptom.never_started", "yes", "no", "unknown"')
     label_hi: str
     label_en: str
+    label_kn: str | None = None
     icon: str
     audio_url: str | None = Field(default=None, description="Tile label clip, read aloud on long-press")
 
@@ -129,6 +131,7 @@ class Alternative(BaseModel):
     confidence: float
     check_hi: str = Field(description="The question to ask at the counter (Hindi)")
     check_en: str
+    check_kn: str | None = None
 
 
 class Decision(BaseModel):
@@ -147,6 +150,7 @@ class HelplineRef(BaseModel):
     id: str
     label_hi: str
     label_en: str
+    label_kn: str | None = None
     verified: bool
 
 
@@ -161,9 +165,11 @@ class Explanation(BaseModel):
 
     title_hi: str
     title_en: str
+    title_kn: str | None = None
     explain: Prompt
     office_hi: str
     office_en: str
+    office_kn: str | None = None
     no_bank_visit: bool = False
     ask: Prompt = Field(description="The counter sentence (Hindi)")
     ask_en: str = Field(description="The counter sentence for the clerk (English)")
@@ -239,6 +245,7 @@ class TurnRequest(BaseModel):
     tile_id: str | None = None
     control: Control | None = None
     dtmf: str | None = Field(default=None, pattern=r"^[0-9*#]$", description="One keypad digit (phone channel, docs/07)")
+    lang_target: Lang | None = Field(default=None, description="With control=switch_lang: the language to switch to (else hi↔en toggle)")
 
 
 class TtsRequest(BaseModel):
@@ -285,6 +292,7 @@ class TurnResponse(BaseModel):
     slip_url: str | None = None
     form_url: str | None = None
     escalation_url: str | None = None
+    lang: Lang = Field(default="hi", description="Session language; the client shows text_<lang> first, English second")
     queued_problem: str | None = Field(default=None, description='Second scheme mentioned, offered at "another problem?"')
     ref: str | None = Field(default=None, description='Slip reference "HS-XXXXX", set once a decision is made')
 
@@ -327,6 +335,10 @@ class Stats(StatsBucket):
     """GET /api/stats"""
 
     by_tester_tag: dict[str, StatsBucket] = Field(default_factory=dict)
+    scenario_results: dict[str, float | int | str] = Field(
+        default_factory=dict,
+        description="Last automated scenario run (scripts/run_scenarios.py): passed, total, cause_accuracy, golden_accuracy, run_at",
+    )
 
 
 class DemoTurn(BaseModel):
@@ -348,6 +360,8 @@ class DemoScriptInfo(BaseModel):
     id: str = Field(description='e.g. "G1"')
     title_hi: str
     title_en: str
+    title_kn: str | None = None
+    lang: Lang = Field(default="hi", description="Session language the demo starts in")
     description_en: str = ""
     expected_cause_id: str
     turns: list[DemoTurn] = Field(default_factory=list)
