@@ -4,7 +4,95 @@
   if the name changes, update brand.json and search-and-replace this file and docs/submission/.
 -->
 
-# Haq Saathi (हक़ साथी)
+<p align="center">
+  <img src="docs/readme/banner.jpg" alt="Haq Saathi — voice-first help for Indians whose government money stopped" width="100%">
+</p>
+
+<h1 align="center">Haq Saathi · हक़ साथी</h1>
+
+<p align="center">
+  <b>Find out why your government money stopped — and exactly what to say at the counter.</b><br>
+  By voice, in Hindi, Hinglish or Kannada. <i>Spoken in your language, printed in theirs.</i>
+</p>
+
+<p align="center">
+  <img alt="runs with zero API keys" src="https://img.shields.io/badge/runs_with-zero_API_keys-6C4CF1?style=for-the-badge">
+  <img alt="docker compose up" src="https://img.shields.io/badge/docker_compose-up-1F2430?style=for-the-badge&logo=docker&logoColor=white">
+  <img alt="scenarios 79/79" src="https://img.shields.io/badge/scenarios-79%2F79-1F6B45?style=for-the-badge">
+  <img alt="tests 1070 passing" src="https://img.shields.io/badge/tests-1%2C070_passing-1F6B45?style=for-the-badge">
+  <img alt="Hindi · Kannada · English" src="https://img.shields.io/badge/हिंदी_·_ಕನ್ನಡ_·_English-DDAD95?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="#1-quick-start-no-keys-no-env"><b>Quick start</b></a> ·
+  <a href="#see-it-work"><b>See it work</b></a> ·
+  <a href="#4-how-it-works-the-ai-listens-and-reads-the-rules-decide"><b>How it works</b></a> ·
+  <a href="docs/submission/HaqSaathi_Round2_Deck.pdf"><b>Pitch deck (PDF)</b></a>
+</p>
+
+<br>
+
+<table>
+<tr>
+<td width="34%" align="center" valign="top">
+  <img src="docs/readme/demo.gif" alt="A tap-only run: pension stopped → three questions → the cause, spoken → the bilingual Action Slip" width="290">
+  <br><sub>A real run, tap-only, in Hindi: story → confirm → 3 questions → cause → slip.<br>(<a href="docs/readme/demo.mp4">MP4</a>)</sub>
+</td>
+<td width="66%" valign="top">
+
+### Kamla Devi, 68, made three trips. Nobody told her which office could fix it.
+
+Her pension stopped. The only message was an English SMS — *“UID is Disable for DBT”*. The fix sat at a different office from the one she kept visiting.
+
+**Haq Saathi** listens to her story, asks **at most three short questions**, lets **sourced, deterministic rules** pick the cause, says it **out loud**, and prints an **Action Slip** in Hindi + English:
+
+| | |
+|---|---|
+| 🏢 **Which office** | the one that can actually fix it |
+| 🗣️ **What to say** | the exact sentence — in her language and in the clerk’s |
+| 📄 **What to carry** | documents, helpline, a reference ID + QR |
+| ✍️ **The bank’s form** | NPCI seeding consent, pre-filled — Aadhaar boxes left blank |
+| 🚫 **Or: don’t travel** | if the whole village is hit, a complaint draft instead |
+
+> *Kisan e-Mitra tells you your status. Haq Saathi tells your bank what to do.*
+
+</td>
+</tr>
+</table>
+
+<a id="see-it-work"></a>
+
+## See it work
+
+<p align="center"><img src="docs/readme/screens.jpg" alt="Speak → confirm → three questions → the cause → the slip" width="100%"></p>
+<p align="center"><sub><b>Speak</b> &nbsp;→&nbsp; <b>Confirm</b> &nbsp;→&nbsp; <b>≤ 3 questions</b> &nbsp;→&nbsp; <b>The real cause, spoken</b> &nbsp;→&nbsp; <b>The slip</b></sub></p>
+
+<table>
+<tr>
+<td width="33%"><img src="docs/readme/d_hero.jpg" alt="Landing: pixel icons assemble into the name"><br><sub><b>Home.</b> Consent and language in the first screen; nothing is spoken before “Yes”.</sub></td>
+<td width="33%"><img src="docs/readme/d_wheel.jpg" alt="Cause cards fan into a wheel"><br><sub><b>16 sourced causes</b> — Aadhaar not seeded, KYC frozen, life certificate, wrongly marked dead…</sub></td>
+<td width="33%"><img src="docs/readme/d_dusk.jpg" alt="Rules decide, the AI only listens"><br><sub><b>Rules decide.</b> The AI only listens and extracts facts.</sub></td>
+</tr>
+<tr>
+<td width="33%"><img src="docs/readme/slide03.jpg" alt="3.09 crore NSAP pensioners"><br><sub>The problem at scale (PIB, MicroSave, Lok Sabha, ThePrint).</sub></td>
+<td width="33%"><img src="docs/readme/slide08.jpg" alt="Listen, redact, extract, decide, print"><br><sub>Listen → redact → extract → <b>decide</b> → print.</sub></td>
+<td width="33%"><img src="docs/readme/slide11.jpg" alt="Evidence: 79/79, 21/21, 4.4 turns, 1,070 tests"><br><sub>Tested like infrastructure — and honest about the gaps.</sub></td>
+</tr>
+</table>
+
+```mermaid
+flowchart LR
+  A["🎙️ Voice · tiles · typing<br/>(browser speech or Sarvam)"] --> B["🔒 Redact<br/>Aadhaar / account / OTP"]
+  B --> C["🧩 Extract facts only<br/>scheme · symptom · since"]
+  C --> D{{"⚖️ Rule engine<br/>16 sourced causes + honest fallback"}}
+  D --> E["🔊 Spoken explanation"]
+  D --> F["🧾 Hindi + English Action Slip<br/>+ bank form / complaint draft"]
+  style D fill:#6C4CF1,color:#fff,stroke:#6C4CF1
+```
+
+---
+
+## About
 
 **A voice-first helper for Indians whose government money stopped. You tell it your story in Hindi or Hinglish. It finds the likely cause, says which office can fix it, and prints a bilingual slip with the exact sentence to say at the counter.**
 
@@ -40,7 +128,7 @@ One container serves the React app and the API on port 3000. Nothing at build or
    - A scripted conversation plays through the *real* engine and UI, with English captions.
    - The other demos are G2 "whole village's pension stopped" (*don't travel, escalate*), G3 "gas cylinder at full price" and G5 "pension never came, Aadhaar not seeded" (slip **plus the pre-filled bank form**).
    - The **Simulate mishearing** toggle replays each demo with noisy transcripts, so you can see the app recover.
-2. **Tap-only (no mic, any browser):** tap **Haan** at consent, then answer every step with the picture tiles (scheme → problem → questions). Every golden flow can be finished this way.
+2. **Tap-only (no mic, any browser):** the app opens in English; pick **हिंदी** or **ಕನ್ನಡ** on the start card if you like, tap **Yes / Haan** at consent, then answer every step with the picture tiles (scheme → problem → questions). Every golden flow can be finished this way.
 3. **Your own voice (Chrome desktop or Android Chrome):** press the mic and speak Hindi, for example *"Meri budhapa pension teen mahine se nahi aayi."* Then confirm, answer up to 3 questions and open the slip.
 4. On the slip:
    - **🔊 Practice what to say** reads the counter sentence slowly, phrase by phrase.
