@@ -271,11 +271,11 @@ causes:
   explain_hi: "जब गाँव में बहुत लोगों का पैसा एक साथ रुके, तो अक्सर दिक्कत विभाग के सिस्टम में होती है, आपकी नहीं। बैंक जाने की ज़रूरत नहीं।"
   explain_en: "Many beneficiaries affected simultaneously suggests a department-side failure (e.g. Odisha 2026 DBT payment-platform integration, SNA-SPARSH/IFMS). Escalate; individual bank visits won't fix it."
   explain_kn: "ಊರಿನಲ್ಲಿ ಹಲವರ ಹಣ ಒಟ್ಟಿಗೆ ನಿಂತರೆ, ತೊಂದರೆ ಹೆಚ್ಚಾಗಿ ಇಲಾಖೆಯ ವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಇರುತ್ತದೆ, ನಿಮ್ಮ ಕಡೆ ಅಲ್ಲ. ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗುವ ಅಗತ್ಯವಿಲ್ಲ."
-  office: {hi: "बैंक नहीं — शिकायत दर्ज करें (ज़िला समाज कल्याण अधिकारी / CPGRAMS / राज्य हेल्पलाइन)", en: "No bank visit — escalate to District Social Welfare Officer / CPGRAMS / state helpline"}
-  office_kn: "ಬ್ಯಾಂಕ್ ಅಲ್ಲ — ದೂರು ಸಲ್ಲಿಸಿ (ಜಿಲ್ಲಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಅಧಿಕಾರಿ / CPGRAMS / ರಾಜ್ಯ ಸಹಾಯವಾಣಿ)"
-  ask_hi: "हमारे गाँव में कई लोगों की पेंशन महीनों से रुकी है। कृपया कारण बताइए और भुगतान कब होगा, लिखित में बताइए।"
+  office: {hi: "बैंक नहीं — योजना के ज़िला अधिकारी / CPGRAMS / राज्य हेल्पलाइन पर शिकायत", en: "No bank visit — escalate to the scheme's district officer / CPGRAMS / state helpline"}
+  office_kn: "ಬ್ಯಾಂಕ್ ಅಲ್ಲ — ಯೋಜನೆಯ ಜಿಲ್ಲಾ ಅಧಿಕಾರಿ / CPGRAMS / ರಾಜ್ಯ ಸಹಾಯವಾಣಿಗೆ ದೂರು"
+  ask_hi: "हमारे गाँव में कई लोगों का सरकारी भुगतान (पेंशन / किस्त / सब्सिडी) महीनों से रुका है। कृपया कारण बताइए और भुगतान कब होगा, लिखित में बताइए।"
   ask_en: "Payments to many beneficiaries in our village have been stalled for months. Please state the reason and the expected date of release in writing."   # {since} template removed (29 Nov): since_months is often unknown
-  ask_kn: "ನಮ್ಮ ಊರಿನಲ್ಲಿ ಹಲವರ ಪಿಂಚಣಿ ತಿಂಗಳುಗಳಿಂದ ನಿಂತಿದೆ. ದಯವಿಟ್ಟು ಕಾರಣ ತಿಳಿಸಿ, ಮತ್ತು ಪಾವತಿ ಯಾವಾಗ ಆಗುತ್ತದೆ ಎಂದು ಬರವಣಿಗೆಯಲ್ಲಿ ಕೊಡಿ."
+  ask_kn: "ನಮ್ಮ ಊರಿನಲ್ಲಿ ಹಲವರ ಸರ್ಕಾರಿ ಪಾವತಿ (ಪಿಂಚಣಿ / ಕಂತು / ಸಬ್ಸಿಡಿ) ತಿಂಗಳುಗಳಿಂದ ನಿಂತಿದೆ. ದಯವಿಟ್ಟು ಕಾರಣ ತಿಳಿಸಿ, ಮತ್ತು ಪಾವತಿ ಯಾವಾಗ ಆಗುತ್ತದೆ ಎಂದು ಬರವಣಿಗೆಯಲ್ಲಿ ಕೊಡಿ."
   check_hi: "क्या इलाके में बहुत लोगों का भुगतान विभाग की तरफ़ से रुका है?"   # counter question when shown as an alternative; same sources as the ask
   check_en: "Is there a department-side hold on payments to many beneficiaries in this area?"
   check_kn: "ಈ ಪ್ರದೇಶದಲ್ಲಿ ಹಲವರ ಪಾವತಿ ಇಲಾಖೆಯ ಕಡೆಯಿಂದ ನಿಂತಿದೆಯೇ?"

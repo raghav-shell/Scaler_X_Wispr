@@ -22,9 +22,9 @@ slip:
   escalate: {hi: "अगर 15 दिन में हल न हो", en: "If unresolved in 15 days", kn: "15 ದಿನಗಳಲ್ಲಿ ಪರಿಹಾರವಾಗದಿದ್ದರೆ"}
   escalate_primary: {hi: "शिकायत दर्ज करें (पहला कदम)", en: "File a complaint (first step)", kn: "ದೂರು ದಾಖಲಿಸಿ (ಮೊದಲ ಹೆಜ್ಜೆ)"}
   escalate_text:
-    hi: "साथ दी गई शिकायत की चिट्ठी (संदर्भ नंबर सहित) ज़िला समाज कल्याण अधिकारी / संबंधित विभाग को दें, या ऑनलाइन दर्ज करें।"
-    en: "Give the attached complaint letter (with the Ref) to the District Social Welfare Officer / concerned department, or file it online."
-    kn: "ಜೊತೆಗಿರುವ ದೂರು ಪತ್ರವನ್ನು (ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯೊಂದಿಗೆ) ಜಿಲ್ಲಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಅಧಿಕಾರಿ / ಸಂಬಂಧಿತ ಇಲಾಖೆಗೆ ಕೊಡಿ, ಅಥವಾ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ದಾಖಲಿಸಿ."
+    hi: "साथ दी गई शिकायत की चिट्ठी (संदर्भ नंबर सहित) योजना के ज़िला अधिकारी / संबंधित विभाग को दें, या CPGRAMS पर ऑनलाइन दर्ज करें।"
+    en: "Give the attached complaint letter (with the Ref) to the scheme's district officer / concerned department, or file it on CPGRAMS."
+    kn: "ಜೊತೆಗಿರುವ ದೂರು ಪತ್ರವನ್ನು (ಉಲ್ಲೇಖ ಸಂಖ್ಯೆಯೊಂದಿಗೆ) ಯೋಜನೆಯ ಜಿಲ್ಲಾ ಅಧಿಕಾರಿ / ಸಂಬಂಧಿತ ಇಲಾಖೆಗೆ ಕೊಡಿ, ಅಥವಾ CPGRAMS ನಲ್ಲಿ ಆನ್‌ಲೈನ್ ದಾಖಲಿಸಿ."
   escalate_letter_note: {hi: "शिकायत की चिट्ठी: अगला पन्ना", en: "Complaint letter: next page", kn: "ದೂರು ಪತ್ರ: ಮುಂದಿನ ಪುಟ"}
   unverified_banner: {hi: "कृपया काउंटर पर पुष्टि करें", en: "Please confirm at the counter", kn: "ದಯವಿಟ್ಟು ಕೌಂಟರ್‌ನಲ್ಲಿ ದೃಢಪಡಿಸಿಕೊಳ್ಳಿ"}
   outage_active: {hi: "राज्य में भुगतान की जानी-मानी दिक्कत", en: "Known state-side payment problem", kn: "ರಾಜ್ಯದ ಕಡೆಯಿಂದ ತಿಳಿದಿರುವ ಪಾವತಿ ಸಮಸ್ಯೆ"}
@@ -50,7 +50,7 @@ schemes:
   lpg: {hi: "गैस सब्सिडी", en: "LPG subsidy", kn: "ಗ್ಯಾಸ್ ಸಬ್ಸಿಡಿ"}
   pm_kisan: {hi: "PM-किसान की किस्त", en: "PM-KISAN instalment", kn: "PM-ಕಿಸಾನ್ ಕಂತು"}
   scholarship: {hi: "स्कॉलरशिप", en: "Scholarship", kn: "ವಿದ್ಯಾರ್ಥಿವೇತನ"}
-  unknown: {hi: "सरकारी पैसा", en: "Government payment", kn: "ಸರ್ಕಾರಿ ಹಣ"}
+  unknown: {hi: "सरकारी रकम", en: "Government payment", kn: "ಸರ್ಕಾರಿ ಹಣ"}
 
 # {scheme} is the scheme label above.
 symptoms:
@@ -61,7 +61,7 @@ symptoms:
   lpg_full_price: {hi: "गैस सिलेंडर पूरे दाम पर मिल रहा है", en: "LPG refill charged at full price", kn: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಪೂರ್ಣ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆ"}
   lpg_subsidy_missing: {hi: "गैस सब्सिडी खाते में नहीं आई", en: "LPG subsidy not credited", kn: "ಗ್ಯಾಸ್ ಸಬ್ಸಿಡಿ ಖಾತೆಗೆ ಬಂದಿಲ್ಲ"}
   lpg_booking_blocked: {hi: "गैस सिलेंडर बुक नहीं हो रहा", en: "LPG refill booking blocked", kn: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಬುಕ್ ಆಗುತ್ತಿಲ್ಲ"}
-  unknown: {hi: "{scheme} नहीं मिल रहा", en: "{scheme} not received", kn: "{scheme} ಸಿಗುತ್ತಿಲ್ಲ"}
+  unknown: {hi: "{scheme} नहीं मिल रही", en: "{scheme} not received", kn: "{scheme} ಸಿಗುತ್ತಿಲ್ಲ"}
 
 since:
   months: {hi: "{n} महीने से", en: "for {n} months", kn: "{n} ತಿಂಗಳಿಂದ"}
@@ -109,9 +109,9 @@ consent_form:
   not_stored_kn: "{productName} ಯಾವುದೇ ಆಧಾರ್, ಖಾತೆ ಸಂಖ್ಯೆ ಅಥವಾ ಹೆಸರನ್ನು ಉಳಿಸುವುದಿಲ್ಲ."
 
 escalation:
-  to_hi: "सेवा में: ज़िला समाज कल्याण अधिकारी / संबंधित विभाग"
-  to_kn: "ಇವರಿಗೆ: ಜಿಲ್ಲಾ ಸಮಾಜ ಕಲ್ಯಾಣ ಅಧಿಕಾರಿ / ಸಂಬಂಧಿತ ಇಲಾಖೆ"
-  to_en: "To: The District Social Welfare Officer / concerned department"
+  to_hi: "सेवा में: संबंधित योजना के ज़िला अधिकारी / विभाग"
+  to_kn: "ಇವರಿಗೆ: ಸಂಬಂಧಿತ ಯೋಜನೆಯ ಜಿಲ್ಲಾ ಅಧಿಕಾರಿ / ಇಲಾಖೆ"
+  to_en: "To: The District Officer of the concerned scheme / department"
   subject_hi: "विषय: {scheme} न मिलने के बारे में शिकायत"
   subject_kn: "ವಿಷಯ: {scheme} ಸಿಗದಿರುವ ಬಗ್ಗೆ ದೂರು"
   subject_en: "Subject: Complaint about non-receipt of {scheme}"

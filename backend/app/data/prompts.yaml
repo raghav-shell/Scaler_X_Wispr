@@ -400,7 +400,7 @@ helper:
       lpg: {hi: "उनके गैस सिलेंडर की सब्सिडी", en: "Their gas cylinder subsidy", kn: "ಅವರ ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಸಬ್ಸಿಡಿ"}
       pm_kisan: {hi: "उनकी पीएम-किसान की किस्त", en: "Their PM-KISAN instalment", kn: "ಅವರ ಪಿಎಂ-ಕಿಸಾನ್ ಕಂತು"}
       scholarship: {hi: "उनकी स्कॉलरशिप", en: "Their scholarship", kn: "ಅವರ ವಿದ್ಯಾರ್ಥಿ ವೇತನ"}
-      unknown: {hi: "उनका सरकारी पैसा", en: "Their government money", kn: "ಅವರ ಸರ್ಕಾರಿ ಹಣ"}
+      unknown: {hi: "उनकी सरकारी रकम", en: "Their government money", kn: "ಅವರ ಸರ್ಕಾರಿ ಹಣ"}
 
 # ── stitched confirm sentence (docs/03 §11): [scheme] [since] [tail] [confirm_q] ──
 frag:
@@ -412,7 +412,7 @@ frag:
     lpg: {hi: "आपके गैस सिलेंडर की सब्सिडी", en: "Your gas cylinder subsidy", kn: "ನಿಮ್ಮ ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಸಬ್ಸಿಡಿ"}
     pm_kisan: {hi: "आपकी पीएम-किसान की किस्त", en: "Your PM-KISAN instalment", kn: "ನಿಮ್ಮ ಪಿಎಂ-ಕಿಸಾನ್ ಕಂತು"}
     scholarship: {hi: "आपकी स्कॉलरशिप", en: "Your scholarship", kn: "ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ವೇತನ"}
-    unknown: {hi: "आपका सरकारी पैसा", en: "Your government money", kn: "ನಿಮ್ಮ ಸರ್ಕಾರಿ ಹಣ"}
+    unknown: {hi: "आपकी सरकारी रकम", en: "Your government money", kn: "ನಿಮ್ಮ ಸರ್ಕಾರಿ ಹಣ"}
   since:
     "1": {hi: "एक महीने से", en: "for 1 month", kn: "ಒಂದು ತಿಂಗಳಿಂದ"}
     "2": {hi: "दो महीने से", en: "for 2 months", kn: "ಎರಡು ತಿಂಗಳಿಂದ"}
