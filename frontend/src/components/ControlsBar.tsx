@@ -27,7 +27,7 @@ export function ControlsBar() {
   return (
     <nav
       aria-label={t("controls_label")}
-      className="sticky bottom-0 z-20 border-t-2 border-brand/20 bg-paper/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur"
+      className="z-20 shrink-0 border-t-2 border-brand/20 bg-paper px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
       {confirmRestart && (
         <div className="mb-2 rounded-2xl border-2 border-accent bg-white p-3" role="alertdialog">

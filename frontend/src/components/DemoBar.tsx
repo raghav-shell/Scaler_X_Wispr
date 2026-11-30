@@ -8,7 +8,7 @@ export function DemoBar() {
   const t = useT();
   if (conv.mode !== "demo" && !demo.running && !demo.finished) return null;
   return (
-    <div className="mx-4 mt-2 flex flex-col gap-2 rounded-2xl bg-ink p-3 text-white" data-testid="demo-bar">
+    <div className="mx-4 mt-2 flex shrink-0 flex-col gap-2 rounded-2xl bg-ink p-3 text-white" data-testid="demo-bar">
       <p className="flex items-center gap-2 text-xl font-bold">
         <Clapperboard size={24} aria-hidden="true" />
         {demo.finished ? t("demo_done") : t("demo_running")} {demo.scriptId ? `· ${demo.scriptId}` : ""}
