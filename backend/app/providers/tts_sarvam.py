@@ -21,8 +21,7 @@ SARVAM_TTS_MODEL = "bulbul:v4-flash"
 SARVAM_TTS_SPEAKER = "aparna_hi_customer"      # ranked female Hindi pick for v4-flash
 # Kannada (kn-IN) v4-flash voices per docs.sarvam.ai/…/text-to-speech/voices (accessed 2026-11-30):
 # chaitra_kn_conversation, chaitra_kn_narration, suchitra_kn_narration, chetan_kn_conversation.
-# Gender unconfirmed — listen once with a key (the catalogue has no gender column).
-# TODO(voice): if Chaitra is not a female voice, switch to SARVAM_TTS_SPEAKER_KN_FALLBACK.
+# Confirmed female by ear on 30 Nov 2026 (rendered prompts/kn/greet.mp3; DECISIONS #74).
 # Never use chetan_* (male name).
 SARVAM_TTS_SPEAKER_KN = "chaitra_kn_conversation"
 SARVAM_TTS_SPEAKER_KN_FALLBACK = "suchitra_kn_narration"

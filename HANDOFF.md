@@ -101,7 +101,7 @@ These were being built by subagents that were stopped mid-task. Their partial ed
 ## 7. Things only a human can do (do not fake them)
 
 - **Make the GitHub repo public.**
-- **Render the pre-recorded voice clips** (good Hindi/Kannada voice with no runtime keys): `SARVAM_API_KEY=… backend/.venv/bin/python scripts/render_prompts.py` (≈260 hi + Kannada clips, ≈₹21–30 of the ₹100 free credit), then commit `frontend/public/audio/`. Listen once to confirm `chaitra_kn_conversation` is a female voice (#67).
+- ~~Render the pre-recorded voice clips~~ **Done 30 Nov** (534 clips, hi + kn, commit `21a97a8`; Kannada voice `chaitra_kn_conversation` confirmed female by ear, DECISIONS #74). Re-run `scripts/render_prompts.py` with `SARVAM_API_KEY` only if prompt text changes (`--check` lists stale clips).
 - **Real-device voice test** (Chrome on a low-end Android, iOS Safari tiles path, mic denied): checklist in `e2e/MANUAL_CHECKS.md` (M1–M10).
 - **Fluent Kannada review**: checklist in `docs/VERIFICATION_LOG.md` ("Kannada text — machine-written…"); then set `review.kn_reviewed: true` in `backend/app/slip/labels.yaml`.
 - **Human verification** (docs/04 §4): call LPG grievance 1800-2333-555, dial `*99*99*1#`, have a bank/BC person read every `ask_en` and counter question and look at the printed consent form, open the NPCI FAQ and Lok Sabha AU2707 in a browser.
