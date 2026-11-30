@@ -105,7 +105,7 @@ export function Consent() {
           {conv.helper ? <X size={26} aria-hidden="true" /> : <HeartHandshake size={26} aria-hidden="true" />}
           <span className="min-w-0">{conv.helper ? t("helper_off_link") : t("helper_link")}</span>
         </button>
-        <button type="button" className={link} onClick={() => setView("saved")}>
+        <button type="button" data-action="saved" className={link} onClick={() => setView("saved")}>
           <FolderOpen size={26} aria-hidden="true" />
           <span className="min-w-0">{t("saved_link")}</span>
         </button>
@@ -113,7 +113,7 @@ export function Consent() {
           <Clapperboard size={26} aria-hidden="true" />
           <span className="min-w-0">{t("demo_button")}</span>
         </button>
-        <button type="button" className={link} onClick={() => setView("providers")}>
+        <button type="button" data-action="providers" className={link} onClick={() => setView("providers")}>
           <Gauge size={26} aria-hidden="true" />
           <span className="min-w-0">{t("providers_link")}</span>
         </button>

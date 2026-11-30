@@ -140,6 +140,22 @@ export function getDemoScripts(signal?: AbortSignal): Promise<DemoScriptInfo[]> 
   return json<DemoScriptInfo[]>("/api/demo-scripts", { signal });
 }
 
+/** POST /api/ocr response (redacted server-side; same shape as SttResult, source = OCR provider). */
+export interface OcrResult {
+  text: string;
+  confidence: number | null;
+  source: string;
+  sensitive_found: boolean;
+}
+
+/** POST /api/ocr multipart (photo of an SMS / passbook). The image is not kept by the server. */
+export async function postOcr(file: Blob, lang: "hi" | "en"): Promise<OcrResult> {
+  const form = new FormData();
+  form.append("file", file, (file as File).name || "photo.jpg");
+  form.append("lang", lang);
+  return json<OcrResult>("/api/ocr", { method: "POST", body: form });
+}
+
 export async function postOutcome(body: OutcomeRequest): Promise<void> {
   const res = await rawFetch("/api/outcome", post(body));
   if (!res.ok) throw await toApiError(res);

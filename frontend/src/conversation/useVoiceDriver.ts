@@ -4,7 +4,7 @@
 // network-lost line, and sensitive_interrupt (stop first, then speak the warning).
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Prompt, TurnResponse } from "../api/client";
-import type { VoiceState } from "../voice/types";
+import type { PracticeOptions, VoiceState } from "../voice/types";
 import type { Conversation } from "./useConversation";
 import { localPrompt, textPrompt } from "./localPrompts";
 import type { VoiceHub } from "./voiceHub";
@@ -27,6 +27,8 @@ export interface VoiceDriver {
   stop(): void;
   /** Speak one prompt (cards, documents, practice). Stops whatever was playing. */
   say(prompt: Prompt, lang?: "hi" | "en"): Promise<void>;
+  /** F25 practice of the counter sentence: slow, whole or phrase by phrase. Stops whatever was playing. */
+  practice(ask: Prompt, opts?: PracticeOptions): Promise<void>;
   /** Speak a whole response in order (explanation cards first). Used by the demo player. */
   speakResponse(resp: TurnResponse): Promise<void>;
 }
@@ -205,5 +207,14 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
     [hub],
   );
 
-  return { state, level, micAvailable, micDenied, hint, lastHeard, replay, listenNow, stop, say, speakResponse };
+  const practice = useCallback(
+    async (ask: Prompt, opts?: PracticeOptions) => {
+      ++gen.current;
+      hub.stopAll();
+      await hub.playPractice(ask, opts);
+    },
+    [hub],
+  );
+
+  return { state, level, micAvailable, micDenied, hint, lastHeard, replay, listenNow, stop, say, practice, speakResponse };
 }

@@ -3,7 +3,10 @@
 // We store the content (slip HTML, escalation text, explanation), not just URLs, because
 // server sessions expire after 24 h.
 import { get, set } from "idb-keyval";
-import type { Explanation } from "../api/client";
+import type { Decision, Explanation } from "../api/client";
+
+/** Next-likely cause with its counter question (Decision.alternatives item). */
+export type Alternative = NonNullable<Decision["alternatives"]>[number];
 
 export interface SavedSlip {
   id: string;
@@ -17,6 +20,8 @@ export interface SavedSlip {
   explanation: Explanation;
   slipHtml: string | null;
   escalationText: string | null;
+  /** Next likely causes (check_* questions) for "Did it work? → Nahi"; absent on older slips. */
+  alternatives?: Alternative[];
   outcome: "resolved" | "not_resolved" | "not_visited" | null;
 }
 

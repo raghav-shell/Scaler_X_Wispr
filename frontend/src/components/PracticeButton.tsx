@@ -5,8 +5,6 @@ import { useApp } from "../conversation/AppContext";
 import { textPrompt } from "../conversation/localPrompts";
 import { pick, useLang, useT } from "../i18n";
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 /** Split the counter sentence at punctuation so it can be rehearsed phrase by phrase. */
 function phrases(text: string): string[] {
   return text
@@ -29,18 +27,10 @@ export function PracticeButton({ ex }: { ex: Explanation }) {
   const parts = phrases(sentence);
 
   const playSlow = () => {
-    const url = ex.practice_audio_url;
-    void voice.say(url ? textPrompt("practice", ex.ask.text_hi, ex.ask.text_en, url, ex.ask.text_kn) : ex.ask);
+    void voice.practice(ex.ask, { mode: "whole", slowClipUrl: ex.practice_audio_url ?? undefined });
   };
 
-  const playPhrases = async () => {
-    for (let i = 0; i < parts.length; i++) {
-      setActive(i);
-      await voice.say(textPrompt("practice_phrase", parts[i], parts[i], null, parts[i]));
-      await sleep(1500); // time to repeat it aloud
-    }
-    setActive(null);
-  };
+  const playPhrases = () => voice.practice(ex.ask, { mode: "phrases", onPhrase: setActive });
 
   const sub = "flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-brand px-3 text-xl font-bold text-brand";
   return (

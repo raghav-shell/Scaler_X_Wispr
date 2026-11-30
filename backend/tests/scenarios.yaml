@@ -1099,6 +1099,10 @@ scenarios:
     - say: "Meri pension teen mahine se nahi aayi"
       expect: {lang: en}
     - confirm: "yes"
+    # two Hindi answers in an English session → the F16 switch offer (DECISIONS #72); decline, stay in English
+    - tap: ["no"]
+      optional_if_screen_not: [info]
+      expect: {lang: en}
     - auto: true
   expect:
     cause_id: STATE_SIDE_BLOCK

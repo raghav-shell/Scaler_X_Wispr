@@ -26,7 +26,8 @@ export interface AppCtx {
   tapTile(tileId: string): void;
   /** Send a global control (stops audio first). */
   control(c: Parameters<Conversation["sendControl"]>[0]): void;
-  /** Language choice (kn/hi/en): switches UI + voice + server (session stays). */
+  /** Language choice (kn/hi/en): switches UI + voice + server (session stays).
+   *  Exception (helper mode, "en"): changes on-screen text only; speech and the server stay in the session language. */
   chooseLang(lang: Lang): void;
   /** Demo player (docs/08 §8): call inside the card tap (it unlocks audio). */
   startDemo(script: DemoScriptInfo, misheard: boolean): void;

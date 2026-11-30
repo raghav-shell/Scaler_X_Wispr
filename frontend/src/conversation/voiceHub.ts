@@ -4,7 +4,7 @@
 // play and back. Demo pacing needs a controller built with `demo: true`, so entering/leaving
 // a demo stops the old controller before the other one is used (never two at once).
 import { createVoiceController } from "../voice";
-import type { Heard, Prompt, VoiceControllerExt, VoiceState } from "../voice/types";
+import type { Heard, PracticeOptions, Prompt, VoiceControllerExt, VoiceState } from "../voice/types";
 import type { Lang } from "../i18n";
 
 type Listener<T> = (v: T) => void;
@@ -83,6 +83,12 @@ export class VoiceHub {
     } finally {
       this.ctl.setLang(vl(this.lang));
     }
+  }
+
+  /** F25 practice (slow, phrase by phrase). Plays in the hub language; never auto-listens. */
+  async playPractice(ask: Prompt, opts?: PracticeOptions): Promise<void> {
+    if (!this._unlocked) return;
+    return this.ctl.playPractice(ask, opts);
   }
 
   listen(): Promise<Heard | null> {

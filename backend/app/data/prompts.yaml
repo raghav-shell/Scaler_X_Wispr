@@ -217,6 +217,21 @@ nothing_to_undo:
   hi: "इससे पीछे नहीं जा सकते।"
   en: "There is nothing earlier to go back to."
   kn: "ಇದಕ್ಕಿಂತ ಹಿಂದೆ ಹೋಗಲು ಆಗುವುದಿಲ್ಲ."
+# F16 language-switch offer (DECISIONS #72): offer_lang.<target language>; asked with yes/no tiles
+# after two consecutive answers mostly in <target>. Each text is written in its own field's language.
+offer_lang:
+  hi:
+    hi: "क्या हम हिंदी में बात करें?"
+    en: "Would you like to continue in Hindi?"
+    kn: "ಹಿಂದಿಯಲ್ಲಿ ಮುಂದುವರಿಸೋಣವೇ?"
+  en:
+    hi: "क्या हम अंग्रेज़ी में बात करें?"
+    en: "Would you like to continue in English?"
+    kn: "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮುಂದುವರಿಸೋಣವೇ?"
+  kn:
+    hi: "क्या हम कन्नड़ में बात करें?"
+    en: "Would you like to continue in Kannada?"
+    kn: "ಕನ್ನಡದಲ್ಲಿ ಮುಂದುವರಿಸೋಣವೇ?"
 network_lost:
   hi: "इंटरनेट रुक गया है। दोबारा कोशिश कर रही हूँ…"
   en: "The internet has stopped. I am trying again…"

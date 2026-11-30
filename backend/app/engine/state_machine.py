@@ -31,6 +31,7 @@ from .decide import (
 from .explain import build_explanation, form_cause_id, kn_text
 from .extract_llm import merge as merge_llm
 from .extract_rules import LPG_SYMPTOMS, SCHEME_FAMILY, Extraction, extract
+from .lang_detect import OFFER_AFTER, detect_lang, next_streak
 from .questions import BY_ID, SINCE_TILES, Question, diagnostic_asked, next_question
 from .redact import redact_detail
 
@@ -358,6 +359,7 @@ class _Turn:
         self.sensitive = False
         self.transcript: str | None = None
         self.answered = False          # an answer was accepted (resets retries)
+        self.lang_text: str | None = None   # redacted speech/text answer to feed the F16 language streak
 
     # ── outcome helpers ──
     def goto(self, state: State) -> None:
@@ -967,11 +969,74 @@ def _answer_of(ex: Extraction | None) -> str | None:
     return ex.answer[0] if ex is not None and ex.answer else None
 
 
+# ───────────────────────────── F16 language-switch offer (DECISIONS #72) ─────────────────────────────
+# Not a question: it never enters `asked`, never counts toward the 3 questions and is not an undo
+# step. State lives in Session.lang_* so the same input still gives the same output.
+
+def _clear_offer(s: Session) -> None:
+    """Drop a pending offer and the streak (an explicit control, restart or back ends the pattern)."""
+    s.lang_offer = None
+    s.lang_streak, s.lang_streak_lang = 0, None
+
+
+def _offer_response(t: _Turn) -> TurnResponse:
+    """The current screen's response with the offer prompt and yes/no tiles swapped in."""
+    s, kn = t.s, t.kn
+    base = render(s, kn, t.req, transcript=t.transcript)
+    key = f"offer_lang.{s.lang_offer}"
+    lt = kn.prompts[key]
+    prompt = Prompt(key=key, text_hi=lt.hi, text_en=lt.en, text_kn=kn_text(lt),
+                    audio_sequence=audio.sequence([key], kn, s.lang_offer))
+    options = [_tile(kn, "yes"), _tile(kn, "no")]
+    if s.lang == "kn":
+        options = [o.model_copy(update={"audio_url": audio.tile_audio(o.id, kn, "kn")}) for o in options]
+    return base.model_copy(update={"screen": Screen.info, "prompt": prompt, "options": options,
+                                   "confirm": None, "progress": Progress()})
+
+
+def _handle_offer(t: _Turn, tile: str | None, ex: Extraction | None) -> TurnResponse | None:
+    """Answer to a pending offer. Returns the response, or None when the input is not an answer
+    (the offer is dismissed without being declined and the input is processed normally)."""
+    s, req = t.s, t.req
+    ans = tile if tile in ("yes", "no") else (_answer_of(ex) if tile is None else None)
+    low = req.kind == "speech" and bool(req.confidence) and 0 < req.confidence < LOW_ASR
+    if ans in ("yes", "no") and not low:
+        if ans == "yes":
+            s.lang = s.lang_offer
+        else:
+            s.lang_offer_declined = True
+        _clear_offer(s)
+        return t.respond()                   # the current question again, in the (new) language
+    if low:
+        return _offer_response(t)            # could not hear the answer: ask the offer again
+    _clear_offer(s)
+    return None
+
+
+def _offer_eligible(s: Session) -> bool:
+    return (not s.helper_mode and not s.lang_offer_declined and s.lang_offer is None
+            and s.state in PRE_DECISION and s.state != State.CONSENT)
+
+
+def _maybe_offer(t: _Turn, resp: TurnResponse) -> TurnResponse:
+    """Fold this answer into the language streak; offer to switch after OFFER_AFTER in a row."""
+    s = t.s
+    if t.lang_text is None or s.helper_mode or s.lang_offer_declined or s.lang_offer is not None:
+        return resp
+    s.lang_streak_lang, s.lang_streak = next_streak(s.lang_streak_lang, s.lang_streak, s.lang,
+                                                    detect_lang(t.lang_text))
+    if s.lang_streak >= OFFER_AFTER and s.lang_streak_lang in LANGS and _offer_eligible(s) and not t.sensitive:
+        s.lang_offer = s.lang_streak_lang
+        s.lang_streak, s.lang_streak_lang = 0, None
+        return _offer_response(t)
+    return resp
+
+
 def step(session: Session, req: TurnRequest, kn, now: datetime, new_ref: Callable[[], str],
          llm_slots: dict | None = None) -> tuple[Session, TurnResponse]:
     t = _Turn(session, req, kn, now, new_ref, llm_slots)
     s = t.s
-    resp = _step(t)
+    resp = _maybe_offer(t, _step(t))
     s.last_response = resp
     return s, resp
 
@@ -983,6 +1048,8 @@ def _step(t: _Turn) -> TurnResponse:
     if req.kind == "control":
         if req.control is None:
             return _control(t, Control.repeat)
+        if req.control != Control.repeat:
+            _clear_offer(s)
         return _control(t, req.control, req.lang_target if req.control == Control.switch_lang else None)
 
     # 2. keypad (phone channel): 1..n = n-th option, 0 = repeat, * = back, # = restart
@@ -992,8 +1059,10 @@ def _step(t: _Turn) -> TurnResponse:
         if d == "0":
             return _control(t, Control.repeat)
         if d == "*":
+            _clear_offer(s)
             return _control(t, Control.back)
         if d == "#":
+            _clear_offer(s)
             return _control(t, Control.restart)
         opts = s.last_response.options if s.last_response else []
         if d.isdigit() and 1 <= int(d) <= len(opts):
@@ -1016,13 +1085,23 @@ def _step(t: _Turn) -> TurnResponse:
         if ex.control is not None:
             c = ex.control
             if c.startswith("lang_") and c[5:] in LANGS:
+                _clear_offer(s)
                 return _control(t, Control.switch_lang, c[5:])
             if c not in CONTROL_WORDS:
                 return _control(t, Control.repeat)
+            if CONTROL_WORDS[c] != Control.repeat:
+                _clear_offer(s)
             return _control(t, CONTROL_WORDS[c])
+    if s.lang_offer is not None:                      # F16: yes/no to the language-switch offer
+        offered = _handle_offer(t, tile, ex)
+        if offered is not None:
+            return offered
+    if tile is None:
         if req.kind == "speech" and req.confidence and 0 < req.confidence < LOW_ASR and s.state != State.CONSENT:
             t.retry()
             return t.respond()
+        if req.kind in ("speech", "text"):            # tiles, controls, keypad and status text are ignored
+            t.lang_text = t.transcript
 
     snap = _snapshot(s)
     st = s.state

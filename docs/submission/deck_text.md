@@ -162,10 +162,10 @@ The cost estimates are our arithmetic from the vendors' published prices, for a 
 - *If no tests:* replace the five lines above with: "We have not yet tested with real users. Testing with CSC helpers and pensioners is the first step of the pilot, and we will report the numbers above from the app's stats page."
 
 **Our scenario suite** (scripted conversations written by our team, run through the real rule engine with no keys, 30 November 2026):
-- 76 of 76 scenarios pass every check. Cause accuracy is 74 of 74.
+- 79 of 79 scenarios pass every check. Cause accuracy is 77 of 77.
 - The seven golden flows pass 21 of 21 times: by voice, by tiles only, and with simulated mishearing (scripted noisy transcripts).
 - The golden flows reach a decision in 3.4 user turns on average and the slip in 4.4. The longest, tap-only G1, takes 6 turns to the decision and 7 to the slip.
-- 1,019 automated backend tests pass, and 31 of 31 browser tests pass at phone size.
+- 1,032 automated backend tests `[[CHECK: confirm all pass in Docker/CI at the final tag]]`, and 31 of 31 browser tests pass at phone size.
 - The browser tests cover microphone denied, network drop, page refresh, spoken controls and sensitive-number redaction.
 
 The scenario numbers show the rules behave as designed on cases we wrote. They are not a measure of real-world accuracy.

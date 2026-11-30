@@ -64,6 +64,15 @@ def test_ocr_redacts_and_reports_source(caplog):
     assert "123456789012" not in body["text"] and "REDACTED" in body["text"]
 
 
+def test_ocr_accepts_all_three_languages():
+    fake = FakeOCR()
+    c, _ = _client(fake)
+    for lang in ("hi", "en", "kn"):
+        r = _post(c, lang=lang)
+        assert r.status_code == 200, (lang, r.text)
+    assert fake.calls == 3
+
+
 def test_ocr_without_key_is_404_and_providers_off():
     c, _ = _client(keyed=False)
     r = _post(c)

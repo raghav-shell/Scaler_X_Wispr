@@ -1,11 +1,11 @@
 # Scenario results
 
-Generated 2026-11-29 23:43 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge b46904c9e019). Scripted conversations through the real rule engine, no keys, no LLM.
+Generated 2026-11-30 02:19 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge 8652c57ec853). Scripted conversations through the real rule engine, no keys, no LLM.
 
 | Metric | Value |
 |---|---|
-| Scenarios passing every check | 76/76 (100%) |
-| Cause accuracy (all scenarios with an expected cause) | 74/74 (100%) |
+| Scenarios passing every check | 79/79 (100%) |
+| Cause accuracy (all scenarios with an expected cause) | 77/77 (100%) |
 | Cause accuracy (golden flows G1–G7, voice + tap + mishearing) | 21/21 (100%) |
 | Average user turns to the decision (golden) | 3.4 |
 | Average user turns to the slip (golden) | 4.4 |
@@ -88,3 +88,6 @@ Generated 2026-11-29 23:43 UTC by `scripts/run_scenarios.py` from `backend/tests
 | KN_G1_tap | kannada, language, tap_only | PEN_BIOMETRIC_FAIL_VERIFICATION | PEN_BIOMETRIC_FAIL_VERIFICATION | 6 | 7 | yes |
 | KN_G3_voice | kannada, language, voice | LPG_NOT_AUTHENTICATED | LPG_NOT_AUTHENTICATED | 3 | 4 | yes |
 | KN_G3_tap | kannada, language, tap_only | LPG_NOT_AUTHENTICATED | LPG_NOT_AUTHENTICATED | 4 | 5 | yes |
+| CTRL_tell_spoken | control, voice | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 3 | – | yes |
+| CTRL_status_text_spoken | control, voice, helper, status_text | None | None | – | – | yes |
+| KN_CTRL_spoken | control, voice, kannada, language | None | None | – | – | yes |

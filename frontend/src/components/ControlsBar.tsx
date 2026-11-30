@@ -35,6 +35,7 @@ export function ControlsBar() {
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
+              data-action="restart_confirm_yes"
               className="min-h-14 rounded-xl bg-accent text-xl font-bold text-white"
               onClick={() => {
                 setConfirmRestart(false);

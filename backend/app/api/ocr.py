@@ -1,6 +1,6 @@
 """POST /api/ocr — photo of an SMS / passbook / status screen → redacted text (F18, P2, keyed).
 
-Multipart: `file` (PNG/JPEG/WEBP/HEIC, ≤ 2 MB), `lang` ("hi"|"en").
+Multipart: `file` (PNG/JPEG/WEBP/HEIC, ≤ 2 MB), `lang` ("hi"|"en"|"kn").
 Response (200): a plain JSON object with the SttResult fields
     {"text": <redacted>, "confidence": null, "source": "gemini", "sensitive_found": bool}
 It is not typed as SttResult because SttResult.source is Literal["sarvam"]; the frontend
@@ -60,7 +60,7 @@ async def ocr(
     provider = get_ocr(request)
     if provider is None:
         raise ApiError(404, "invalid_request")
-    if lang not in ("hi", "en") or engine.redact is None:
+    if lang not in ("hi", "en", "kn") or engine.redact is None:
         raise ApiError(422, "invalid_request")
     breaker = request.app.state.breakers.get(provider.breaker_name)
     if not breaker.available():

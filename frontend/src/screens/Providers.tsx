@@ -45,6 +45,7 @@ export function Providers() {
   const caps = hub.current.capabilities;
   const none = t("none");
   const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const sr = s?.scenario_results ?? {};
   return (
     <div data-screen="providers" className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <BackBar title={t("prov_title")} />
@@ -101,6 +102,19 @@ export function Providers() {
                     {Object.entries(s.by_tester_tag!).map(([tag, b]) => (
                       <Row key={tag} k={tag} v={`${b.sessions_completed}/${b.sessions_started} · ${pct(b.completion_rate)}`} />
                     ))}
+                  </dl>
+                </>
+              )}
+              {Object.keys(sr).length > 0 && (
+                <>
+                  <h3 className="mt-3 text-xl font-bold text-brand">{t("stats_scenarios")}</h3>
+                  <dl data-testid="scenario-results">
+                    {sr.passed != null && sr.total != null && (
+                      <Row k={t("stats_scenario_passed")} v={`${sr.passed}/${sr.total}`} />
+                    )}
+                    {typeof sr.cause_accuracy === "number" && <Row k={t("stats_cause_acc")} v={pct(sr.cause_accuracy)} />}
+                    {typeof sr.golden_accuracy === "number" && <Row k={t("stats_golden_acc")} v={pct(sr.golden_accuracy)} />}
+                    {sr.run_at != null && <Row k={t("stats_run_at")} v={String(sr.run_at)} />}
                   </dl>
                 </>
               )}

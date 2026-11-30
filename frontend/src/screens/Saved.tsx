@@ -43,6 +43,9 @@ export function Saved() {
       // Replay office + sentence (docs/08 S9 "Abhi gaye nahi").
       await voice.say(textPrompt("office", ex.office_hi, ex.office_en, null, ex.office_kn));
       await voice.say(ex.ask);
+      for (const d of ex.documents ?? []) {
+        await voice.say(textPrompt("document", d.label_hi, d.label_en, null, d.label_kn));
+      }
     }
   };
 
@@ -64,26 +67,42 @@ export function Saved() {
             </p>
             <p className="text-[1.6rem] font-bold">{t("saved_did_it_work")}</p>
             <div className="grid grid-cols-3 gap-2">
-              <button type="button" className={`${big} border-brand bg-brand text-white`} onClick={() => void answerWith("resolved")}>
+              <button type="button" data-action="outcome_yes" className={`${big} border-brand bg-brand text-white`} onClick={() => void answerWith("resolved")}>
                 <Check size={30} aria-hidden="true" /> {t("outcome_yes")}
               </button>
-              <button type="button" className={`${big} border-brand bg-white text-brand`} onClick={() => void answerWith("not_resolved")}>
+              <button type="button" data-action="outcome_no" className={`${big} border-brand bg-white text-brand`} onClick={() => void answerWith("not_resolved")}>
                 <X size={30} aria-hidden="true" /> {t("outcome_no")}
               </button>
-              <button type="button" className={`${big} border-brand bg-white text-brand`} onClick={() => void answerWith("not_visited")}>
+              <button type="button" data-action="outcome_not_visited" className={`${big} border-brand bg-white text-brand`} onClick={() => void answerWith("not_visited")}>
                 <Clock size={30} aria-hidden="true" /> {t("outcome_not_visited")}
               </button>
             </div>
             {answer === "resolved" && <p className="text-[1.6rem] font-bold text-brand">{t("outcome_thanks")}</p>}
-            {answer === "not_resolved" &&
-              (open.escalationText ? (
-                <div>
-                  <p className="mb-2 text-xl font-bold">{t("outcome_escalate")}</p>
-                  <pre className="whitespace-pre-wrap break-words rounded-xl bg-white p-3 font-sans text-xl">{open.escalationText}</pre>
-                </div>
-              ) : (
-                <p className="text-xl">{t("outcome_no_letter")}</p>
-              ))}
+            {answer === "not_resolved" && (
+              <>
+                {open.escalationText ? (
+                  <div>
+                    <p className="mb-2 text-xl font-bold">{t("outcome_escalate")}</p>
+                    <pre className="whitespace-pre-wrap break-words rounded-xl bg-white p-3 font-sans text-xl">{open.escalationText}</pre>
+                  </div>
+                ) : (
+                  <p className="text-xl">{t("outcome_no_letter")}</p>
+                )}
+                {(open.alternatives ?? []).length > 0 && (
+                  <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl">
+                    <p className="font-bold">{t("outcome_next_checks")}</p>
+                    <ul className="mt-2 list-disc pl-6">
+                      {(open.alternatives ?? []).map((a) => (
+                        <li key={a.cause_id}>
+                          {pick(lang, a.check_hi, a.check_en, a.check_kn)}
+                          <EnLine text={a.check_en} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </>
+            )}
             {answer === "not_visited" && (
               <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl">
                 <p className="font-bold">{t("outcome_recap")}</p>

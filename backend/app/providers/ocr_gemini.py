@@ -19,7 +19,7 @@ from app.providers.llm_gemini import GEMINI_BASE, GEMINI_DEFAULT_MODEL
 from app.providers.ocr_base import OCR_TIMEOUT_S, OCRProvider
 
 INSTRUCTION = (
-    "Transcribe all readable text in this image exactly as written (Hindi, English or both), "
+    "Transcribe all readable text in this image exactly as written (Hindi, Kannada, English or a mix), "
     "line by line. It is an SMS, a bank passbook or a government portal status screen. "
     "Return plain text only. Do not translate, summarise, explain or add anything. "
     "If there is no readable text, return an empty reply."

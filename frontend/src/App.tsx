@@ -31,6 +31,7 @@ export default function App() {
   const conv = useConversation();
   const hub = useMemo(() => new VoiceHub(conv.lang, conv.mode === "demo"), []); // eslint-disable-line react-hooks/exhaustive-deps
   const voice = useVoiceDriver(conv, hub);
+  const [uiLang, setUiLang] = useState<Lang>(conv.lang);
   const [view, setView] = useState<View>("flow");
   const [demo, setDemo] = useState<DemoStatus>(NO_DEMO);
   const demoRun = useRef(0);
@@ -43,10 +44,16 @@ export default function App() {
     void loadAudioManifest();
   }, []);
 
+  // Speech always follows the session language. The on-screen language (uiLang) follows it
+  // too, except in helper mode with English UI chosen (W2): text-only English, voice stays hi/kn.
   useEffect(() => {
-    document.documentElement.lang = conv.lang;
     hub.setLang(conv.lang);
-  }, [conv.lang, hub]);
+    if (!(conv.helper && uiLang === "en")) setUiLang(conv.lang);
+  }, [conv.lang, conv.helper, uiLang, hub]);
+
+  useEffect(() => {
+    document.documentElement.lang = uiLang;
+  }, [uiLang]);
 
   const ensureUnlocked = useCallback(() => {
     if (!hub.unlocked) void hub.unlock();
@@ -73,6 +80,12 @@ export default function App() {
   const chooseLang = useCallback(
     (next: Lang) => {
       voice.stop(); // no unlock here: nothing is spoken before consent (docs/08 S1)
+      if (convRef.current.helper && next === "en") {
+        // Helper reads English on screen; the person still hears hi/kn (W2).
+        setUiLang("en");
+        return;
+      }
+      setUiLang(next);
       hub.setLang(next);
       convRef.current.setLang(next);
     },
@@ -160,10 +173,10 @@ export default function App() {
   const ctx: AppCtx = { conv, voice, hub, view, setView, demo, tapTile, control, chooseLang, startDemo, stopDemo, tryLive };
 
   return (
-    <LangContext.Provider value={conv.lang}>
+    <LangContext.Provider value={uiLang}>
       <Ctx.Provider value={ctx}>
         <div
-          lang={conv.lang}
+          lang={uiLang}
           data-input-mode={voice.micDenied ? "tiles-only" : hub.current.capabilities.inputMode}
           className="min-h-dvh w-full"
         >

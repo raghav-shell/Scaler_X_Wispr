@@ -419,6 +419,11 @@ class Session(BaseModel):
     last_response: TurnResponse | None = None
     tester_tag: str | None = None
     demo_script_id: str | None = None
+    # F16 language-switch offer (DECISIONS #72); engine-private, not part of any response
+    lang_streak: int = 0
+    lang_streak_lang: Lang | None = None
+    lang_offer: Lang | None = Field(default=None, description="Target language of the pending switch offer")
+    lang_offer_declined: bool = False
 
 
 __all__ = [

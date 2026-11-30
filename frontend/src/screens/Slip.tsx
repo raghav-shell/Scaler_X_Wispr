@@ -149,6 +149,7 @@ export function Slip() {
       explanation: ex,
       slipHtml: html,
       escalationText: escalation,
+      alternatives: r.decision?.alternatives ?? [],
       outcome: null,
     });
     setSaved(true);
@@ -246,6 +247,7 @@ export function Slip() {
           <button
             type="button"
             aria-expanded={showEsc}
+            data-action="escalation"
             onClick={() => setShowEsc(!showEsc)}
             className="flex min-h-14 w-full items-center gap-2 text-xl font-bold text-ink"
           >

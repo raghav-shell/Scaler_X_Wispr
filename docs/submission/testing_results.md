@@ -97,9 +97,9 @@ From `docs/submission/scenario_results.md` and the test runs on the working tree
 
 | Check | Result |
 |---|---|
-| Scenario suite (scripted conversations through the real engine) | 76/76 pass; cause accuracy 74/74 |
+| Scenario suite (scripted conversations through the real engine) | 79/79 pass; cause accuracy 77/77 |
 | Golden flows G1–G7 (voice, tap-only, simulated mishearing) | 21/21; average 3.4 turns to the decision, 4.4 to the slip |
-| Backend tests (`pytest`) | 1,019 passed |
+| Backend tests (`pytest`) | 1,032 tests collected `[[CHECK: confirm full pass count in Docker/CI at the final tag]]` |
 | Browser e2e (Playwright, Chromium, 360×800) | 31/31 passed (incl. `10_kannada`; qa-evaluator run, docs/submission/feature_audit.md) |
 
 These show the rules and the UI behave as designed on cases we wrote. They do not measure real speech recognition or real users.

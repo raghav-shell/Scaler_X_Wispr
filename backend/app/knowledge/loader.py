@@ -80,7 +80,8 @@ def _flatten_prompts(raw: dict, brand: dict[str, str], prefix: str = "") -> dict
         full = f"{prefix}{key}"
         if not isinstance(val, dict):
             raise KnowledgeError(f"prompts.yaml: '{full}' must be a mapping with hi/en")
-        if "hi" in val or "en" in val:
+        # a leaf has string texts; a group may itself use "hi"/"en"/"kn" as sub-keys (offer_lang.hi)
+        if isinstance(val.get("hi"), str) or isinstance(val.get("en"), str):
             if not val.get("hi") or not val.get("en"):
                 raise KnowledgeError(f"prompts.yaml: '{full}' needs both hi and en")
             kn_raw = val.get("kn")

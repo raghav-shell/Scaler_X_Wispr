@@ -51,7 +51,7 @@ They are real, reported failure modes, such as failed fingerprints and people wr
 
 **14. Has any real user actually used it?**
 `[[TESTING: We tested with n people; x of n finished unaided; median time to slip m:ss; a bank/BC/CSC person agreed with y of z slips.]]` It is small-n, and we claim only what we measured.
-*If no user tests happened, say instead:* "Not yet. So far we have 76 scripted scenarios and 31 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot."
+*If no user tests happened, say instead:* "Not yet. So far we have 79 scripted scenarios and 31 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot."
 
 **15. Will a bank clerk actually accept your slip and form?**
 We don't claim they must. The slip is guidance in the precise English a clerk uses, and the consent form follows a published bank form's layout. It says on its face that if the branch prefers its own form, the person should fill that one with the same information. `[[TESTING: expert verdict on the form]]`

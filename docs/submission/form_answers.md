@@ -32,7 +32,7 @@
 
 Elderly pensioners, farmers and poor households lose welfare money because of hidden plumbing failures, not ineligibility. Typical failures are an Aadhaar number not seeded to the bank, a KYC freeze, a life certificate that was never recorded, a fingerprint that won't scan, or being wrongly marked dead. The status, if they can see it at all, is an English string behind an OTP, and the fix is at a different office from the one they keep visiting. In a MicroSave survey of 13,166 PM-KISAN farmers, 34% had missed at least one instalment, 55% didn't know why (the survey doesn't state the denominator), and 89% didn't know the grievance toll-free number.
 
-Haq Saathi listens to the person's story in Hindi or Hinglish, confirms it, and asks at most three short questions, each answerable by voice or a picture tile. Deterministic, sourced rules then pick the likely cause; the AI only listens and extracts facts. The app explains the cause aloud and prints a bilingual Action Slip with the office, the exact sentence to say, and the documents to carry. For Aadhaar-seeding problems it also prints the bank's seeding consent form, with the Aadhaar and account numbers left blank to fill by hand. When the failure is on the state's side, it says "don't travel, escalate" and drafts the complaint. A relative, CSC operator or bank agent can run it on someone's behalf. Hindi and Hinglish are the tested languages. Kannada is in progress, and its text is unverified until a fluent speaker checks it.
+Haq Saathi listens to the person's story in Hindi or Hinglish, confirms it, and asks at most three short questions, each answerable by voice or a picture tile. Deterministic, sourced rules then pick the likely cause; the AI only listens and extracts facts. The app explains the cause aloud and prints a bilingual Action Slip with the office, the exact sentence to say, and the documents to carry. For Aadhaar-seeding problems it also prints the bank's seeding consent form, with the Aadhaar and account numbers left blank to fill by hand. When the failure is on the state's side, it says "don't travel, escalate" and drafts the complaint. A relative, CSC operator or bank agent can run it on someone's behalf. Hindi and Hinglish are the tested languages. Kannada is built end to end, but its text is unverified until a fluent speaker reviews it (see docs/submission/sources_addendum.md for sources).
 
 ## Who it is for, and how many `[[CHECK field name]]`
 
@@ -67,10 +67,10 @@ If any provider gets costly or stops, the app falls back to the keyless path for
 
 - **Real users:** `[[TESTING: n testers; x of n finished unaided; median time to slip m:ss; expert agreed with y of z slips]]`. This is small-n and labelled as demonstrated only for what we measured. If no tests happen, write: "Not yet tested with real users; testing with CSC helpers is the first step of the pilot."
 - **Automated, on scripted conversations written by the team, no keys (30 Nov 2026):**
-  - scenario suite 76 of 76;
-  - cause accuracy 74 of 74;
+  - scenario suite 79 of 79;
+  - cause accuracy 77 of 77;
   - golden flows 21 of 21 by voice, tiles only and simulated mishearing;
-  - 1,019 backend tests (working tree, 30 Nov; re-run at the final tag);
+  - 1,032 backend tests collected (working tree, 30 Nov; `[[CHECK: confirm the full pass count at the final tag]]`);
   - 31 of 31 browser tests at phone size, including Kannada.
 
 ## Team
