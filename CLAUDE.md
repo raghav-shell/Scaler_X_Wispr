@@ -130,4 +130,4 @@ cd frontend && npm run dev           # local UI dev (proxy /api → :3000 or :80
 ## 10. Team rules and hand-off (added 30 Nov 2026)
 - **Commits and PRs show only the repo owner's name.** Never add `Co-Authored-By: Claude`, "Generated with Claude Code" or any AI attribution.
 - **Never narrow scope** to save time or usage; order the work instead.
-- **Current state, in-progress work and next steps are in `HANDOFF.md`.** Read it before doing anything else. Decisions #1–#75 are in `docs/DECISIONS.md`; Codex agents use `AGENTS.md`.
+- **Current state, in-progress work and next steps are in `HANDOFF.md`.** Read it before doing anything else. Decisions #1–#78 are in `docs/DECISIONS.md`; Codex agents use `AGENTS.md`.

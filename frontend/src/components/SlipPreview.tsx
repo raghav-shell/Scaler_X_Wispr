@@ -18,7 +18,7 @@ export const SlipPreview = forwardRef<HTMLIFrameElement, { src: string; title: s
     }, [pageWidth]);
 
     return (
-      <div ref={box} className="w-full overflow-hidden rounded-2xl border-2 border-brand/25 bg-white" style={{ height: height * scale }}>
+      <div ref={box} className="w-full shrink-0 overflow-hidden rounded-2xl border-2 border-brand/25 bg-white" style={{ height: height * scale }}>
         <iframe
           ref={ref}
           src={src}

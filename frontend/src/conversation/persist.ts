@@ -30,6 +30,19 @@ export function maskDigits(text: string | null | undefined): string | null {
   return text.replace(/\d[\d\s-]{2,}\d/g, (m) => (m.replace(/\D/g, "").length >= 4 ? "XXXX" : m));
 }
 
+/**
+ * For showing what was heard: a run of 9+ digits (Aadhaar / account / mobile, spaces or dashes
+ * allowed, words like "aur" between groups too) shows only its last 4 digits. Short numbers
+ * ("3 mahine", "2000") stay readable. The server redacts properly; this covers the moment
+ * before its reply (and a turn lost to the network).
+ */
+export function maskForDisplay(text: string): string {
+  return text.replace(/\d(?:[\d\s\-.]|\s(?:aur|and|phir|और|फिर)\s)*\d/gi, (m) => {
+    const d = m.replace(/\D/g, "");
+    return d.length >= 9 ? `XXXX ${d.slice(-4)}` : m;
+  });
+}
+
 export function loadPersisted(): Persisted | null {
   try {
     const raw = sessionStorage.getItem(KEY);

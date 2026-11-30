@@ -126,10 +126,12 @@ export default function App() {
       setDemo({ running: true, finished: false, scriptId: script.id, caption: null });
       setView("flow");
       (async () => {
+       try {
         let resp = await convRef.current.start({ demoScriptId: script.id, lang, helper: false });
         const turns = (misheard && script.turns_misheard?.length ? script.turns_misheard : script.turns) ?? [];
         for (const raw of turns) {
-          if (my !== demoRun.current || !resp) return;
+          if (my !== demoRun.current) return;
+          if (!resp) break; // a failed turn ends the demo visibly (Stop → finished), never hangs
           await voice.speakResponse(resp);
           if (my !== demoRun.current) return;
           // Scripts may start after consent: accept it with the first consent tile.
@@ -145,14 +147,16 @@ export default function App() {
           resp = await convRef.current.send(turn);
           // A slow or dropped turn (e.g. a cold container) must not end the demo silently:
           // retry the same turn_id once (idempotent on the server).
-          if (!resp && my === demoRun.current && convRef.current.net.kind !== "ok") {
+          if (!resp && my === demoRun.current) {   // (net state may not have re-rendered yet: always retry once)
             await sleep(1000);
             resp = await convRef.current.retry();
           }
         }
         if (my !== demoRun.current) return;
         if (resp) await voice.speakResponse(resp);
+       } finally {
         if (my === demoRun.current) setDemo((d) => ({ ...d, running: false, finished: true }));
+       }
       })();
     },
     [hub, voice],
@@ -173,6 +177,20 @@ export default function App() {
     setView("flow");
     void convRef.current.start({ demoScriptId: null });
   }, [hub, voice]);
+
+  // A page refreshed in the middle of a demo resumes in demo mode with no player running
+  // (no speech, demo input that never hears anything). Go back to a normal live session.
+  useEffect(() => {
+    if (convRef.current.mode === "demo" && demoRun.current === 0) {
+      hub.setDemo(false);
+      void convRef.current.start({ demoScriptId: null });
+    }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The input mode and voice support are read from hub.current.capabilities while rendering;
+  // re-render when they change (they load asynchronously after the first paint).
+  const [, setCapsTick] = useState(0);
+  useEffect(() => hub.onCapabilities(() => setCapsTick((n) => n + 1)), [hub]);
 
   const ctx: AppCtx = { conv, voice, hub, view, setView, demo, tapTile, control, chooseLang, startDemo, stopDemo, tryLive };
 

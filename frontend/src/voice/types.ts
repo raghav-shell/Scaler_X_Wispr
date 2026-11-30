@@ -50,6 +50,8 @@ export type CreateVoiceController = (opts: CreateVoiceControllerOptions) => Voic
 // The object returned by createVoiceController() implements these too. Use them via
 // `VoiceControllerExt` if you need them; the binding `VoiceController` stays sufficient.
 export interface VoiceControllerExt extends VoiceController {
+  /** Detach listeners when the controller is replaced. */
+  dispose?(): void;
   /** play(prompt) then, unless stopped or tiles-only, listen() — the "auto-listen" step (docs/08 S2). */
   playThenListen(prompt: Prompt): Promise<Heard | null>;
   /** End the current utterance now and submit what was heard (the big "done speaking" tap). */

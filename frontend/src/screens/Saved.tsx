@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarClock, Check, Clock, Trash2, X } from "lucide-react";
 import { postOutcome } from "../api/client";
 import { useApp } from "../conversation/AppContext";
@@ -24,7 +24,13 @@ export function Saved() {
     void listSlips().then(setSlips);
   }, []);
 
+  // Each readout gets a token; leaving or opening another slip cancels the rest of the list
+  // (voice.say resolves on stop, so without this the loop read on after "Back").
+  const readRun = useRef(0);
+  useEffect(() => () => void ++readRun.current, []);
+
   const openSlip = (s: SavedSlip) => {
+    readRun.current++;
     void hub.unlock();
     setOpen(s);
     setAnswer(null);
@@ -37,13 +43,16 @@ export function Saved() {
     await updateOutcome(open.id, o);
     if (open.ref) postOutcome({ ref: open.ref, cause_id: open.causeId, outcome: o }).catch(() => undefined);
     const ex = open.explanation;
+    const my = ++readRun.current;
     if (o === "resolved") void voice.say(localPrompt("did_it_work_yes"));
     else if (o === "not_resolved") void voice.say(localPrompt("outcome_no"));
     else {
       // Replay office + sentence (docs/08 S9 "Abhi gaye nahi").
       await voice.say(textPrompt("office", ex.office_hi, ex.office_en, null, ex.office_kn));
+      if (my !== readRun.current) return;
       await voice.say(ex.ask);
       for (const d of ex.documents ?? []) {
+        if (my !== readRun.current) return;
         await voice.say(textPrompt("document", d.label_hi, d.label_en, null, d.label_kn));
       }
     }
@@ -125,7 +134,7 @@ export function Saved() {
               </div>
             )}
             {open.slipHtml && (
-              <iframe title={t("slip_title")} srcDoc={open.slipHtml} sandbox="" className="h-96 w-full rounded-2xl border-2 border-brand/25 bg-white" />
+              <iframe title={t("slip_title")} srcDoc={open.slipHtml} sandbox="" className="h-96 w-full shrink-0 rounded-2xl border-2 border-brand/25 bg-white" />
             )}
             <button
               type="button"

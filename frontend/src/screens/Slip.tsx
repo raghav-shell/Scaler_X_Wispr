@@ -112,10 +112,21 @@ export function Slip() {
     ? t("slip_share_text", { office: pick(lang, ex.office_hi, ex.office_en, ex.office_kn), ask: pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn) })
     : pick(lang, r.prompt.text_hi, r.prompt.text_en, r.prompt.text_kn);
 
+  // Fetch the PDF before the tap: awaiting a download inside the tap lets the user activation
+  // expire on mobile Safari/Chrome, and navigator.share() then fails with NotAllowedError.
+  const pdfBlob = useRef<Blob | null>(null);
+  useEffect(() => {
+    pdfBlob.current = null;
+    if (!r.slip_url || !navigator.canShare) return;
+    let live = true;
+    getBlob(r.slip_url).then((b) => { if (live) pdfBlob.current = b; }).catch(() => undefined);
+    return () => { live = false; };
+  }, [r.slip_url]);
+
   const doShare = async () => {
     try {
-      if (r.slip_url && navigator.canShare) {
-        const blob = await getBlob(r.slip_url);
+      if (pdfBlob.current && navigator.canShare) {
+        const blob = pdfBlob.current;
         const file = new File([blob], `${fileBase}.pdf`, { type: "application/pdf" });
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], text: shareText });
@@ -138,7 +149,7 @@ export function Slip() {
   const doSave = async () => {
     if (!ex) return fail();
     const id = `${r.session_id}:${r.decision?.cause_id ?? "x"}`;
-    await saveSlip({
+    const ok = await saveSlip({
       id,
       ref,
       causeId: r.decision?.cause_id ?? "UNKNOWN",
@@ -152,6 +163,7 @@ export function Slip() {
       alternatives: r.decision?.alternatives ?? [],
       outcome: null,
     });
+    if (!ok) return fail(); // storage unavailable: don't say "saved" when it is only in memory
     setSaved(true);
     confirmAloud("slip_saved");
   };

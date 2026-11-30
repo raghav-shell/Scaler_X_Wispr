@@ -20,6 +20,7 @@ export class VoiceHub {
   private stateListeners = new Set<Listener<VoiceState>>();
   private levelListeners = new Set<Listener<number>>();
   private noiseListeners = new Set<() => void>();
+  private capListeners = new Set<() => void>();
   private _unlocked = false;
   lang: Lang;
   demo: boolean;
@@ -43,7 +44,9 @@ export class VoiceHub {
       }),
       c.onLevel((rms) => this.levelListeners.forEach((l) => l(rms))),
       c.onNoise(() => this.noiseListeners.forEach((l) => l())),
+      c.onCapabilities(() => this.capListeners.forEach((l) => l())),
     ];
+    this.capListeners.forEach((l) => l()); // a new controller = new capabilities
     return c;
   }
 
@@ -71,6 +74,7 @@ export class VoiceHub {
   setDemo(demo: boolean): void {
     if (demo === this.demo) return;
     this.ctl.stop();
+    this.ctl.dispose?.();   // otherwise its window/permission listeners stay attached
     this.demo = demo;
     this.ctl = this.build();
     if (this._unlocked) void this.ctl.unlock();
@@ -120,5 +124,11 @@ export class VoiceHub {
   onNoise(cb: () => void): () => void {
     this.noiseListeners.add(cb);
     return () => this.noiseListeners.delete(cb);
+  }
+
+  /** Input mode / voices / online changed (providers loaded, STT demoted, mic re-enabled…). */
+  onCapabilities(cb: () => void): () => void {
+    this.capListeners.add(cb);
+    return () => this.capListeners.delete(cb);
   }
 }

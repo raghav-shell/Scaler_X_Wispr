@@ -196,6 +196,9 @@ export function useConversation(): Conversation {
     async (req: StoredRequest, fixedSeq?: number): Promise<TurnResponse | null> => {
       if (inflight.current) return null;
       inflight.current = true;
+      // A new session started (demo card, restart) while this turn was in flight must not get this
+      // turn's reply written into it (it belonged to the old session).
+      const gen0 = startGen.current;
       setPending(true);
       setErrorKey(null);
       const timer = setTimeout(() => setSlow(true), SLOW_MS);
@@ -212,6 +215,7 @@ export function useConversation(): Conversation {
             await recover();
             const s2 = p.current.seq + 1;
             resp = await postTurn(toRequest(req, p.current.sessionId!, s2));
+            if (gen0 !== startGen.current) return null;
             failed.current = null;
             setNet({ kind: "ok" });
             commit(req, s2, resp);
@@ -219,11 +223,13 @@ export function useConversation(): Conversation {
           }
           throw e;
         }
+        if (gen0 !== startGen.current) return null;
         failed.current = null;
         setNet({ kind: "ok" });
         commit(req, seq, resp);
         return resp;
       } catch (e) {
+        if (gen0 !== startGen.current) return null; // the old session's error is not this one's
         if (e instanceof ApiError && e.code === "stale_turn") {
           // A duplicate tap: resync with the server's latest response.
           try {
@@ -246,9 +252,11 @@ export function useConversation(): Conversation {
         return null;
       } finally {
         clearTimeout(timer);
-        inflight.current = false;
-        setPending(false);
-        setSlow(false);
+        if (gen0 === startGen.current) {   // a newer session owns the flags now
+          inflight.current = false;
+          setPending(false);
+          setSlow(false);
+        }
       }
     },
     [commit, newSession, persist, recover, show],
@@ -288,6 +296,8 @@ export function useConversation(): Conversation {
   const start = useCallback(
     async (opts: StartOptions = {}): Promise<TurnResponse | null> => {
       const my = ++startGen.current;
+      inflight.current = false; // an old session's turn still in flight must not block this one
+      setPending(false);
       const cur = p.current;
       const l = opts.lang ?? cur.lang;
       const h = opts.helper ?? cur.helper;

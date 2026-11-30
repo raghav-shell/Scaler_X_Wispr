@@ -69,13 +69,19 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
 
   // Steady background noise (VoiceControllerExt.onNoise): show + say the hint once per screen.
   const noiseSaidFor = useRef(-1);
+  const listenLoopRef = useRef<((g: number) => Promise<void>) | null>(null);
   useEffect(
     () =>
       hub.onNoise(() => {
         setHint("noise");
         if (noiseSaidFor.current === convRef.current.version) return;
         noiseSaidFor.current = convRef.current.version;
-        void hub.play(localPrompt("noise_hint"));
+        // Speaking interrupts the open listen, so end that loop (new gen), say the hint, then listen
+        // again. Before, the cancelled listen counted as silence and the prompt cut the hint off.
+        const my = ++gen.current;
+        void hub.play(localPrompt("noise_hint")).then(() => {
+          if (my === gen.current) void listenLoopRef.current?.(my);
+        });
       }),
     [hub],
   );
@@ -85,9 +91,14 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
 
   const speakResponse = useCallback(
     async (resp: TurnResponse) => {
-      for (const p of responsePrompts(resp)) {
+      const prompts = responsePrompts(resp);
+      for (let i = 0; i < prompts.length; i++) {
         const my = gen.current;
-        await hub.play(p);
+        // barge-in: the person started speaking over an EARLIER card of this same response; don't
+        // start the next card (its play() would cancel that listen). Never skip the first card:
+        // a listen left open from the previous screen must not silence the new prompt.
+        if (i > 0 && hub.state === "listening") return;
+        await hub.play(prompts[i]);
         if (my !== gen.current) return;
       }
     },
@@ -109,6 +120,7 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
         if (my !== gen.current) return;
         if (heard && heard.text.trim()) {
           silences.current = 0;
+          setMicDenied(false); // permission was re-granted
           setHint(null);
           setLastHeard(heard.text);
           await convRef.current.sendHeard(heard, resp.screen === "status_text" ? "status_text" : "speech");
@@ -136,6 +148,7 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
     },
     [hub, speakResponse],
   );
+  listenLoopRef.current = listenLoop;
 
   const canAutoListen = useCallback(
     (resp: TurnResponse) =>

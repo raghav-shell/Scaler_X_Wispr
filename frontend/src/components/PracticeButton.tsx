@@ -3,15 +3,9 @@ import { Languages, ListOrdered, Repeat, Volume2 } from "lucide-react";
 import type { Explanation } from "../api/client";
 import { useApp } from "../conversation/AppContext";
 import { textPrompt } from "../conversation/localPrompts";
-import { pick, useLang, useT } from "../i18n";
+import { pick, useT } from "../i18n";
+import { splitPhrases } from "../voice/practice";
 
-/** Split the counter sentence at punctuation so it can be rehearsed phrase by phrase. */
-function phrases(text: string): string[] {
-  return text
-    .split(/(?<=[,।.?!;:])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 /**
  * F25 "Practice what to say": the slow pre-rendered clip (practice_audio_url) when there is
@@ -19,12 +13,13 @@ function phrases(text: string): string[] {
  * No recording, no scoring.
  */
 export function PracticeButton({ ex }: { ex: Explanation }) {
-  const { voice } = useApp();
+  const { voice, conv } = useApp();
   const t = useT();
-  const lang = useLang();
   const [active, setActive] = useState<number | null>(null);
-  const sentence = pick(lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn);
-  const parts = phrases(sentence);
+  // The phrases shown are the ones spoken: same splitter as the voice layer, in the SPEECH
+  // language (a helper's English UI still rehearses the Hindi/Kannada sentence).
+  const sentence = pick(conv.lang, ex.ask.text_hi, ex.ask.text_en, ex.ask.text_kn);
+  const parts = splitPhrases(sentence);
 
   const playSlow = () => {
     void voice.practice(ex.ask, { mode: "whole", slowClipUrl: ex.practice_audio_url ?? undefined });

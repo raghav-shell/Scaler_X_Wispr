@@ -112,14 +112,28 @@ export class VoiceControllerImpl implements VoiceControllerExt {
       this.recomputeMode();
     });
     if (typeof window !== "undefined") {
-      window.addEventListener("online", () => this.setCaps({ online: true }));
-      window.addEventListener("offline", () => this.setCaps({ online: false }));
+      window.addEventListener("online", this.onOnline);
+      window.addEventListener("offline", this.onOffline);
     }
     void this.probeMicPermission();
   }
 
   get state(): VoiceState {
     return this._state;
+  }
+
+  private readonly onOnline = () => this.setCaps({ online: true });
+  private readonly onOffline = () => this.setCaps({ online: false });
+  private permStatus: PermissionStatus | null = null;
+
+  /** Detach window/permission listeners (the hub replaces the controller on demo ↔ live). */
+  dispose(): void {
+    this.stop();
+    if (typeof window !== "undefined") {
+      window.removeEventListener("online", this.onOnline);
+      window.removeEventListener("offline", this.onOffline);
+    }
+    if (this.permStatus) this.permStatus.onchange = null;
   }
 
   get lastOutput(): string {
@@ -420,6 +434,7 @@ export class VoiceControllerImpl implements VoiceControllerExt {
       };
       apply();
       st.onchange = apply;
+      this.permStatus = st;
     } catch {
       /* Firefox/Safari may not support "microphone" here */
     }
