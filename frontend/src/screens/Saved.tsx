@@ -98,7 +98,7 @@ export function Saved() {
                   <p className="text-xl">{t("outcome_no_letter")}</p>
                 )}
                 {(open.alternatives ?? []).length > 0 && (
-                  <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl">
+                  <div className="rounded-2xl hs-card ring-1 ring-ink/5 p-4 text-xl">
                     <p className="font-bold">{t("outcome_next_checks")}</p>
                     <ul className="mt-2 list-disc pl-6">
                       {(open.alternatives ?? []).map((a) => (
@@ -113,7 +113,7 @@ export function Saved() {
               </>
             )}
             {answer === "not_visited" && (
-              <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl">
+              <div className="rounded-2xl hs-card ring-1 ring-ink/5 p-4 text-xl">
                 <p className="font-bold">{t("outcome_recap")}</p>
                 <p className="mt-2">
                   <b>{t("ex_where")}:</b> {pick(lang, open.explanation.office_hi, open.explanation.office_en, open.explanation.office_kn)}
@@ -134,12 +134,12 @@ export function Saved() {
               </div>
             )}
             {open.slipHtml && (
-              <iframe title={t("slip_title")} srcDoc={open.slipHtml} sandbox="" className="h-96 w-full shrink-0 rounded-2xl border-2 border-brand/25 bg-white" />
+              <iframe title={t("slip_title")} srcDoc={open.slipHtml} sandbox="" className="h-96 w-full shrink-0 rounded-2xl hs-card ring-1 ring-ink/5" />
             )}
             <button
               type="button"
               onClick={() => setOpen(null)}
-              className="min-h-14 rounded-xl border-2 border-brand text-xl font-bold text-brand"
+              className="min-h-14 rounded-xl border border-ink/20 text-xl font-bold text-brand"
             >
               {t("back_home")}
             </button>
@@ -151,7 +151,7 @@ export function Saved() {
                 <button
                   type="button"
                   onClick={() => openSlip(s)}
-                  className="flex min-h-20 min-w-0 flex-1 items-center gap-3 rounded-2xl border-2 border-brand/30 bg-white p-3 text-left"
+                  className="flex min-h-20 min-w-0 flex-1 items-center gap-3 rounded-2xl hs-card ring-1 ring-ink/5 p-3 text-left"
                 >
                   <CalendarClock size={32} className="shrink-0 text-brand" aria-hidden="true" />
                   <span className="min-w-0">
@@ -166,7 +166,7 @@ export function Saved() {
                   type="button"
                   aria-label={t("delete")}
                   onClick={() => void deleteSlip(s.id).then(() => listSlips().then(setSlips))}
-                  className="flex w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-brand/30 bg-white text-brand"
+                  className="flex w-14 shrink-0 items-center justify-center rounded-2xl hs-card ring-1 ring-ink/5 text-brand"
                 >
                   <Trash2 size={26} aria-hidden="true" />
                 </button>

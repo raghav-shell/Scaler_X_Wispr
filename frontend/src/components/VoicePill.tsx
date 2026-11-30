@@ -13,7 +13,7 @@ export function VoicePill() {
     <div
       role="status"
       className={`flex items-center gap-2 rounded-full px-3 py-1 text-base font-bold ${
-        listening ? "bg-accent text-white" : "bg-brand/10 text-brand"
+        listening ? "bg-violet text-white shadow-[0_8px_20px_-8px_rgba(108,76,241,.8)]" : "bg-ink/8 text-ink"
       }`}
     >
       {listening ? <Ear size={22} aria-hidden="true" /> : <Volume2 size={22} aria-hidden="true" />}

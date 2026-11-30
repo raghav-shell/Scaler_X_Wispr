@@ -22,7 +22,7 @@ export function TypeBox({
     onSend(v);
     setText("");
   };
-  const cls = "w-full min-w-0 rounded-xl border-2 border-brand/40 bg-white p-3 text-xl text-ink";
+  const cls = "w-full min-w-0 rounded-xl hs-card ring-1 ring-ink/5 p-3 text-xl text-ink";
   return (
     <form
       className="flex flex-col gap-2"

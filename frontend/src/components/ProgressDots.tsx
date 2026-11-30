@@ -6,12 +6,12 @@ export function ProgressDots({ index, max }: { index: number; max: number }) {
   if (!index || !max) return null;
   return (
     <div className="flex items-center gap-3" aria-label={t("question_progress", { n: index, max })}>
-      <span className="text-xl font-bold text-brand">{t("question_progress", { n: index, max })}</span>
+      <span className="text-lg font-bold text-ink/70">{t("question_progress", { n: index, max })}</span>
       <span className="flex gap-2" aria-hidden="true">
         {Array.from({ length: max }, (_, i) => (
           <span
             key={i}
-            className={`h-4 w-4 rounded-full border-2 border-brand ${i < index ? "bg-brand" : "bg-transparent"}`}
+            className={`h-2 w-8 rounded-full transition-colors duration-500 ${i < index ? "bg-violet" : "bg-ink/12"}`}
           />
         ))}
       </span>

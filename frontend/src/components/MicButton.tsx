@@ -17,7 +17,7 @@ export function MicButton() {
   if (!voice.micAvailable) {
     return (
       <div className="flex flex-col items-center gap-2 py-2 text-center">
-        <span className="flex h-24 w-24 items-center justify-center rounded-full bg-ink/10" aria-hidden="true">
+        <span className="flex h-24 w-24 items-center justify-center rounded-full bg-ink/8 text-ink/60" aria-hidden="true">
           <MicOff size={44} />
         </span>
         <p className="text-xl font-bold">{t("mic_off_note")}</p>
@@ -41,15 +41,20 @@ export function MicButton() {
         aria-label={listening ? t("mic_stop") : t("mic_label")}
         aria-pressed={listening}
         onClick={() => (listening ? voice.finishListening() : voice.listenNow())}   // stop = send what was said, not discard it
-        className={`relative flex h-28 w-28 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 ${
-          listening ? "bg-accent ring-8 ring-accent/30" : "bg-brand"
+        className={`relative flex h-28 w-28 items-center justify-center rounded-full text-white transition duration-300 active:scale-95 ${
+          listening ? "hs-orb scale-105" : "hs-orb-idle hover:scale-[1.03]"
         }`}
       >
-        {listening && <span className="absolute inset-0 animate-ping rounded-full bg-accent/30" aria-hidden="true" />}
+        {listening && (
+          <>
+            <span className="hs-ring absolute inset-0 rounded-full border-2 border-violet/60" aria-hidden="true" />
+            <span className="hs-ring hs-ring-2 absolute inset-0 rounded-full border-2 border-violet/40" aria-hidden="true" />
+          </>
+        )}
         {listening ? <Square size={44} fill="currentColor" /> : <Mic size={56} />}
       </button>
       <div className="flex items-center gap-3" role="status" aria-live="polite">
-        <span className="text-xl font-bold">{label}</span>
+        <span className={`text-xl font-bold ${listening ? "text-violet" : "text-ink/80"}`}>{label}</span>
         {listening && <LevelMeter rms={voice.level} active />}
       </div>
     </div>

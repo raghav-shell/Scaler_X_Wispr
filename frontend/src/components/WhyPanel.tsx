@@ -47,7 +47,7 @@ export function WhyPanel({ decision, defaultOpen = false }: { decision: Decision
   const { facts, rules, ruledOut } = groupHits(decision);
   const h3 = "mb-2 mt-3 text-xl font-bold text-brand";
   return (
-    <section className="rounded-2xl border-2 border-brand/25 bg-white" data-testid="why-panel">
+    <section className="rounded-2xl hs-card ring-1 ring-ink/5" data-testid="why-panel">
       <button
         type="button"
         aria-expanded={open}

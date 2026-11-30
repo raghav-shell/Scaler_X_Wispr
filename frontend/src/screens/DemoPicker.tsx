@@ -61,7 +61,7 @@ export function DemoPicker() {
                 data-demo-id={s.id}
                 disabled={!s.turns?.length}
                 onClick={() => startDemo(s, mishear)}
-                className="flex w-full min-w-0 flex-col gap-1 rounded-2xl border-2 border-brand/40 bg-white p-4 text-left shadow-sm disabled:opacity-60"
+                className="flex w-full min-w-0 flex-col gap-1 rounded-2xl hs-card ring-1 ring-ink/5 p-4 text-left shadow-sm disabled:opacity-60"
               >
                 <span className="flex items-center gap-2 text-xl font-bold text-brand">
                   <Clapperboard size={26} aria-hidden="true" /> {s.id} · {pick(lang, s.title_hi, s.title_en, s.title_kn)}

@@ -1,6 +1,6 @@
 // docs/08 §11 checklist items that are automatable in the browser (the rest: backend scenarios or MANUAL_CHECKS.md).
 import { expect, test } from "@playwright/test";
-import { giveConsent, isTurn, openHome, tapTile } from "../support/flow";
+import { chooseHindi, giveConsent, isTurn, openHome, tapTile } from "../support/flow";
 import { actionOr, currentScreen, sel } from "../support/selectors";
 import { installStubs, queueSpeech } from "../support/stubs";
 
@@ -54,6 +54,7 @@ test.describe("voice (stubbed recogniser)", () => {
     page.on("response", async (r) => { if (isTurn(r)) bodies.push(await r.text().catch(() => "")); });
     const fake = ["1029", "3847", "5610"].join(" ");
     await openHome(page);
+    await chooseHindi(page);
     await queueSpeech(page, `Mera aadhaar ${fake} hai`);
     await giveConsent(page);
     await expect.poll(() => bodies.some((b) => b.includes('"sensitive_interrupt":true')), { timeout: 20_000 }).toBe(true);

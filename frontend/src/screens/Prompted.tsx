@@ -29,7 +29,7 @@ export function Prompted({
   return (
     <ScreenShell header={top}>
       {promptBox ? (
-        <div className="rounded-2xl border-2 border-brand bg-white p-4 shadow-sm">
+        <div className="rounded-2xl hs-card ring-1 ring-ink/5 p-4 shadow-sm">
           <BigText prompt={r.prompt} />
         </div>
       ) : (

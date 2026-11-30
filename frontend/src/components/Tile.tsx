@@ -60,11 +60,21 @@ export function Tile({
         }
         onSelect(tile.id);
       }}
-      className={`flex w-full min-w-0 select-none flex-col items-center justify-center gap-2 rounded-2xl border-2 p-3 text-center text-xl font-bold shadow-sm transition active:scale-[0.98] disabled:opacity-60 ${
+      className={`group flex w-full min-w-0 select-none flex-col items-center justify-center gap-2.5 rounded-[24px] p-3 text-center text-xl font-bold transition duration-200 active:scale-[0.97] disabled:opacity-60 ${
         big ? "min-h-32" : "min-h-28"
-      } ${primary ? "border-brand bg-brand text-white" : "border-brand/40 bg-white text-ink active:bg-brand/10"}`}
+      } ${
+        primary
+          ? "bg-ink text-paper shadow-[0_16px_30px_-14px_rgba(31,36,48,.7)] hover:bg-[#2E3546]"
+          : "hs-card text-ink ring-1 ring-ink/5 hover:-translate-y-0.5 hover:ring-violet/40"
+      }`}
     >
-      <Icon name={tile.icon} size={big ? 48 : 40} />
+      <span
+        className={`flex items-center justify-center rounded-2xl transition ${big ? "h-16 w-16" : "h-14 w-14"} ${
+          primary ? "bg-white/12 text-white" : "bg-paper text-ink group-hover:bg-violet/10 group-hover:text-violet"
+        }`}
+      >
+        <Icon name={tile.icon} size={big ? 38 : 32} />
+      </span>
       <span className="break-words leading-tight [overflow-wrap:anywhere]">{label}</span>
       <EnLine text={tile.label_en} className={`leading-tight [overflow-wrap:anywhere] ${primary ? "text-white" : ""}`} />
     </button>

@@ -5,7 +5,7 @@
 // silence → repeat once → "tap the mic", low-confidence re-ask. 360×800 screenshots go to
 // e2e/artifacts/audit/ (gitignored).
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoHorizontalScroll, giveConsent, isTurn, openHome, tapTile } from "../support/flow";
+import { chooseHindi, expectNoHorizontalScroll, giveConsent, isTurn, openHome, tapTile } from "../support/flow";
 import { actionOr, currentScreen, sel, tileIds } from "../support/selectors";
 import { installStubs, queueSpeech } from "../support/stubs";
 import { join } from "node:path";
@@ -154,6 +154,7 @@ test.describe("tiles only", () => {
       Object.defineProperty(SpeechSynthesisUtterance.prototype, "voice", { configurable: true, get() { return null; }, set() { /* stub */ } });
     });
     await openHome(page);
+    await chooseHindi(page);
     await giveConsent(page);
     await tapTile(page, ["lpg", "gas"]);
     await tapTile(page, ["lpg_full_price"]);

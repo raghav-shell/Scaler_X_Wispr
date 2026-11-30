@@ -11,11 +11,11 @@ export function BackBar({ title }: { title: string }) {
       <button
         type="button"
         onClick={() => setView("flow")}
-        className="flex min-h-12 shrink-0 items-center gap-1 rounded-xl border-2 border-brand px-3 text-xl font-bold text-brand"
+        className="hs-card flex min-h-12 shrink-0 items-center gap-1 rounded-full px-4 text-xl font-bold text-ink transition hover:-translate-x-0.5"
       >
         <ArrowLeft size={24} aria-hidden="true" /> {t("back_home")}
       </button>
-      <h1 className="min-w-0 truncate text-[1.5rem] font-bold text-brand">{title}</h1>
+      <h1 className="hs-display min-w-0 truncate text-[1.5rem] font-bold text-ink">{title}</h1>
     </header>
   );
 }

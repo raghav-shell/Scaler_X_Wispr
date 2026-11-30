@@ -22,21 +22,21 @@ export function ControlsBar() {
   const busy = conv.pending;
 
   const btn =
-    "flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-base font-bold leading-tight disabled:opacity-40";
+    "flex min-h-16 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1 text-base font-bold leading-tight transition hover:bg-white active:scale-95 disabled:opacity-35 disabled:hover:bg-transparent";
 
   return (
     <nav
       aria-label={t("controls_label")}
-      className="z-20 shrink-0 border-t-2 border-brand/20 bg-paper px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="z-20 shrink-0 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       {confirmRestart && (
-        <div className="mb-2 rounded-2xl border-2 border-accent bg-white p-3" role="alertdialog">
+        <div className="hs-card hs-rise mb-2 rounded-[24px] p-4" role="alertdialog">
           <p className="mb-2 text-xl font-bold">{t("restart_confirm")}</p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               data-action="restart_confirm_yes"
-              className="min-h-14 rounded-xl bg-accent text-xl font-bold text-white"
+              className="min-h-14 rounded-2xl bg-ink text-xl font-bold text-paper"
               onClick={() => {
                 setConfirmRestart(false);
                 control("restart");
@@ -46,7 +46,7 @@ export function ControlsBar() {
             </button>
             <button
               type="button"
-              className="min-h-14 rounded-xl border-2 border-brand text-xl font-bold text-brand"
+              className="min-h-14 rounded-2xl border border-ink/15 bg-paper text-xl font-bold text-ink"
               onClick={() => setConfirmRestart(false)}
             >
               {t("no")}
@@ -55,7 +55,7 @@ export function ControlsBar() {
         </div>
       )}
       {langOpen && (
-        <div className="mb-2 rounded-2xl border-2 border-brand bg-white p-2" data-testid="lang-panel">
+        <div className="hs-card hs-rise mb-2 rounded-[24px] p-3" data-testid="lang-panel">
           <p className="mb-2 text-xl font-bold">{t("lang_label")}</p>
           <LangChoice
             disabled={busy}
@@ -66,11 +66,11 @@ export function ControlsBar() {
           />
         </div>
       )}
-      <div className="flex gap-1">
+      <div className="hs-glass flex gap-1 rounded-[22px] p-1.5 ring-1 ring-ink/8 shadow-[0_18px_40px_-20px_rgba(31,36,48,.45)]">
         <button
           type="button"
           data-control="repeat"
-          className={`${btn} text-brand`}
+          className={`${btn} text-ink`}
           disabled={!allowed.has("repeat") && !r.prompt}
           onClick={() => {
             // The server's repeat response is spoken by the voice driver; offline → local replay.
@@ -88,7 +88,7 @@ export function ControlsBar() {
         <button
           type="button"
           data-control="back"
-          className={`${btn} text-brand`}
+          className={`${btn} text-ink`}
           disabled={!allowed.has("back") || busy}
           onClick={() => control("back")}
         >
@@ -98,7 +98,7 @@ export function ControlsBar() {
         <button
           type="button"
           data-control="restart"
-          className={`${btn} text-brand`}
+          className={`${btn} text-ink`}
           disabled={!allowed.has("restart") || busy}
           onClick={() => {
             setLangOpen(false);
@@ -112,7 +112,7 @@ export function ControlsBar() {
         <button
           type="button"
           data-control="switch_lang"
-          className={`${btn} text-brand`}
+          className={`${btn} text-ink`}
           aria-expanded={langOpen}
           onClick={() => {
             setConfirmRestart(false);

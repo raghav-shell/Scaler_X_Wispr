@@ -43,8 +43,8 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#fbf8f2",
-        theme_color: "#0f3d3e",
+        background_color: "#f1ecea",
+        theme_color: "#1f2430",
         icons: [
           { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
           { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },

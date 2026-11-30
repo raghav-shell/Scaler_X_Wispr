@@ -27,7 +27,7 @@ export function PracticeButton({ ex }: { ex: Explanation }) {
 
   const playPhrases = () => voice.practice(ex.ask, { mode: "phrases", onPhrase: setActive });
 
-  const sub = "flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-brand px-3 text-xl font-bold text-brand";
+  const sub = "flex min-h-14 items-center justify-center gap-2 rounded-xl border border-ink/20 px-3 text-xl font-bold text-brand";
   return (
     <div className="mt-3 flex flex-col gap-2">
       <button

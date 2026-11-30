@@ -84,7 +84,7 @@ export function StatusText() {
             data-action="ocr"
             disabled={reading || conv.pending}
             onClick={() => fileRef.current?.click()}
-            className="flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-brand px-4 text-xl font-bold text-brand disabled:opacity-50"
+            className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-ink/20 px-4 text-xl font-bold text-brand disabled:opacity-50"
           >
             <Camera size={26} aria-hidden="true" /> {reading ? t("ocr_reading") : t("ocr_button")}
           </button>

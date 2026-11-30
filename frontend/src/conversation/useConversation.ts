@@ -110,7 +110,7 @@ const isLang = (x: unknown): x is Lang => x === "hi" || x === "en" || x === "kn"
 
 export function useConversation(): Conversation {
   const initial = useRef<Persisted | null>(null);
-  if (initial.current === null) initial.current = loadPersisted() ?? freshPersisted("hi", false, null);
+  if (initial.current === null) initial.current = loadPersisted() ?? freshPersisted("en", false, null);
   const p = useRef<Persisted>(initial.current);
 
   const [response, setResponse] = useState<TurnResponse | null>(null);

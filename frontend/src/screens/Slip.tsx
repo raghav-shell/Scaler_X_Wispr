@@ -175,7 +175,7 @@ export function Slip() {
   };
 
   const act =
-    "flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-brand bg-white px-1 text-xl font-bold text-brand active:bg-brand/10";
+    "flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl hs-card ring-1 ring-ink/5 px-1 text-xl font-bold text-brand active:bg-brand/10";
 
   return (
     <ScreenShell>
@@ -185,7 +185,7 @@ export function Slip() {
       {previewOk === null && <p className="text-xl">{t("slip_loading")}</p>}
       {previewOk && htmlUrl && <SlipPreview ref={frame} src={htmlUrl} title={t("slip_title")} />}
       {previewOk === false && (
-        <div className="rounded-2xl border-2 border-brand/25 bg-white p-4 text-xl" data-testid="slip-fallback">
+        <div className="rounded-2xl hs-card ring-1 ring-ink/5 p-4 text-xl" data-testid="slip-fallback">
           <p className="mb-2">{t("slip_preview_missing")}</p>
           {ex && (
             <>
@@ -237,7 +237,7 @@ export function Slip() {
         </button>
       </div>
       {failedMsg && (
-        <p role="alert" className="rounded-xl bg-accent/10 p-3 text-xl font-bold">
+        <p role="alert" className="rounded-xl bg-warn/10 p-3 text-xl font-bold">
           {t("slip_action_failed")}
         </p>
       )}
@@ -255,7 +255,7 @@ export function Slip() {
       )}
 
       {r.escalation_url && (
-        <section className="rounded-2xl border-2 border-accent bg-white p-3">
+        <section className="rounded-2xl border border-warn/40 bg-white p-3">
           <button
             type="button"
             aria-expanded={showEsc}

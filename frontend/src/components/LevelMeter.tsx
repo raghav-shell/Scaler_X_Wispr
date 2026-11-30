@@ -6,7 +6,7 @@ export function LevelMeter({ rms, active }: { rms: number; active: boolean }) {
       {[0.15, 0.35, 0.55, 0.75, 0.9].map((th, i) => (
         <span
           key={i}
-          className={`w-2.5 rounded-full transition-all ${level >= th ? "bg-accent" : "bg-ink/20"}`}
+          className={`w-2.5 rounded-full transition-all ${level >= th ? "bg-violet" : "bg-ink/15"}`}
           style={{ height: `${30 + i * 17}%` }}
         />
       ))}

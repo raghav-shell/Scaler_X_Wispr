@@ -17,6 +17,14 @@ export async function openHome(page: Page): Promise<void> {
   await expect(page.locator(sel.screen).first()).toBeVisible({ timeout: 15_000 });
 }
 
+/** The app starts in English (DECISIONS #82); Hindi-speaker flows pick हिंदी on the consent card first. */
+export async function chooseHindi(page: Page): Promise<void> {
+  const hi = page.locator('[data-lang="hi"]').first();
+  await hi.click();
+  await expect(hi).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(sel.screenNamed("consent"))).toBeVisible({ timeout: 15_000 });
+}
+
 /** From Home, reach the consent screen and tap "Haan" (also the audio-unlock tap). */
 export async function giveConsent(page: Page): Promise<void> {
   if ((await currentScreen(page)) !== "consent") {

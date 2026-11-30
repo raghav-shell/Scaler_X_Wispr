@@ -33,7 +33,7 @@ export function Done() {
         type="button"
         data-action="saved"
         onClick={() => setView("saved")}
-        className="flex min-h-14 items-center justify-center gap-2 rounded-xl border-2 border-brand px-4 text-xl font-bold text-brand"
+        className="flex min-h-14 items-center justify-center gap-2 rounded-xl border border-ink/20 px-4 text-xl font-bold text-brand"
       >
         <FolderOpen size={26} aria-hidden="true" /> {t("saved_link")}
       </button>

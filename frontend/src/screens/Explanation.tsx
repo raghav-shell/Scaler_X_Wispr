@@ -26,17 +26,17 @@ export function Honesty({ ex, decision }: { ex: ExplanationT; decision: Decision
   return (
     <>
       {unverified && (
-        <p role="note" className="flex gap-2 rounded-2xl border-2 border-accent bg-accent/10 p-3 text-xl font-bold" data-testid="unverified">
+        <p role="note" className="flex gap-2 rounded-2xl border border-warn/40 bg-warn/10 p-3 text-xl font-bold" data-testid="unverified">
           <TriangleAlert size={28} className="shrink-0" aria-hidden="true" /> {t("ex_unverified")}
         </p>
       )}
       {outage && (
-        <p role="note" className="flex gap-2 rounded-2xl border-2 border-brand bg-brand/10 p-3 text-xl font-bold">
+        <p role="note" className="flex gap-2 rounded-2xl border border-ink/20 bg-brand/10 p-3 text-xl font-bold">
           <CircleAlert size={28} className="shrink-0" aria-hidden="true" /> {t("ex_outage")}
         </p>
       )}
       {low && (
-        <div role="note" className="rounded-2xl border-2 border-accent bg-white p-3 text-xl">
+        <div role="note" className="rounded-2xl border border-warn/40 bg-white p-3 text-xl">
           <p className="font-bold">{t("ex_low_conf")}</p>
           {(decision?.alternatives ?? []).length > 0 && (
             <ul className="mt-2 list-disc pl-6">
@@ -132,7 +132,7 @@ export function Explanation() {
                 <button
                   type="button"
                   onClick={tiles.onHear.bind(null, d)}
-                  className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-brand/25 bg-paper p-2 text-center text-xl"
+                  className="flex min-h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border border-ink/10 bg-paper p-2 text-center text-xl"
                 >
                   <Icon name={d.icon} size={36} />
                   <span className="leading-tight [overflow-wrap:anywhere]">{pick(lang, d.label_hi, d.label_en, d.label_kn)}</span>
