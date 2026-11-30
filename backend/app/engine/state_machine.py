@@ -536,6 +536,11 @@ def _control(t: _Turn, ctrl: Control, lang: str | None = None) -> TurnResponse:
         if not s.undo_stack:
             t.prompt_key = "nothing_to_undo"
             return t.respond()
+        if s.undo_stack[-1][0] in (State.EXPLAIN, State.SLIP, State.ANOTHER) and s.decision is None:
+            # a new problem was started: its decision and ref are gone, so going back would show an
+            # empty slip. Stay on the new problem instead (the old slip is still in Saved / printed).
+            t.prompt_key = "nothing_to_undo"
+            return t.respond()
         state, slots, asked = s.undo_stack.pop()
         s.state, s.slots, s.asked = state, slots, asked
         s.retries = 0
@@ -557,8 +562,15 @@ def _control(t: _Turn, ctrl: Control, lang: str | None = None) -> TurnResponse:
         return t.respond()
     if ctrl == Control.skip:
         snap = _snapshot(s)
-        if s.state == State.ASK_Q:
+        cur = _current_question(s) if s.state == State.ASK_Q else None
+        if cur == FIX_SINCE:            # "skip" the date fix = keep it unknown, back to confirm
+            _handle_since(t, None, Extraction(tokens=[], answer=("unknown", 1.0, "")))
+        elif cur is not None and cur.startswith(CHECK):   # skipping a read-back = not confirmed
+            _handle_check(t, cur, "no", None)
+        elif cur is not None and cur in BY_ID:
             _answer_question(t, "unknown", 1.0)
+        elif s.state == State.ASK_Q:
+            return _control(t, Control.repeat)
         elif s.state == State.STATUS_TEXT:
             t.proceed()
         elif s.state == State.CONTRADICTION:

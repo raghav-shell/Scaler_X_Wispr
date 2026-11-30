@@ -26,6 +26,7 @@ _OTP_WORDS = {normalize(w) for w in (
     "otp", "pin", "password", "passcode", "mpin", "cvv", "ओटीपी", "पिन", "पासवर्ड", "एमपिन",
     "ಒಟಿಪಿ", "ಓಟಿಪಿ", "ಪಿನ್", "ಪಾಸ್‌ವರ್ಡ್", "ಪಾಸ್ವರ್ಡ್", "ಎಂಪಿನ್",
 )}
+_FILLERS = {normalize(w) for w in ("aur", "or", "and", "phir", "fir", "then", "और", "फिर", "ಮತ್ತು", "ನಂತರ")}
 _MAX_GAP_WORDS = 4  # OTP keyword … up to 4 words … digits
 
 
@@ -46,11 +47,17 @@ def _runs(text: str, toks: list) -> list[tuple[int, int, int, int, str]]:
             i += 1
             continue
         j, digits = i, toks[i][3]
-        while j + 1 < len(toks) and toks[j + 1][3] is not None:
-            gap = text[toks[j][1]:toks[j + 1][0]]
-            if _SEP.fullmatch(gap) is None:
+        while j + 1 < len(toks):
+            k = j + 1
+            # a filler word between digit groups ("1234 aur 5678 aur 9012") still joins the run
+            if toks[k][3] is None and toks[k][2] in _FILLERS and k + 1 < len(toks) and toks[k + 1][3] is not None:
+                k += 1
+            if toks[k][3] is None:
                 break
-            j += 1
+            gap = text[toks[j][1]:toks[k][0]]
+            if k == j + 1 and _SEP.fullmatch(gap) is None:
+                break
+            j = k
             digits += toks[j][3]
         runs.append((i, j, toks[i][0], toks[j][1], digits))
         i = j + 1

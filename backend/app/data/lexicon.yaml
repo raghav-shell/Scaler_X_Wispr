@@ -155,7 +155,7 @@ slots:
     both: "dono fail | dono nahi | dono nahi hue | angootha aur chehra dono | दोनों फेल | दोनों नहीं | ಎರಡೂ ಫೇಲ್ | ಎರಡೂ ಆಗಲಿಲ್ಲ | ಹೆಬ್ಬೆಟ್ಟು ಮತ್ತು ಮುಖ ಎರಡೂ"
     "no": "fail nahi hua | koi fail nahi | koi fail nahi hua | sab theek hua | scan ho gaya | angootha lag gaya | फेल नहीं हुआ | ಫೇಲ್ ಆಗಿಲ್ಲ | ಏನೂ ಫೇಲ್ ಆಗಿಲ್ಲ | ಸ್ಕ್ಯಾನ್ ಆಯಿತು | ಹೆಬ್ಬೆಟ್ಟು ಹತ್ತಿತು"
   marked_dead_or_moved:
-    "yes": "mrit likh | mrit likh diya | mrit dikha | mrit dikhaya | mrit ghoshit | mujhe mrit | mara hua dikha | mara hua likh | mar gaya likh | marne ka | dead dikha | dead likh | dead bata | bahar chala gaya likh | gaon se bahar likh | bahar gaya likh | migrate | migrated | मृत लिख | मृत दिखा | मृत घोषित | मुझे मृत | मरा हुआ | मृत | ಮೃತ | ಮೃತಪಟ್ಟಿದ್ದಾರೆ | ಮೃತರು | ಸತ್ತಿದ್ದಾರೆ | ಸತ್ತಿದ್ದೇನೆ | ಸತ್ತವರು | ಸತ್ತಿದ್ದಾರೆ ಅಂತ | ಊರು ಬಿಟ್ಟಿದ್ದಾರೆ | ಊರು ಬಿಟ್ಟು ಹೋಗಿದ್ದಾರೆ | sattiddare | mruta"
+    "yes": "mrit likh | mrit likh diya | mrit dikha | mrit dikhaya | mrit ghoshit | mujhe mrit | mara hua dikha | mara hua likh | mar gaya likh | dead dikha | dead likh | dead bata | bahar chala gaya likh | gaon se bahar likh | bahar gaya likh | migrate | migrated | मृत लिख | मृत दिखा | मृत घोषित | मुझे मृत | ಸತ್ತಿದ್ದೇನೆ | ಸತ್ತಿದ್ದಾರೆ ಅಂತ | ಊರು ಬಿಟ್ಟಿದ್ದಾರೆ | ಊರು ಬಿಟ್ಟು ಹೋಗಿದ್ದಾರೆ | mujhe dead | मुझे मृत दिखा | मृत दिखाया | ಮೃತ ಎಂದು ತೋರಿಸಿದ್ದಾರೆ | ಮೃತ ಎಂದು ಬರೆದಿದ್ದಾರೆ | ಮೃತ ಎಂದು ಬರೆದ | ನನ್ನನ್ನು ಮೃತ | ನನ್ನನ್ನು ಸತ್ತಿದ್ದೇನೆ"
   others_affected:
     "yes": "sabki | sab ki | sabka | sabhi ki | sabhi logon | sab logon | sab logon ki | baaki logon ki bhi | baki logon ki bhi | poore gaon | poore gaon ki | pura gaon | gaon mein sabki | sabki ruki | sabki band | सबकी | सब की | सभी की | पूरे गांव | पूरे गांव की | सब लोगों | ಎಲ್ಲರದ್ದೂ | ಎಲ್ಲರದು | ಎಲ್ಲರಿಗೂ | ಎಲ್ಲರದ್ದು | ಇಡೀ ಊರಿನ | ಇಡೀ ಊರಿಗೆ | ಇಡೀ ಹಳ್ಳಿ | ಇಡೀ ಹಳ್ಳಿಯ | ಊರಲ್ಲಿ ಎಲ್ಲರಿಗೂ | ಬೇರೆಯವರದ್ದೂ | ಬೇರೆಯವರಿಗೂ ಬಂದಿಲ್ಲ | ellaradu | ellarigu | idi urina"
     "no": "sirf meri | sirf mera | sirf meri hi | bas meri | keval meri | kewal meri | akeli meri | sirf hamari | baaki sabki aa rahi | dusron ki aa rahi | doosron ki aa rahi | sirf inki | sirf unki | सिर्फ मेरी | केवल मेरी | बस मेरी | ನನ್ನದು ಮಾತ್ರ | ನನ್ನದೊಂದೇ | ನಂದು ಮಾತ್ರ | ನನಗೆ ಮಾತ್ರ | ನನ್ನದು ಒಂದೇ | ಬೇರೆಯವರಿಗೆ ಬರುತ್ತಿದೆ | ಬೇರೆಯವರಿಗೆ ಬಂದಿದೆ | nannadu matra | nandu matra | nanage matra"
@@ -212,7 +212,7 @@ bank_said:
   kyc: "kyc | re kyc | rekyc | kyc karwao | kyc bolte | kyc pending | kyc baki | kyc nahi | केवाईसी | kyc करवाओ | ಕೆವೈಸಿ ಮಾಡಿಸಿ | ರೀ ಕೆವೈಸಿ"
   closed: "khata band | account band | account closed | khata band ho gaya | account close | खाता बंद | ಖಾತೆ ಮುಚ್ಚಿದೆ | ಖಾತೆ ಕ್ಲೋಸ್"
   name: "naam galat | naam alag | naam mismatch | name mismatch | नाम गलत | नाम अलग | ಹೆಸರು ತಪ್ಪು | ಹೆಸರು ಬೇರೆ"
-  dead: "mrit | mara hua | dead | death | marne ka | मृत | मरा हुआ | ಮೃತ | ಸತ್ತಿದ್ದಾರೆ"
+  dead: "mrit dikha | mrit dikhaya | mrit likha | mrit likh diya | mrit bataya | mrit bola | mrit ghoshit | mara hua dikha | mara hua likha | dead dikha | dead likha | dead bataya | dead bola | dead mark | मृत दिखा | मृत दिखाया | मृत लिखा | मृत बताया | मृत घोषित | मरा हुआ दिखा | मरा हुआ लिखा | ಮೃತ ಎಂದು ತೋರಿಸ | ಮೃತ ಎಂದು ಬರೆದ | ಸತ್ತಿದ್ದಾರೆ ಅಂತ"
   biometric: "biometric fail | biometric nahi | biometric nahi hua | बायोमेट्रिक फेल | ಬಯೋಮೆಟ್ರಿಕ್ ಫೇಲ್ | ಬಯೋಮೆಟ್ರಿಕ್ ಆಗಲಿಲ್ಲ"
 
 # generic answers, read against the current question only

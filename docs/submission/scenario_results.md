@@ -1,6 +1,6 @@
 # Scenario results
 
-Generated 2026-11-30 13:04 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge 9b7047f1f442). Scripted conversations through the real rule engine, no keys, no LLM.
+Generated 2026-11-30 13:52 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge 8547145dab99). Scripted conversations through the real rule engine, no keys, no LLM.
 
 | Metric | Value |
 |---|---|
