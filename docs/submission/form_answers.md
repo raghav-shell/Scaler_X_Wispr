@@ -45,7 +45,7 @@ The channel users are the 5 lakh+ CSCs onboarded for PM-KISAN (PIB, November 202
 
 ## What it depends on, costs and risks `[[CHECK field name]]`
 
-It runs fully with no API keys: Chrome's built-in Hindi speech recognition and voice, picture tiles, and a keyword extractor feed the same rule engine. Sarvam (Saaras v4 speech-to-text, Bulbul v4 voice, sarvam-105b extraction) and Gemini 2.5 Flash-Lite are optional upgrades. By our estimate from published prices (EXPECTED, not measured bills), an all-Sarvam conversation costs about ₹4.1, and Gemini with browser speech costs about $1.26 per 1,000 conversations.
+It runs fully with no API keys: Chrome's built-in Hindi speech recognition and voice, picture tiles, and a keyword extractor feed the same rule engine. Sarvam (Saaras v4 speech-to-text, Bulbul v4 voice, sarvam-105b extraction) and Gemini 3.5 Flash-Lite are optional upgrades. By our estimate from published prices (EXPECTED, not measured bills), an all-Sarvam conversation costs about ₹4.1, and Gemini with browser speech costs about $1.26 per 1,000 conversations.
 
 If any provider gets costly or stops, the app falls back to the keyless path for that turn. Sarvam had an outage of about three hours across all its APIs on 26 March 2026 (third-party monitor), which is why the keyless path is the default. The biggest non-technical risks are these:
 - Government procedures change and vary by state. Every rule carries a source and a last-verified date, and the 8 of our 16 specific causes not yet verified say "please confirm at the counter".

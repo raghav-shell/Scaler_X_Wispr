@@ -6,6 +6,7 @@
 import { createVoiceController } from "../voice";
 import type { Heard, PracticeOptions, Prompt, VoiceControllerExt, VoiceState } from "../voice/types";
 import type { Lang } from "../i18n";
+import { setLocalPromptLang } from "./localPrompts";
 
 type Listener<T> = (v: T) => void;
 // The voice layer's language type. Kannada ("kn", F19) is passed through as-is; the cast
@@ -26,6 +27,7 @@ export class VoiceHub {
 
   constructor(lang: Lang, demo = false) {
     this.lang = lang;
+    setLocalPromptLang(lang);
     this.demo = demo;
     this.ctl = this.build();
   }
@@ -62,6 +64,7 @@ export class VoiceHub {
   setLang(lang: Lang): void {
     if (lang === this.lang) return;
     this.lang = lang;
+    setLocalPromptLang(lang);
     this.ctl.setLang(vl(lang));
   }
 
@@ -71,6 +74,11 @@ export class VoiceHub {
     this.demo = demo;
     this.ctl = this.build();
     if (this._unlocked) void this.ctl.unlock();
+  }
+
+  /** End the current listen and deliver what was heard so far (mic stop button). */
+  finishListening(): void {
+    this.ctl.finishListening();
   }
 
   /** Play one prompt; `lang` plays it once in another language (clerk's English line). */

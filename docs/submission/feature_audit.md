@@ -30,14 +30,16 @@ Checks on `c61421c` (no `.env`, no keys):
 - Playwright e2e against the keyless Docker container: **34/34** (specs 01–11).
 - `scripts/preflight.sh` from a fresh clone: **PASS**.
 
-Still open: pre-rendered voice clips (F2, needs a Sarvam key), F20 helper case list, F21 offline profile, R3 items, manual checks M1–M10, real-user tests, fluent Kannada review.
+Later the same evening: the 534 pre-rendered Hindi + Kannada clips were rendered and committed (F2 now DONE; keyless `/api/providers` reports `tts: prerendered`), the Gemini default moved to `gemini-3.5-flash-lite` (#73), a full-code review fixed 8 bugs (#75, #76), and the gatekeeper passed 8/8.
+
+Still open: F20 helper case list, F21 offline profile, R3 items, manual checks M1–M10, real-user tests, fluent Kannada review.
 
 ## 1. Feature table (docs/02 §5)
 
 | Feature | Priority | Status | Evidence | Gap | Owner agent |
 |---|---|---|---|---|---|
 | F1 Voice in Hindi + Hinglish (Web Speech `hi-IN`; Sarvam Saaras when keyed) | P0 | DONE | `voice/WebSpeechIn.ts`, `voice/RecorderIn.ts`, `providers/stt_sarvam.py`; `test_voice_api.py`; e2e `08_checklist` (stubbed recogniser); golden `G*_voice` scenarios | No recorded live-mic run in Chrome (M1) | voice-engineer |
-| F2 Spoken prompts (pre-rendered MP3 → Sarvam Bulbul → speechSynthesis) | P0 | PARTIAL | `voice/VoiceOut.ts` fallback chain; `engine/audio.py` clip plumbing; `/api/providers` now reports `tts: "browser"` plus the note "No pre-rendered clips — run scripts/render_prompts.py with SARVAM_API_KEY" (checked 30 Nov in the keyless container) | **No pre-rendered clips yet** (`GET /audio/manifest.json` → 404). Keyless speech depends on a Hindi `speechSynthesis` voice, otherwise text only. Needs one run of `scripts/render_prompts.py` with a Sarvam key (≈₹21–30) | team (Sarvam key) + voice-engineer |
+| F2 Spoken prompts (pre-rendered MP3 → Sarvam Bulbul → speechSynthesis) | P0 | DONE | 534 clips (267 hi, 267 kn) in `frontend/public/audio/` + `manifest.json`, rendered with Sarvam bulbul:v4-flash; `render_prompts.py --check` clean; keyless container: `/audio/manifest.json` 200, `/api/providers` `tts: "prerendered"`; e2e 34/34 with clips (30 Nov) | Runtime-built sentences (confirm summary) still use TTS/browser voice | — |
 | F3a Slot extraction: lexicon extractor | P0 | DONE | `engine/extract_rules.py`; `tests/engine/test_extract_rules.py`; 72/72 scenarios | — | dialogue-engineer |
 | F3b Slot extraction: LLM (Sarvam-105b / Gemini) | P1 | DONE (code) | `engine/extract_llm.py`, `providers/llm_*.py`; `test_extract_llm.py`, `test_api_llm.py` (fakes) | Not run against a live key | dialogue-engineer / platform-engineer |
 | F4 Confirm-back + ≤3 adaptive questions with picture answers | P0 | DONE | `engine/questions.py`; `CF_*`, `LC_readback`, `RB_*` scenarios; golden flows ≤6 turns (`scenario_results.md`: average 3.4 turns to decide) | — | dialogue-engineer |
@@ -103,7 +105,7 @@ Flow items take the priority of their feature.
 | Failure: mic denied | P0 | DONE | e2e `04` | — | voice-engineer |
 | Failure: silence 8 s | P1 | DONE | e2e `09` silence | — | voice-engineer |
 | Failure: noise | P1 | DONE | `useVoiceDriver.ts` noise hint; Web Speech approximation accepted (DECISIONS #71) | Real-device check | voice-engineer |
-| Failure: no Hindi TTS voice | P0 | PARTIAL | Text-only fallback exists; providers label now honest (`tts: browser` + note) | No pre-rendered clips (F2) | team + voice-engineer |
+| Failure: no Hindi TTS voice | P0 | DONE | Pre-rendered clips cover every fixed line (F2); text-only fallback otherwise | — | — |
 | Failure: provider error / slow (breaker) | P0 | DONE (code + unit) | `providers/base.py` circuit breaker; `test_voice_api.py` | — | platform-engineer |
 | Failure: network lost | P0 | DONE | e2e `05_network_drop` | — | interface-engineer |
 | Failure: server restarted | P0 | DONE (code) | `useConversation.ts` `session_not_found` → new session + replay | No automated test; M7 not run | interface-engineer |
@@ -137,11 +139,11 @@ As of the 30 Nov evening update (commit `c61421c`).
 
 | Priority | DONE | PARTIAL | MISSING | IN PROGRESS |
 |---|---|---|---|---|
-| Features P0 (F1, F2, F3a, F4–F10, F16a, F25, F30, F31) | 13 | 1 (F2: clips need a Sarvam key) | 0 | 0 |
+| Features P0 (F1, F2, F3a, F4–F10, F16a, F25, F30, F31) | 14 | 0 | 0 | 0 |
 | Features P1 (F3b, F11–F16b, F24, F26, F28, F29, F32) | 12 | 0 | 0 | 0 |
 | Features P2 (F16c, F17–F21) | 4 | 2 (F20, F21) | 0 | 0 |
 | Features R3 (F22, F23, F27, R3) | 0 | 0 | 4 | 0 |
-| Flow items P0 (35 rows) | 34 | 1 (no Hindi TTS voice → clips) | 0 | 0 |
+| Flow items P0 (35 rows) | 35 | 0 | 0 | 0 |
 | Flow items P1 (16 rows) | 13 | 3 (S9, helper <2 min, median time to slip) | 0 | 0 |
 
 ## 4. Prioritised gaps

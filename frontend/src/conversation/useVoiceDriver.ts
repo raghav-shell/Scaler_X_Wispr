@@ -25,6 +25,8 @@ export interface VoiceDriver {
   listenNow(): void;
   /** Stop speaking and listening. */
   stop(): void;
+  /** Mic stop button: end the listen and send what was heard (stop() discards it). */
+  finishListening(): void;
   /** Speak one prompt (cards, documents, practice). Stops whatever was playing. */
   say(prompt: Prompt, lang?: "hi" | "en"): Promise<void>;
   /** F25 practice of the counter sentence: slow, whole or phrase by phrase. Stops whatever was playing. */
@@ -175,7 +177,15 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
     }
   }, [conv.net, hub]);
 
+  // Every action below starts from a tap. After a page refresh audio is still locked (only tile and
+  // control taps used to unlock it), so the mic / replay / practice buttons unlock it too, inside the
+  // same user gesture (iOS/Chrome autoplay rules).
+  const unlockOnTap = useCallback(() => {
+    if (!hub.unlocked) void hub.unlock();
+  }, [hub]);
+
   const replay = useCallback(() => {
+    unlockOnTap();
     const resp = convRef.current.response;
     if (!resp) return;
     const my = ++gen.current;
@@ -183,15 +193,16 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
     void speakResponse(resp).then(() => {
       if (my === gen.current && canAutoListen(resp)) void listenLoop(my);
     });
-  }, [canAutoListen, hub, listenLoop, speakResponse]);
+  }, [canAutoListen, hub, listenLoop, speakResponse, unlockOnTap]);
 
   const listenNow = useCallback(() => {
+    unlockOnTap();
     const my = ++gen.current;
     hub.stopAll();
     silences.current = 1; // a manual tap: on silence just show the hint
     setHint(null);
     void listenLoop(my);
-  }, [hub, listenLoop]);
+  }, [hub, listenLoop, unlockOnTap]);
 
   const stop = useCallback(() => {
     gen.current++;
@@ -200,21 +211,25 @@ export function useVoiceDriver(conv: Conversation, hub: VoiceHub): VoiceDriver {
 
   const say = useCallback(
     async (prompt: Prompt, lang?: "hi" | "en") => {
+      unlockOnTap();
       ++gen.current;
       hub.stopAll();
       await hub.play(prompt, lang);
     },
-    [hub],
+    [hub, unlockOnTap],
   );
 
   const practice = useCallback(
     async (ask: Prompt, opts?: PracticeOptions) => {
+      unlockOnTap();
       ++gen.current;
       hub.stopAll();
       await hub.playPractice(ask, opts);
     },
-    [hub],
+    [hub, unlockOnTap],
   );
 
-  return { state, level, micAvailable, micDenied, hint, lastHeard, replay, listenNow, stop, say, practice, speakResponse };
+  const finishListening = useCallback(() => hub.finishListening(), [hub]);
+
+  return { state, level, micAvailable, micDenied, hint, lastHeard, replay, listenNow, stop, finishListening, say, practice, speakResponse };
 }

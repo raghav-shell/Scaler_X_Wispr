@@ -141,7 +141,7 @@ Each department builds a bot for its own system, and nobody owns the question "w
 |---|---|---|
 | Browser speech (Chrome Web Speech, `speechSynthesis`) | Free | Picture tiles always work; Sarvam path where a key is set |
 | Sarvam: speech-to-text ₹0.49 per minute, text-to-speech ₹2 per 1,000 characters, LLM ₹10 / ₹25 per million input / output tokens (Sarvam pricing page, read 28 Nov 2026) | EXPECTED (our estimate): about ₹4.1 per conversation if everything uses Sarvam, about ₹4,093 per 1,000 conversations | Fall back to browser speech and the keyword extractor; the rules don't change |
-| Gemini 2.5 Flash-Lite (optional extractor) | EXPECTED (our estimate): about $1.26 per 1,000 conversations with browser speech | Keyword extractor |
+| Gemini 3.5 Flash-Lite (optional backup extractor and helper photo OCR) | EXPECTED: low cost per conversation; our earlier $1.26 per 1,000 estimate was for 2.5 Flash-Lite, which new keys can no longer use, so it needs re-pricing | Keyword extractor; photo button hidden |
 | Government rules and procedures | Free, but they change and vary by state | Sources and last-verified dates on every rule; operator corrections; "confirm at the counter" |
 | No government API | None | Status-optional design: the spoken story alone gives a useful slip; partnerships later |
 
@@ -211,20 +211,25 @@ The scenario numbers show the rules behave as designed on cases we wrote. They a
 - the Hindi and Hinglish voice conversation and the tap-only path;
 - the rule engine with 16 sourced causes plus a fallback;
 - the slip (PDF and image), the bank consent form and the complaint draft;
-- helper mode with status-text decoding, the "Why this answer?" panel, saved slips, the stats page and the judge demo.
+- helper mode with status-text decoding, the "Why this answer?" panel, saved slips, the stats page and the judge demo;
+- studio-quality pre-recorded Hindi and Kannada voice (534 clips), so the app speaks well with no keys;
+- "Practice what to say", slowed down and phrase by phrase;
+- an offer to switch language when the person answers in another one;
+- photo reading of a status SMS or passbook for helpers (needs a Gemini key).
 
 **Kannada is built end to end:** voice in and out, screens, engine, a Kannada + English slip and form, and a Kannada demo. It is machine-written and is waiting for review by a fluent Kannada speaker, so the app labels it "not yet reviewed".
 
 **Partly built:**
-- Without keys, the voice is the phone's own browser voice, because studio-quality pre-recorded Hindi clips are not generated yet.
-- "Practice what to say" plays phrase by phrase, but without keys it is not yet slowed down.
+- Sentences built at runtime (the confirm summary) use the phone's browser voice when no key is set; every fixed line is pre-recorded.
 - The app shell is cached, but it still needs the server.
+
+**Changed since Round 1, on purpose:** Round 1 proposed four languages, automatic language detection and an offline mode. Research showed the bigger risk was sending people to the wrong office, so Round 2 is pension-first with sourced rules, Hindi/Hinglish plus Kannada, a language-switch offer, and a "don't travel, escalate" path. Offline speech moves to Round 3.
 
 **Round 3 roadmap (not built):**
 - **A phone channel:** a call or missed call, then a callback in which the person speaks and hears the answer, using the same engine.
 - The slip and a voice note sent on WhatsApp.
 - **A 7-day follow-up call,** with separate consent, that records whether the problem was fixed.
-- Photo reading of status SMS, offline speech, and an operator dashboard with outcomes.
+- Offline speech, and an operator dashboard with outcomes.
 - Kannada testing with Kannada-speaking users in Bengaluru.
 - More schemes, including the **VB-G RAM G (ex-MGNREGA) worker-count drop**. LibTech reports a net drop of 67,58,121 workers (about 2.5%) between 29 June and 14 July 2026, and says the reason each worker left the count is not established.
 

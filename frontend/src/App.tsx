@@ -93,13 +93,17 @@ export default function App() {
   );
 
   // Browser back button = ⬅ Peeche (docs/08 §6). A guard history entry catches it.
+  // Pushed ONCE: `voice` is a new object every render (the level meter re-renders ~20×/s while
+  // listening), so depending on it flooded the history with guard entries. Read it via a ref.
+  const voiceRef = useRef(voice);
+  voiceRef.current = voice;
   useEffect(() => {
     history.pushState({ hs: 1 }, "");
     const onPop = () => {
       const c = convRef.current;
       if (viewRef.current !== "flow") setView("flow");
       else if (c.response && (c.response.controls ?? []).includes("back") && !c.pending) {
-        voice.stop();
+        voiceRef.current.stop();
         void c.sendControl("back");
       } else if (!c.response || c.response.screen === "consent") {
         history.back(); // nothing to undo: let the browser leave
@@ -109,7 +113,7 @@ export default function App() {
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-  }, [voice]);
+  }, []);
 
   // ── Demo player (docs/08 §8) ──────────────────────────────────────────
   const startDemo = useCallback(

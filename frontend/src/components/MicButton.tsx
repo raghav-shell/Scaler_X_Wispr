@@ -40,7 +40,7 @@ export function MicButton() {
         data-testid="mic"
         aria-label={listening ? t("mic_stop") : t("mic_label")}
         aria-pressed={listening}
-        onClick={() => (listening ? voice.stop() : voice.listenNow())}
+        onClick={() => (listening ? voice.finishListening() : voice.listenNow())}   // stop = send what was said, not discard it
         className={`relative flex h-28 w-28 items-center justify-center rounded-full text-white shadow-lg transition active:scale-95 ${
           listening ? "bg-accent ring-8 ring-accent/30" : "bg-brand"
         }`}

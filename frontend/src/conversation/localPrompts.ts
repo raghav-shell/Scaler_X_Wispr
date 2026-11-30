@@ -5,6 +5,11 @@ import { t, type StringKey } from "../i18n";
 import type { Prompt } from "../api/client";
 
 let clips: Set<string> | null = null;
+// Speech language of the session (set by VoiceHub): Kannada sessions use prompts/kn/<key>.mp3.
+let speechLang: string = "hi";
+export function setLocalPromptLang(lang: string): void {
+  speechLang = lang;
+}
 
 function collectStrings(x: unknown, out: Set<string>): void {
   if (typeof x === "string") out.add(x.replace(/^\/?(audio\/)?/, ""));
@@ -30,13 +35,15 @@ export async function loadAudioManifest(): Promise<void> {
 /** A Prompt for a client-side line. `say_<key>` must exist in both i18n files. */
 export function localPrompt(key: string): Prompt {
   const sk = `say_${key}` as StringKey;
-  const clip = `prompts/${key}.mp3`;
+  // Hindi clips live at prompts/<key>.mp3, Kannada at prompts/kn/<key>.mp3 (DECISIONS #70).
+  // English or a missing clip → no clip, so the voice layer uses TTS in the right language.
+  const clip = speechLang === "kn" ? `prompts/kn/${key}.mp3` : speechLang === "hi" ? `prompts/${key}.mp3` : null;
   return {
     key,
     text_hi: t("hi", sk),
     text_en: t("en", sk),
     text_kn: t("kn", sk),
-    audio_sequence: clips?.has(clip) ? [`/audio/${clip}`] : [],
+    audio_sequence: clip && clips?.has(clip) ? [`/audio/${clip}`] : [],
     speak: true,
   };
 }

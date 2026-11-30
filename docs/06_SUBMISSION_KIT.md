@@ -61,7 +61,7 @@ Suggested 14 slides. Every number gets an inline source in words.
     |---|---|---|
     | Browser speech (Chrome) | Free | Pre-recorded prompts + tiles; Sarvam |
     | Sarvam STT ₹0.49/min, TTS ₹2/1K chars, LLM ₹10/₹25 per M tokens | ≈₹4.1 per conversation all-Sarvam (≈₹4,093/1,000) | Fall back to browser speech + lexicon; offline Vosk/Piper |
-    | Gemini 2.5 Flash-Lite (optional) | ≈$1.26 per 1,000 conversations with browser speech | Lexicon extractor |
+    | Gemini 3.5 Flash-Lite (optional) | ≈$1.26 per 1,000 conversations with browser speech | Lexicon extractor |
     | Government rules/procedures | Free, but they change | Sources + last-verified dates; operator corrections; "confirm at counter" |
     | No government API | — | Status-optional design; partnerships later |
 

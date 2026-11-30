@@ -40,7 +40,7 @@ Positioning: *"Kisan e-Mitra tells you your status. Haq Saathi tells your bank w
 
 - **The AI listens and reads; deterministic rules decide.** The LLM (when available) only extracts structured slots from speech. The cause is chosen by the rule engine in `backend/app/engine/` from `backend/app/data/causes.yaml`. Never let an LLM invent a cause, office, document or rule. (ARMMAN's FormBharo research: real ASR errors cut LLM form-filling accuracy by up to ~41 points; rules recover it.)
 - **Works with zero keys, end to end.** In Chrome, use the browser Web Speech API (`hi-IN`) for STT, `speechSynthesis` or pre-rendered audio for TTS, and the **keyword/lexicon extractor** (`backend/app/engine/extract_rules.py`) in place of an LLM. The real engine and real slip generation always run. Demo Mode adds scripted conversations for judges.
-- **Progressive enhancement via provider adapters:** `STTProvider`, `TTSProvider`, `LLMProvider`, chosen at runtime by which env vars exist. Sarvam (Saaras v4 STT, Bulbul v4 TTS, sarvam-105b LLM) is the primary paid provider; Gemini 2.5 Flash-Lite is the optional LLM fallback.
+- **Progressive enhancement via provider adapters:** `STTProvider`, `TTSProvider`, `LLMProvider`, chosen at runtime by which env vars exist. Sarvam (Saaras v4 STT, Bulbul v4 TTS, sarvam-105b LLM) is the primary paid provider; Gemini 3.5 Flash-Lite is the optional LLM fallback.
 - **Status-optional input.** Tier 1: spoken story only (default). Tier 2: user reads out or types a status message/SMS (P1: photo + OCR). Tier 3: a helper reads the portal screen aloud. The engine must give a useful slip with tier 1 alone ("questions to ask at the counter").
 - **Confirm before deciding.** Read back any key fact below 0.8 confidence. Read numbers digit by digit. Summarise and confirm ("Aapki budhapa pension March se nahi aayi. Sahi hai?") before diagnosing.
 - **Never more than 6 user turns** from first word to slip in the golden flows.
@@ -130,4 +130,4 @@ cd frontend && npm run dev           # local UI dev (proxy /api → :3000 or :80
 ## 10. Team rules and hand-off (added 30 Nov 2026)
 - **Commits and PRs show only the repo owner's name.** Never add `Co-Authored-By: Claude`, "Generated with Claude Code" or any AI attribution.
 - **Never narrow scope** to save time or usage; order the work instead.
-- **Current state, in-progress work and next steps are in `HANDOFF.md`.** Read it before doing anything else. Decisions #1–#71 are in `docs/DECISIONS.md`; Codex agents use `AGENTS.md`.
+- **Current state, in-progress work and next steps are in `HANDOFF.md`.** Read it before doing anything else. Decisions #1–#75 are in `docs/DECISIONS.md`; Codex agents use `AGENTS.md`.
