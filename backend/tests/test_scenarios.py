@@ -608,11 +608,11 @@ def kn():
     return load_knowledge()
 
 
-_missing = pytest.mark.xfail(
-    ENGINE_IMPORT_ERROR is not None,
-    reason=f"engine/knowledge not built yet ({ENGINE_IMPORT_ERROR})",
-    run=False,
-)
+_missing = pytest.mark.usefixtures()   # the engine exists: an import error must FAIL, never skip silently
+
+
+def test_engine_and_knowledge_import():
+    assert ENGINE_IMPORT_ERROR is None, f"engine/knowledge failed to import: {ENGINE_IMPORT_ERROR}"
 
 
 @_missing

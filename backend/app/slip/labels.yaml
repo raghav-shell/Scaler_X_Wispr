@@ -106,7 +106,7 @@ consent_form:
   footer_kn: "NPCI ಆಧಾರ್ ಸೀಡಿಂಗ್ ಒಪ್ಪಿಗೆ ಫಾರ್ಮ್‌ನ ಮಾದರಿಯಿಂದ ತಯಾರಿಸಲಾಗಿದೆ. ಶಾಖೆ ತನ್ನದೇ ಫಾರ್ಮ್ ಕೇಳಿದರೆ ಅದನ್ನೇ ತುಂಬಿ; ಈ ಪುಟದಲ್ಲಿ ಅದೇ ಮಾಹಿತಿ ಇದೆ. ಇದು ಮಾರ್ಗದರ್ಶನ, ಸರ್ಕಾರಿ ದಾಖಲೆ ಅಲ್ಲ."
   not_stored_en: "No Aadhaar, account number or name is stored by {productName}."
   not_stored_hi: "{productNameHi} कोई आधार, खाता नंबर या नाम सहेजता नहीं है।"
-  not_stored_kn: "{productName} ಯಾವುದೇ ಆಧಾರ್, ಖಾತೆ ಸಂಖ್ಯೆ ಅಥವಾ ಹೆಸರನ್ನು ಉಳಿಸುವುದಿಲ್ಲ."
+  not_stored_kn: "{productNameKn} ಯಾವುದೇ ಆಧಾರ್, ಖಾತೆ ಸಂಖ್ಯೆ ಅಥವಾ ಹೆಸರನ್ನು ಉಳಿಸುವುದಿಲ್ಲ."
 
 escalation:
   to_hi: "सेवा में: संबंधित योजना के ज़िला अधिकारी / विभाग"

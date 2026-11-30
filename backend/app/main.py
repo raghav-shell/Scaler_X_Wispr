@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, HTMLResponse, Response
 from app.api import demo, health, ocr, outcome, providers, session, turn
 from app.api import stats as stats_api
 from app.api.deps import EnginePort, load_engine
-from app.api.limits import BodyLimitMiddleware, RateLimiter
+from app.api.limits import SESSIONS_PER_MIN, VOICE_PER_MIN, BodyLimitMiddleware, RateLimiter
 from app.brand import load_brand
 from app.config import Settings, load_settings
 from app.errors import ERROR_RESPONSES, error_json, install_error_handlers
@@ -126,6 +126,8 @@ def create_app(
     app.state.breakers = BreakerRegistry()
     app.state.llm = llm or build_llm_router(settings, app.state.breakers)
     app.state.turn_limiter = RateLimiter()
+    app.state.voice_limiter = RateLimiter(VOICE_PER_MIN)
+    app.state.session_limiter = RateLimiter(SESSIONS_PER_MIN)
 
     install_error_handlers(app)
     app.add_middleware(RequestLogMiddleware)

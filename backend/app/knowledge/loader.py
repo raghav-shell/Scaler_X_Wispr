@@ -62,8 +62,13 @@ def _brand(path: Path = BRAND_PATH) -> dict[str, str]:
         return {"productName": "App", "productNameHi": "App"}
 
 
-def _fill_brand(text: str, brand: dict[str, str]) -> str:
+def _fill_brand(text: str, brand: dict[str, str], kn: bool = False) -> str:
     # str.replace, not str.format: other {placeholders} (e.g. {scheme_hi}) stay for the engine.
+    if kn:   # Kannada text uses the Kannada name/tagline (DECISIONS #68), falling back to the others
+        for key, kkey in (("productNameHi", "productNameKn"), ("productName", "productNameKn"),
+                          ("taglineHi", "taglineKn"), ("tagline", "taglineKn")):
+            if kkey in brand:
+                text = text.replace("{" + key + "}", str(brand[kkey]))
     for key in ("productNameHi", "productName", "taglineHi", "tagline"):
         if key in brand:
             text = text.replace("{" + key + "}", str(brand[key]))
@@ -88,7 +93,7 @@ def _flatten_prompts(raw: dict, brand: dict[str, str], prefix: str = "") -> dict
             out[full] = LocalText(
                 hi=_fill_brand(str(val["hi"]), brand),
                 en=_fill_brand(str(val["en"]), brand),
-                kn=_fill_brand(str(kn_raw), brand) if kn_raw is not None else None,
+                kn=_fill_brand(str(kn_raw), brand, kn=True) if kn_raw is not None else None,
             )
         else:
             out.update(_flatten_prompts(val, brand, prefix=f"{full}."))

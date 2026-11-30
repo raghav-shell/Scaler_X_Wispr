@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import time
 
+from app.api.limits import voice_rate_limit
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse
 
@@ -77,7 +78,7 @@ def _breaker(request: Request, name: str):
     return reg.get(name) if reg is not None else None
 
 
-@router.post("/stt", response_model=SttResult, responses=ERROR_RESPONSES)
+@router.post("/stt", response_model=SttResult, responses=ERROR_RESPONSES, dependencies=[Depends(voice_rate_limit)])
 async def stt(request: Request, file: UploadFile = File(...), lang: str = Form("hi"),
               prov: STTProvider = Depends(get_stt)) -> JSONResponse:
     if not prov.available:

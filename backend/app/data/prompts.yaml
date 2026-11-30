@@ -98,9 +98,9 @@ off_topic:
   en: "I only help with government payments."
   kn: "ನಾನು ಸರ್ಕಾರಿ ಹಣದ ವಿಷಯದಲ್ಲಿ ಮಾತ್ರ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ."
 out_of_scope:
-  hi: "अभी मैं पेंशन, गैस और किसान के पैसे में मदद करती हूँ। दूसरी शिकायत pgportal.gov.in पर लिखिए।"
-  en: "Right now I help with pension, gas and PM-KISAN money. For other complaints, use CPGRAMS: pgportal.gov.in."
-  kn: "ಈಗ ನಾನು ಪಿಂಚಣಿ, ಗ್ಯಾಸ್, ಕಿಸಾನ್ ಹಣಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಬೇರೆ ದೂರು pgportal.gov.in ನಲ್ಲಿ ಬರೆಯಿರಿ."
+  hi: "मैं पेंशन, गैस, किसान और स्कॉलरशिप के पैसे में मदद करती हूँ। दूसरी शिकायत pgportal.gov.in पर लिखिए।"
+  en: "Right now I help with pension, gas, PM-KISAN and scholarship money. For other complaints, use CPGRAMS: pgportal.gov.in."
+  kn: "ಈಗ ನಾನು ಪಿಂಚಣಿ, ಗ್ಯಾಸ್, ಕಿಸಾನ್, ವಿದ್ಯಾರ್ಥಿವೇತನ ಹಣಕ್ಕೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಬೇರೆ ದೂರು pgportal.gov.in ನಲ್ಲಿ ಬರೆಯಿರಿ."
 multi_problem:
   hi: "पहले पहली परेशानी की बात करते हैं, फिर दूसरी की।"
   en: "Let us talk about the first problem now, and the second one after that."
@@ -335,9 +335,9 @@ q:
     en: "Have you done Aadhaar fingerprint or face authentication for the gas connection?"
     kn: "ಗ್ಯಾಸ್ ಸಂಪರ್ಕಕ್ಕೆ ಹೆಬ್ಬೆಟ್ಟು ಅಥವಾ ಮುಖದಿಂದ ಆಧಾರ್ ದೃಢೀಕರಣ ಮಾಡಿಸಿದ್ದೀರಾ?"
   lpg_symptom:
-    hi: "सिलेंडर पूरे दाम पर मिल रहा है, या सब्सिडी नहीं आ रही?"
+    hi: "सिलेंडर पूरे दाम पर है, या सब्सिडी नहीं आई? या बुकिंग नहीं हो रही?"
     en: "Is the cylinder at full price, is the subsidy missing, or is booking blocked?"
-    kn: "ಸಿಲಿಂಡರ್ ಪೂರ್ತಿ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆಯೇ, ಅಥವಾ ಸಬ್ಸಿಡಿ ಬರುತ್ತಿಲ್ಲವೇ?"
+    kn: "ಸಿಲಿಂಡರ್ ಪೂರ್ತಿ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆಯೇ, ಸಬ್ಸಿಡಿ ಬರುತ್ತಿಲ್ಲವೇ, ಅಥವಾ ಬುಕಿಂಗ್ ಆಗುತ್ತಿಲ್ಲವೇ?"
   mobile_linked:
     hi: "आधार से जुड़ा मोबाइल नंबर चालू है?"
     en: "Is the mobile number linked to Aadhaar still working?"

@@ -16,6 +16,7 @@ import time
 from collections import OrderedDict
 from pathlib import Path
 
+from app.api.limits import voice_rate_limit
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import FileResponse, Response
 
@@ -85,7 +86,8 @@ async def _synth(request: Request, prov: TTSProvider, text: str, lang: str, slow
     return audio
 
 
-@router.post("/tts", responses={200: {"content": {"audio/mpeg": {}}}, **ERROR_RESPONSES})
+@router.post("/tts", responses={200: {"content": {"audio/mpeg": {}}}, **ERROR_RESPONSES},
+             dependencies=[Depends(voice_rate_limit)])
 async def tts(req: TtsRequest, request: Request, prov: TTSProvider = Depends(get_tts)) -> Response:
     if not prov.available:
         resp = error_json(404, "invalid_request")
@@ -132,7 +134,7 @@ def _cause_ask(request: Request, cause_id: str, lang: str) -> tuple[str, str] | 
     return (text, "hi") if isinstance(text, str) and text.strip() else None
 
 
-@router.get("/case/{session_id}/practice.mp3",
+@router.get("/case/{session_id}/practice.mp3", dependencies=[Depends(voice_rate_limit)],
             responses={200: {"content": {"audio/mpeg": {}}}, **ERROR_RESPONSES})
 async def practice(session_id: str, request: Request, store=Depends(get_store),
                    prov: TTSProvider = Depends(get_tts)) -> Response:

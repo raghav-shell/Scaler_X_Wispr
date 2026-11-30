@@ -177,10 +177,10 @@ slots:
     "no": "number band hai | number band ho gaya | mobile band hai | mobile band | sim band | number nahi chalta | number kho gaya | purana number | नंबर बंद है | मोबाइल बंद | ನಂಬರ್ ಬಂದ್ ಆಗಿದೆ | ಮೊಬೈಲ್ ಬಂದ್ | ಸಿಮ್ ಬಂದ್ | ನಂಬರ್ ಕಳೆದುಹೋಗಿದೆ | ಹಳೆಯ ನಂಬರ್"
   ekyc_done:
     "yes": "ekyc ho gaya | e kyc ho gaya | ekyc karwa liya | ekyc kar liya | ईकेवाईसी हो गया | ಇಕೆವೈಸಿ ಆಗಿದೆ | ಇಕೆವೈಸಿ ಮಾಡಿಸಿದ್ದೇನೆ"
-    "no": "ekyc nahi | e kyc nahi | ekyc baki | ekyc pending | ekyc nahi hua | ekyc nahi karwaya | ईकेवाईसी नहीं | ಇಕೆವೈಸಿ ಆಗಿಲ್ಲ | ಇಕೆವೈಸಿ ಮಾಡಿಸಿಲ್ಲ | ಇಕೆವೈಸಿ ಬಾಕಿ"
+    "no": "ekyc no | e kyc no | ekyc status no | ekyc nahi | e kyc nahi | ekyc baki | ekyc pending | ekyc nahi hua | ekyc nahi karwaya | ईकेवाईसी नहीं | ಇಕೆವೈಸಿ ಆಗಿಲ್ಲ | ಇಕೆವೈಸಿ ಮಾಡಿಸಿಲ್ಲ | ಇಕೆವೈಸಿ ಬಾಕಿ"
   land_seeded:
     "yes": "land seeding ho gaya | zameen judi hai | zameen ka record juda hai | ज़मीन जुड़ी है | ಜಮೀನು ಜೋಡಣೆ ಆಗಿದೆ | ಭೂಮಿ ದಾಖಲೆ ಲಿಂಕ್ ಆಗಿದೆ | ಜಮೀನು ಲಿಂಕ್ ಆಗಿದೆ"
-    "no": "land seeding nahi | land seeding baki | zameen ka record nahi juda | zameen nahi judi | zameen nahi juda | bhumi record nahi | ज़मीन का रिकॉर्ड नहीं | लैंड सीडिंग नहीं | ಜಮೀನು ಜೋಡಣೆ ಆಗಿಲ್ಲ | ಭೂಮಿ ದಾಖಲೆ ಲಿಂಕ್ ಆಗಿಲ್ಲ | ಜಮೀನು ಲಿಂಕ್ ಆಗಿಲ್ಲ | ಲ್ಯಾಂಡ್ ಸೀಡಿಂಗ್ ಆಗಿಲ್ಲ"
+    "no": "land seeding no | land seeding nahi | land seeding baki | land seeding pending | land seeding no likha | लैंड सीडिंग नो | लैंड सीडिंग बाकी | zameen ka record nahi juda | zameen nahi judi | zameen nahi juda | bhumi record nahi | ज़मीन का रिकॉर्ड नहीं | लैंड सीडिंग नहीं | ಜಮೀನು ಜೋಡಣೆ ಆಗಿಲ್ಲ | ಭೂಮಿ ದಾಖಲೆ ಲಿಂಕ್ ಆಗಿಲ್ಲ | ಜಮೀನು ಲಿಂಕ್ ಆಗಿಲ್ಲ | ಲ್ಯಾಂಡ್ ಸೀಡಿಂಗ್ ಆಗಿಲ್ಲ"
 
 # phrases that only count while that question is being asked (they would mislead elsewhere)
 question_phrases:

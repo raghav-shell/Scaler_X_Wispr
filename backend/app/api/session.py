@@ -6,6 +6,7 @@ import re
 import uuid
 from typing import Any
 
+from app.api.limits import session_rate_limit
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
@@ -27,7 +28,7 @@ def demo_script_ids(request: Request) -> set[str]:
     return {d.id for d in getattr(request.app.state, "demo_infos", [])}
 
 
-@router.post("/session", response_model=TurnResponse)
+@router.post("/session", response_model=TurnResponse, dependencies=[Depends(session_rate_limit)])
 def create_session(
     body: SessionCreateRequest,
     request: Request,

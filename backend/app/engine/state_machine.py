@@ -1153,6 +1153,10 @@ def _step(t: _Turn) -> TurnResponse:
 
     if t.sensitive and t.prompt_key is None and t.prefix_key is None and _snapshot_equal(snap, s):
         t.prompt_key = "sensitive"
+    elif t.sensitive and t.prefix_key is None and t.prompt_key != "sensitive":
+        # facts were also understood this turn: still SAY the warning first (CLAUDE.md §4),
+        # then the next prompt ("पूरा नंबर मत बोलिए… आपकी पेंशन… सही है?")
+        t.prefix_key = "sensitive"
     if not _snapshot_equal(snap, s):
         _push(s, snap)
     return t.respond()

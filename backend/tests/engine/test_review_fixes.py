@@ -89,3 +89,22 @@ def test_back_after_another_yes_on_slip_is_not_empty_slip(kn):
     assert not (c.state == "slip" and c.s.decision is None), "back landed on a slip with no decision"
     if c.state == "slip":
         assert c.r.slip_url and c.s.ref
+
+
+# The sensitive-number warning is spoken even when the same turn also carried story facts.
+def test_sensitive_warning_spoken_with_facts(kn):
+    c = Conv(kn)
+    r = c.say("Meri budhapa pension nahi aayi, mera aadhaar 2345 6789 0123 hai")
+    assert r.sensitive_interrupt
+    assert "पूरा नंबर मत बोलिए" in r.prompt.text_hi
+    assert c.state == "confirm"
+    assert "6789" not in r.model_dump_json()
+
+
+# An LLM-only "whole village" or "marked dead" is read back, never applied directly.
+def test_llm_override_slots_are_capped():
+    from app.engine.extract_llm import LLM_OVERRIDE_CAP, merge
+    out = merge({}, {"others_affected": "yes", "marked_dead_or_moved": "yes",
+                     "confidence": {"others_affected": 0.99, "marked_dead_or_moved": 0.95}})
+    assert out["others_affected"][1] <= LLM_OVERRIDE_CAP < 0.8
+    assert out["marked_dead_or_moved"][1] <= LLM_OVERRIDE_CAP

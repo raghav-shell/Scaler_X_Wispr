@@ -323,16 +323,16 @@
   "causes/PEN_MARKED_DEAD_OR_MIGRATED/ask.mp3": {
    "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask",
    "lang": "hi",
-   "text_hash": "2e130f7864875fd6",
+   "text_hash": "3924af5479fb60ef",
    "slow": false,
-   "bytes": 131657
+   "bytes": 144613
   },
   "causes/PEN_MARKED_DEAD_OR_MIGRATED/ask_slow.mp3": {
    "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask_slow",
    "lang": "hi",
-   "text_hash": "18051ecb1374499c",
+   "text_hash": "fbf7e92317dd75b5",
    "slow": true,
-   "bytes": 142942
+   "bytes": 139598
   },
   "causes/PEN_MARKED_DEAD_OR_MIGRATED/explain.mp3": {
    "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.explain",
@@ -2304,9 +2304,9 @@
   "prompts/kn/out_of_scope.mp3": {
    "key": "out_of_scope",
    "lang": "kn",
-   "text_hash": "f87443402eb51ba2",
+   "text_hash": "1dde8a09664c755e",
    "slow": false,
-   "bytes": 148793
+   "bytes": 167183
   },
   "prompts/kn/outage_found.mp3": {
    "key": "outage_found",
@@ -2395,9 +2395,9 @@
   "prompts/kn/q.lpg_symptom.mp3": {
    "key": "q.lpg_symptom",
    "lang": "kn",
-   "text_hash": "828a24dc23cb19e6",
+   "text_hash": "c8c6ad38f7bbc3b1",
    "slow": false,
-   "bytes": 67709
+   "bytes": 130403
   },
   "prompts/kn/q.marked_dead_or_moved.mp3": {
    "key": "q.marked_dead_or_moved",
@@ -2661,9 +2661,9 @@
   "prompts/out_of_scope.mp3": {
    "key": "out_of_scope",
    "lang": "hi",
-   "text_hash": "882a56c0c5a2eb63",
+   "text_hash": "d72a01192dbf0faf",
    "slow": false,
-   "bytes": 158406
+   "bytes": 157152
   },
   "prompts/outage_found.mp3": {
    "key": "outage_found",
@@ -2752,9 +2752,9 @@
   "prompts/q.lpg_symptom.mp3": {
    "key": "q.lpg_symptom",
    "lang": "hi",
-   "text_hash": "ea6fa50a235f27f8",
+   "text_hash": "fc28bcd787dba223",
    "slow": false,
-   "bytes": 61857
+   "bytes": 76486
   },
   "prompts/q.marked_dead_or_moved.mp3": {
    "key": "q.marked_dead_or_moved",

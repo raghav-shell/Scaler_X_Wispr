@@ -71,6 +71,26 @@ def turn_rate_limit(request: Request) -> None:
         raise ApiError(429, "rate_limited", retryable=True)
 
 
+VOICE_PER_MIN = 30     # /api/stt, /api/tts, practice.mp3: paid Sarvam calls when keyed
+SESSIONS_PER_MIN = 20  # /api/session: each one holds memory until the TTL
+
+
+def _limited(attr: str) -> Callable[[Request], None]:
+    """Per-IP limit using app.state.<attr> (a RateLimiter); no limiter configured = no limit."""
+    def dep(request: Request) -> None:
+        lim = getattr(request.app.state, attr, None)
+        if lim is not None and not lim.allow(client_ip(request)):
+            stats = getattr(request.app.state, "stats", None)
+            if stats is not None:
+                stats.fallback("rate_limited")
+            raise ApiError(429, "rate_limited", retryable=True)
+    return dep
+
+
+voice_rate_limit = _limited("voice_limiter")
+session_rate_limit = _limited("session_limiter")
+
+
 def _error_body(code: str) -> bytes:
     return json.dumps({"error": {"code": code, "prompt_key": _PROMPT_KEYS[code], "retryable": False}}).encode()
 

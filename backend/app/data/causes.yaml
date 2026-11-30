@@ -246,7 +246,7 @@ causes:
   explain_kn: "ನಿಮ್ಮ ದಾಖಲೆಯಲ್ಲಿ ತಪ್ಪಾಗಿ ನಿಮ್ಮನ್ನು ಮೃತರು ಅಥವಾ ಊರು ಬಿಟ್ಟು ಹೋದವರು ಎಂದು ತೋರಿಸಲಾಗಿದೆ, ಅದಕ್ಕೇ ಪಿಂಚಣಿ ನಿಂತಿದೆ."
   office: {hi: "पहले ग्राम पंचायत/वार्ड, फिर ब्लॉक कार्यालय", en: "Gram panchayat/ward, then Block office"}
   office_kn: "ಮೊದಲು ಗ್ರಾಮ ಪಂಚಾಯಿತಿ/ವಾರ್ಡ್, ನಂತರ ಬ್ಲಾಕ್ ಕಚೇರಿ"
-  ask_hi: "मैं जीवित हूँ और यहीं रहता/रहती हूँ। विभाग को पत्र भेजकर मेरी पेंशन फिर से चालू करवा दीजिए।"
+  ask_hi: "मैं जीवित हूँ और इसी पते पर मेरा निवास है। विभाग को पत्र भेजकर मेरी पेंशन फिर से चालू करवा दीजिए।"
   ask_en: "I am alive and resident. Please issue a letter to the department to correct the 'deceased/migrated' status and restore my pension after verification."
   ask_kn: "ನಾನು ಬದುಕಿದ್ದೇನೆ ಮತ್ತು ಇಲ್ಲೇ ವಾಸಿಸುತ್ತಿದ್ದೇನೆ. ಇಲಾಖೆಗೆ ಪತ್ರ ಕಳುಹಿಸಿ ನನ್ನ ಪಿಂಚಣಿಯನ್ನು ಮತ್ತೆ ಶುರು ಮಾಡಿಸಿ."
   check_hi: "क्या रिकॉर्ड में मुझे गलती से मृत या बाहर गया दिखाया गया है?"   # counter question when shown as an alternative; same sources as the ask
@@ -455,7 +455,7 @@ causes:
   priority: 21
   prior: 0.15
   sources: [S_LS_PMK, S_PMK_PORTAL]
-  verified: true
+  verified: false      # 30 Nov review: the office (tehsil/patwari or agriculture office) has no opened official source (VERIFICATION_LOG)
   last_verified: "2026-11-28"
 
 # ───────────── SCHOLARSHIP (P2) ─────────────

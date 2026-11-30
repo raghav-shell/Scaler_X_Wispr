@@ -167,3 +167,17 @@ def test_stats_scenario_results(tmp_path):
         "passed": 40, "total": 42, "cause_accuracy": 0.952, "golden_accuracy": 1.0, "run_at": "2026-11-30T10:00:00Z"}
     p.write_text("not json")
     assert client.get("/api/stats").json()["scenario_results"] == {}
+
+
+def test_session_and_voice_endpoints_are_rate_limited():
+    from fastapi.testclient import TestClient
+    from app.api.limits import RateLimiter
+    from app.main import create_app
+    app = create_app()
+    app.state.session_limiter = RateLimiter(2)
+    app.state.voice_limiter = RateLimiter(1)
+    c = TestClient(app)
+    codes = [c.post("/api/session", json={}).status_code for _ in range(3)]
+    assert codes[:2] == [200, 200] and codes[2] == 429
+    v = [c.post("/api/tts", json={"text": "नमस्ते"}).status_code for _ in range(2)]
+    assert v[1] == 429

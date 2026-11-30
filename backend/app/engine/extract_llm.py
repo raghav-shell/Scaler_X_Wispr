@@ -114,6 +114,10 @@ def parse_llm_reply(raw: Any) -> dict:
     return out
 
 
+LLM_OVERRIDE_SLOTS = ("others_affected", "marked_dead_or_moved")   # = decide.OVERRIDE_SLOTS
+LLM_OVERRIDE_CAP = 0.75
+
+
 def merge(lex_delta: dict, llm_slots: dict | None) -> dict:
     """docs/03 §4.3 merge. `lex_delta`: {slot: (value, conf), "_schemes": [(scheme, conf)], …}."""
     if not llm_slots:
@@ -123,6 +127,11 @@ def merge(lex_delta: dict, llm_slots: dict | None) -> dict:
     out = dict(lex_delta)
     for f, v in llm.items():
         c = float(confs.get(f, DEFAULT_LLM_CONF))
+        if f in LLM_OVERRIDE_SLOTS:
+            # hard-override facts ("whole village", "marked dead") from the LLM alone are never
+            # "sure": capped below the 0.8 read-back threshold so the person confirms them first
+            # (DECISIONS #62; the AI listens, the person and the rules decide)
+            c = min(c, LLM_OVERRIDE_CAP)
         if f == "scheme":
             schemes = list(out.get("_schemes", []))
             if not schemes:

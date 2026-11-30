@@ -43,7 +43,7 @@ def test_merge_lexicon_wins_unless_weak():
     assert out["_schemes"][0][0] == "pension_unknown"        # strong lexicon wins
     assert out["symptom"] == ("stopped", 0.9)
     assert out["life_cert_done"] == ("yes", 0.9)             # weak lexicon (<0.7) loses to a surer LLM
-    assert out["others_affected"] == ("yes", 0.8)            # LLM fills gaps
+    assert out["others_affected"] == ("yes", 0.75)           # LLM fills gaps; override facts capped below 0.8 → read back (#77)
     assert "cause_id" not in out
 
 
