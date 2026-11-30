@@ -60,6 +60,18 @@ Her pension stopped. The only message was an English SMS — *“UID is Disable 
 </tr>
 </table>
 
+<details>
+<summary><b>📑 Contents</b></summary>
+
+- [⚡ Try it in 60 seconds](#-try-it-in-60-seconds)
+- [See it work](#see-it-work) · [💬 One conversation](#-one-conversation-start-to-finish)
+- [💔 Why this matters](#-why-this-matters) · [✨ What makes it different](#-what-makes-it-different) · [🧱 Built with](#-built-with)
+- [1. Quick start](#1-quick-start-no-keys-no-env) · [2. How to try it](#2-how-to-try-it) · [3. Optional keys](#3-optional-keys-envexample)
+- [4. How it works](#4-how-it-works-the-ai-listens-and-reads-the-rules-decide) · [5. Causes covered](#5-causes-covered) · [6. Privacy](#6-privacy)
+- [7. Limitations](#7-limitations-honest) · [8. Tests](#8-tests) · [9. Team](#9-team) · [🗺️ Repository map](#️-repository-map) · [🛣️ What’s next](#️-whats-next-round-3)
+
+</details>
+
 ## ⚡ Try it in 60 seconds
 
 > [!TIP]
@@ -101,6 +113,21 @@ flowchart LR
 ```
 
 ---
+
+## 💬 One conversation, start to finish
+
+A real tap-only run in Hindi (the lines below are what the app shows and speaks; English in italics).
+
+| | |
+|---|---|
+| 🤖 **Haq Saathi** | नमस्ते! मैं हक़ साथी हूँ। सरकारी पैसा रुक गया है? अपनी परेशानी बोलिए। <br>*Namaste! I’m Haq Saathi. Has your government money stopped? Tell me your problem.* |
+| 👵 **Kamla Devi** | 🖼️ *taps* **पेंशन** → **बंद हो गई** <br>*Pension → It stopped* |
+| 🤖 **Haq Saathi** | आपकी पेंशन नहीं आई। सही है? <br>*Your pension hasn’t come. Is that right?* |
+| 👵 **Kamla Devi** | 🖼️ **हाँ, सही है** · *Yes, that’s right* |
+| 🤖 **Haq Saathi** · सवाल 1/3 | क्या गाँव में बाकी लोगों का पैसा भी रुका है? <br>*Has other people’s money in the village stopped too?* |
+| 👵 **Kamla Devi** | 🖼️ **सिर्फ़ मेरा** · *Only mine* — then two more short questions |
+| 🤖 **Haq Saathi** | इस साल का जीवित होने का प्रमाण/सत्यापन दर्ज नहीं हुआ … यह नियम पक्का नहीं है। कृपया काउंटर पर पुष्टि करें। <br>*This year’s life certificate / verification was not recorded … This rule isn’t verified — please confirm at the counter.* |
+| 🧾 **The slip** | **Say at the counter:** “मेरा इस साल का जीवित होने का सत्यापन दर्ज कर दीजिए और पेंशन फिर से चालू करवा दीजिए।” <br>*“Please record my annual life verification for this year and restore my pension.”* <br>**Go to:** CSC / e-Mitra or Block office · **Carry:** Aadhaar card, bank passbook, pension ID · **Helpline:** Elderline 14567 |
 
 ## 💔 Why this matters
 
@@ -333,6 +360,23 @@ Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag
 | Real-user tests | Not yet tested with real users. Testing with CSC helpers and pensioners is the first step of the pilot (protocol in docs/submission/testing_results.md). |
 
 "Simulated mishearing" means scripted noisy transcripts (for example *"meri budapa pinshan tin mahine se nahi ai"*). It is not a measure of speech-recognition accuracy on real audio.
+
+## 🗺️ Repository map
+
+```text
+├── backend/app/
+│   ├── engine/        pure, deterministic: state machine, redaction, extraction, decide (no I/O)
+│   ├── data/          causes.yaml (16 sourced causes) · lexicon · prompts · helplines · forms · outages
+│   ├── slip/          bilingual Action Slip, bank consent form, complaint letter (WeasyPrint)
+│   ├── providers/     STT / TTS / LLM adapters: browser · Sarvam · Gemini · none
+│   └── api/           FastAPI routes: session, turn, slip, providers, stats
+├── frontend/src/      React PWA: server-driven screens, voice controller, i18n (hi / en / kn)
+├── frontend/public/audio/   534 pre-recorded Hindi + Kannada clips
+├── e2e/               Playwright tests at 360×800 against the Docker container
+├── scripts/           preflight gate, scenario runner, data validator, clip renderer
+├── shared/brand.json  the only place the product name lives
+└── docs/              specs, DECISIONS.md, submission kit, pitch deck PDF
+```
 
 ## 9. Team
 
