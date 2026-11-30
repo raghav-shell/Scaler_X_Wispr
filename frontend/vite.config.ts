@@ -45,7 +45,10 @@ export default defineConfig({
         orientation: "portrait",
         background_color: "#fbf8f2",
         theme_color: "#0f3d3e",
-        icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }],
+        icons: [
+          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
+        ],
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,ttf,woff2,webmanifest}"],
@@ -56,7 +59,8 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.startsWith("/audio/"),
-            handler: "CacheFirst",
+            // re-rendered clips keep their file names: serve the cached copy now, refresh it behind
+            handler: "StaleWhileRevalidate",
             options: {
               cacheName: "audio",
               expiration: { maxEntries: 400 },

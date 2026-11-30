@@ -183,5 +183,11 @@
   "ocr_sensitive": "The photo had long numbers; they were hidden.",
   "ocr_check": "Check what was read below, then send.",
   "outcome_next_checks": "Also ask at the counter:",
-  "helper_voice_stays": "The screen is in English; the voice stays in the language of the person you are helping."
+  "helper_voice_stays": "The screen is in English; the voice stays in the language of the person you are helping.",
+  "hit_requires": "Required fact",
+  "hit_supports": "Supports",
+  "hit_contradicts": "Contradicts",
+  "hit_override": "Override rule",
+  "hit_status": "Status message",
+  "hit_outage": "State outage"
 }

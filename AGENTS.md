@@ -5,7 +5,7 @@ This project was built with Claude Code using a tech-lead session plus 11 file-o
 **Start here, in order:**
 1. `HANDOFF.md` — current state, what's in progress, what's left, setup, the merge gate. **Read it first.**
 2. `CLAUDE.md` — the project brief: product, hackathon gates, architecture and privacy rules, stack, repo layout, commands. Every rule in it applies to you too (wherever it says "Claude Code", read "you").
-3. `docs/DECISIONS.md` — every decision #1–#79; later entries override earlier docs.
+3. `docs/DECISIONS.md` — every decision #1–#80; later entries override earlier docs.
 4. The spec docs as needed: `docs/02` (product), `docs/03` (architecture), `docs/04` (taxonomy seed; the YAML in `backend/app/data/` is now the source of truth), `docs/08` (authoritative user flows), `docs/PHASE1_INTERFACES.md` (module interfaces and file ownership), `docs/06` (submission kit).
 
 ## Non-negotiable rules

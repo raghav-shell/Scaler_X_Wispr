@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronUp, CircleHelp } from "lucide-react";
 import type { Decision, RuleHit } from "../api/client";
-import { useT } from "../i18n";
+import { hasKey, useT, type StringKey } from "../i18n";
 
 /**
  * "Yeh jawab kyun? / Why this answer?" (F28, docs/03 §4.7): the decision trace from
@@ -25,11 +25,12 @@ export function groupHits(decision: Decision) {
 }
 
 function HitList({ items }: { items: RuleHit[] }) {
+  const tr = useT();
   return (
     <ul className="flex flex-col gap-2">
       {items.map((h, i) => (
         <li key={i} className="rounded-lg bg-paper p-2 break-words [overflow-wrap:anywhere]">
-          <span className="font-bold">{h.kind}</span> · <code className="font-sans">{h.cause_id}</code>
+          <span className="font-bold">{hasKey(`hit_${h.kind}`) ? tr(`hit_${h.kind}` as StringKey) : h.kind}</span> · <code className="font-sans">{h.cause_id}</code>
           <br />
           <span lang="en">{h.detail_en}</span>
           {h.source_id && <span className="text-ink/75"> [{h.source_id}]</span>}

@@ -6,7 +6,7 @@ import { ScreenRouter } from "./conversation/ScreenRouter";
 import { useConversation } from "./conversation/useConversation";
 import { useVoiceDriver } from "./conversation/useVoiceDriver";
 import { VoiceHub } from "./conversation/voiceHub";
-import { LangContext, pick, t, type Lang } from "./i18n";
+import { hasKey, LangContext, pick, t, type Lang } from "./i18n";
 import { DemoPicker } from "./screens/DemoPicker";
 import { Providers } from "./screens/Providers";
 import { Saved } from "./screens/Saved";
@@ -23,7 +23,10 @@ function caption(lang: Lang, turn: DemoTurn, resp: TurnResponse | null): string 
     const tile = (resp?.options ?? []).find((o) => o.id === turn.tile_id);
     return `${t(lang, "demo_user_tapped")} ${tile ? pick(lang, tile.label_hi, tile.label_en, tile.label_kn) : turn.tile_id}`;
   }
-  if (turn.kind === "control") return `${t(lang, "demo_user_tapped")} ${turn.control}`;
+  if (turn.kind === "control") {
+    const key = `ctl_${turn.control}`;   // "Dobara" / "Peeche"… not the raw control id
+    return `${t(lang, "demo_user_tapped")} ${hasKey(key) ? t(lang, key) : turn.control}`;
+  }
   return `${t(lang, "demo_user_said")} “${turn.text ?? ""}”`;
 }
 

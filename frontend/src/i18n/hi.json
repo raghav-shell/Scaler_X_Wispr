@@ -183,5 +183,11 @@
   "ocr_sensitive": "फ़ोटो में लंबे नंबर थे, उन्हें छिपा दिया है।",
   "ocr_check": "जो पढ़ा, नीचे देखिए और भेजिए।",
   "outcome_next_checks": "काउंटर पर यह भी पूछिए:",
-  "helper_voice_stays": "स्क्रीन English में है; आवाज़ उसी भाषा में रहेगी जो वे बोलते हैं।"
+  "helper_voice_stays": "स्क्रीन English में है; आवाज़ उसी भाषा में रहेगी जो वे बोलते हैं।",
+  "hit_requires": "ज़रूरी बात मिली",
+  "hit_supports": "समर्थन",
+  "hit_contradicts": "मेल नहीं खाता",
+  "hit_override": "सीधा नियम",
+  "hit_status": "स्टेटस संदेश",
+  "hit_outage": "राज्य की दिक्कत"
 }

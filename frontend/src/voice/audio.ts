@@ -38,6 +38,7 @@ export function isUnlocked(): boolean {
 /** The shared context, or null if Web Audio is unavailable or not yet unlocked. */
 export function getAudioContext(): AudioContext | null {
   if (!unlocked) return null;
-  if (ctx && ctx.state === "suspended") void ctx.resume().catch(() => undefined);
+  // iOS also reports "interrupted" (a call, Siri, another app took audio): resume that too
+  if (ctx && ctx.state !== "running" && ctx.state !== "closed") void ctx.resume().catch(() => undefined);
   return ctx;
 }
