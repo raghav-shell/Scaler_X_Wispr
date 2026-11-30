@@ -3,7 +3,7 @@
 Written 30 Nov 2026 (Mon) by the previous Claude Code session (main session / tech lead), when the original account hit its usage limit.
 **Deadline: Mon 30 Nov 2026, 23:59 IST. Target submit: 20:00 IST. One submission only.**
 
-Read this file, then `CLAUDE.md` (Claude) or `AGENTS.md` (Codex), then `docs/DECISIONS.md` (#1–#80). Those three files are the whole state of the project.
+Read this file, then `CLAUDE.md` (Claude) or `AGENTS.md` (Codex), then `docs/DECISIONS.md` (#1–#81). Those three files are the whole state of the project.
 
 ---
 

@@ -62,6 +62,21 @@ export default function App() {
     if (!hub.unlocked) void hub.unlock();
   }, [hub]);
 
+  // ANY tap unlocks audio (capture phase, inside the user gesture). After a page refresh audio is
+  // locked again, and some buttons (e.g. Repeat in the controls bar) send their turn directly, so
+  // per-button unlocks missed them and the app stayed silent (found in a real Chrome run, 30 Nov).
+  useEffect(() => {
+    const onTap = () => {
+      if (!hub.unlocked) void hub.unlock();
+    };
+    document.addEventListener("click", onTap, { capture: true });
+    document.addEventListener("touchend", onTap, { capture: true });
+    return () => {
+      document.removeEventListener("click", onTap, { capture: true });
+      document.removeEventListener("touchend", onTap, { capture: true });
+    };
+  }, [hub]);
+
   const tapTile = useCallback(
     (id: string) => {
       ensureUnlocked();
