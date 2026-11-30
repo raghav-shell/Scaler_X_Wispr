@@ -42,7 +42,7 @@ NOW = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
 def make_app(settings: Settings, stt=None, tts=None, knowledge=None) -> FastAPI:
     app = FastAPI()
     app.state.settings = settings
-    app.state.store = make_store(24, None)
+    app.state.store = make_store(24, None, clock=lambda: NOW)   # fixed clock: sessions stamped NOW never expire mid-test
     app.state.breakers = BreakerRegistry()
     app.state.knowledge = knowledge
     if stt is not None:
