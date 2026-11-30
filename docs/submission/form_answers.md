@@ -65,12 +65,12 @@ If any provider gets costly or stops, the app falls back to the keyless path for
 
 ## Testing / evidence `[[CHECK whether the form asks for this]]`
 
-- **Real users:** `[[TESTING: n testers; x of n finished unaided; median time to slip m:ss; expert agreed with y of z slips]]`. This is small-n and labelled as demonstrated only for what we measured. If no tests happen, write: "Not yet tested with real users; testing with CSC helpers is the first step of the pilot."
+- **Real users:** Not yet tested with real users; testing with CSC helpers is the first step of the pilot.
 - **Automated, on scripted conversations written by the team, no keys (30 Nov 2026):**
   - scenario suite 79 of 79;
   - cause accuracy 77 of 77;
   - golden flows 21 of 21 by voice, tiles only and simulated mishearing;
-  - 1,056 backend tests, all passing (30 Nov);
+  - 1,070 backend tests, all passing (30 Nov);
   - 34 of 34 browser tests at phone size, including Kannada and spoken controls.
 
 ## Team

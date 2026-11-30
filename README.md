@@ -171,7 +171,7 @@ Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag
 
 | Check | Result |
 |---|---|
-| `pytest` | **1,056 passed, 0 failed** (30 Nov, commit `c61421c`, macOS + GitHub Actions CI) |
+| `pytest` | **1,070 passed, 0 failed** (30 Nov, commit `9be061a`, macOS + GitHub Actions CI) |
 | Scenario suite: scenarios passing every check | **79/79** |
 | Cause accuracy, all scenarios with an expected cause | **77/77** |
 | Cause accuracy, golden flows G1–G7 by voice, by tiles only, and with simulated mishearing | **21/21** |
@@ -179,7 +179,7 @@ Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag
 | `validate_data.py` | 17 cause entries (16 + fallback), 21 sources, 7 helplines, 1 form, 1 outage, 195 prompts: **0 errors** (3 warnings: two sources have no public URL) |
 | Playwright e2e (Chromium, mobile 360×800) | **34/34 passed** (specs 01–11, 30 Nov, against the keyless Docker container): home, demo G1, tap-only G3, mic denied → tiles, network drop, refresh/resume, controls, spoken "dobara", sensitive-number redaction, "thinking" line |
 | `scripts/preflight.sh` (fresh-clone gate) | **PASS** (30 Nov, commit `c61421c`): fresh clone, no `.env`, app on :3000, Playwright smoke, secret scan, `.env.example`, 18,668 lines of own code |
-| Real-user tests | `[[TESTING: n testers, unaided completion, median time to slip, expert agreement — see docs/submission/testing_results.md]]`. If no tests happen, write: "Not yet tested with real users." |
+| Real-user tests | Not yet tested with real users. Testing with CSC helpers and pensioners is the first step of the pilot (protocol in docs/submission/testing_results.md). |
 
 "Simulated mishearing" means scripted noisy transcripts (for example *"meri budapa pinshan tin mahine se nahi ai"*). It is not a measure of speech-recognition accuracy on real audio.
 

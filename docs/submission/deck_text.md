@@ -153,19 +153,13 @@ The cost estimates are our arithmetic from the vendors' published prices, for a 
 
 ## Slide 11: Evidence we tested it (DEMONSTRATED, small n)
 
-**Real users** (filled from our user tests and the app's anonymous stats page):
-- `[[TESTING: n testers]]` people tested it; `[[TESTING: x of n]]` finished unaided.
-- Median time from first word to slip: `[[TESTING: median time to slip, from /api/stats by tester tag]]`.
-- `[[TESTING: y of z]]` testers' first office was correct.
-- A bank, BC or CSC person read `[[TESTING: z]]` slips and agreed with `[[TESTING: y]]` of them. On the bank form they said: `[[TESTING: expert verdict on the consent form]]`.
-- Quotes (anonymised, real, with consent): `[[TESTING: 2–3 verbatim quotes, or delete this line]]`.
-- *If no tests:* replace the five lines above with: "We have not yet tested with real users. Testing with CSC helpers and pensioners is the first step of the pilot, and we will report the numbers above from the app's stats page."
+**Real users:** we have not yet tested with real users. Testing with CSC helpers and pensioners is the first step of the pilot, and we will report time to slip, unaided completion and expert agreement from the app's stats page.
 
 **Our scenario suite** (scripted conversations written by our team, run through the real rule engine with no keys, 30 November 2026):
 - 79 of 79 scenarios pass every check. Cause accuracy is 77 of 77.
 - The seven golden flows pass 21 of 21 times: by voice, by tiles only, and with simulated mishearing (scripted noisy transcripts).
 - The golden flows reach a decision in 3.4 user turns on average and the slip in 4.4. The longest, tap-only G1, takes 6 turns to the decision and 7 to the slip.
-- All 1,056 automated backend tests pass, and 34 of 34 browser tests pass at phone size.
+- All 1,070 automated backend tests pass, and 34 of 34 browser tests pass at phone size.
 - The browser tests cover microphone denied, network drop, page refresh, spoken controls and sensitive-number redaction.
 
 The scenario numbers show the rules behave as designed on cases we wrote. They are not a measure of real-world accuracy.

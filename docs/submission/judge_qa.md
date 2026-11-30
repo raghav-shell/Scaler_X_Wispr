@@ -8,8 +8,7 @@
 # Judge Q&A: the 15 hardest questions
 
 **1. How accurate is it, really?**
-On 79 scripted conversations written by our team (77 with an expected cause), the rules pick the expected cause every time. That shows the rules behave as designed, not real-world accuracy. Real-world accuracy comes from the expert check, `[[TESTING: y of z slips judged correct by a bank/BC/CSC expert]]`, and then from the pilot, where the KPI is whether the office on the slip is the one that fixed it.
-*If no expert check happened, say instead:* "We haven't had an expert check yet. That is the first thing the pilot measures."
+On 79 scripted conversations written by our team (77 with an expected cause), the rules pick the expected cause every time. That shows the rules behave as designed, not real-world accuracy. Real-world accuracy is not measured yet: we haven't had an expert check, and that is the first thing the pilot measures, with the KPI being whether the office on the slip is the one that fixed it.
 
 **2. What happens when it's wrong?**
 It is designed to fail safe. It confirms the story, reads back any fact below 0.8 confidence, and labels unverified rules "please confirm at the counter". When the facts don't point to one cause, it says "I'm not sure", lists the questions to ask at the counter, and adds a complaint draft.
@@ -50,9 +49,7 @@ Not as a statewide outage, and our data says so. OrissaPOST reported on 10 Novem
 They are real, reported failure modes, such as failed fingerprints and people wrongly marked dead in Rajasthan (ThePrint), and the alternative is silence. Each one is labelled "please confirm at the counter" and never presented as certain. Our verification log records what each source does and doesn't confirm, and the remaining checks need a bank officer and two helpline calls.
 
 **14. Has any real user actually used it?**
-`[[TESTING: We tested with n people; x of n finished unaided; median time to slip m:ss; a bank/BC/CSC person agreed with y of z slips.]]` It is small-n, and we claim only what we measured.
-*If no user tests happened, say instead:* "Not yet. So far we have 79 scripted scenarios and 34 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot."
+Not yet. So far we have 79 scripted scenarios and 34 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot.
 
 **15. Will a bank clerk actually accept your slip and form?**
-We don't claim they must. The slip is guidance in the precise English a clerk uses, and the consent form follows a published bank form's layout. It says on its face that if the branch prefers its own form, the person should fill that one with the same information. `[[TESTING: expert verdict on the form]]`
-*If no expert has seen it, say instead:* "No branch has reviewed it yet, so it's marked unverified in our data."
+We don't claim they must. The slip is guidance in the precise English a clerk uses, and the consent form follows a published bank form's layout. It says on its face that if the branch prefers its own form, the person should fill that one with the same information. No branch has reviewed it yet, so it's marked unverified in our data.

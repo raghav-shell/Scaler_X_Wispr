@@ -24,7 +24,7 @@ During the audit other agents were editing the working tree (Kannada F19, slip, 
 The HANDOFF.md §5 work (W1–W13) has landed on `main`. The rows in §1–§3 below have been updated to match; §4 is kept as the original gap list for the record (items 2, 3, 4, 6, 7, 8, 12 and 13 are now closed).
 
 Checks on `c61421c` (no `.env`, no keys):
-- `pytest`: **1,056 passed**, 0 failed (also green in GitHub Actions CI).
+- `pytest`: **1,070 passed**, 0 failed (also green in GitHub Actions CI).
 - `run_scenarios.py`: 79/79 scenarios, cause accuracy 77/77, golden 21/21.
 - `validate_data.py`: 0 errors, 3 known warnings. `gen_api_types.sh --check`: in sync. `tsc` + `npm run build`: pass.
 - Playwright e2e against the keyless Docker container: **34/34** (specs 01–11).

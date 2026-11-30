@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haq Saathi — Round 2 deck</title>
+<style>
+@font-face { font-family: "NS"; src: url("../../../frontend/public/fonts/NotoSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "NS"; src: url("../../../frontend/public/fonts/NotoSans-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "ND"; src: url("../../../frontend/public/fonts/NotoSansDevanagari-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "ND"; src: url("../../../frontend/public/fonts/NotoSansDevanagari-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "NK"; src: url("../../../frontend/public/fonts/NotoSansKannada-Bold.ttf"); font-weight: 700; }
+:root {
+  --bg: #F1ECEA; --ink: #1F2430; --muted: #938B90; --sub: #5B5A62; --violet: #6C4CF1; --violet2: #8F78FF;
+  --lilac: #B0AEC6; --peach: #DDAD95; --sand: #EBC9AE; --ice: #BAD9E6; --night: #0C0B12; --warn: #B4532A;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #777; }
+body { font-family: "NS", "ND", "NK", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.s { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--bg); page-break-after: always; padding: 56px 64px 48px; display: flex; flex-direction: column; }
+.s:last-child { page-break-after: auto; }
+.light { background:
+  radial-gradient(60% 50% at 100% 0%, rgba(176,174,198,.45), transparent 70%),
+  radial-gradient(50% 45% at 0% 100%, rgba(239,206,190,.55), transparent 70%), var(--bg); }
+.dark { background: var(--night); color: #fff; }
+.dusk { background: linear-gradient(160deg, #2a1a6e 0%, #120d2b 55%, #0c0b12 100%); color: #fff; }
+.glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(143,120,255,.55), rgba(108,76,241,.15) 60%, transparent); pointer-events: none; }
+.kick { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); display: flex; gap: 12px; align-items: center; }
+.dark .kick, .dusk .kick { color: var(--violet2); }
+.num { color: var(--muted); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 4px 10px; border-radius: 999px; }
+.tag.pot { background: #E5DEF9; color: #4A33B8; } .tag.exp { background: #F6E2D8; color: #8A4B2C; } .tag.dem { background: #D9EEE2; color: #1F6B45; }
+h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.035em; font-weight: 700; }
+h2 { font-size: 40px; line-height: 1.08; letter-spacing: -.03em; font-weight: 700; margin-top: 14px; }
+h2 .m, h1 .m { color: var(--muted); }
+.dark h2 .m, .dusk h2 .m, .dusk h1 .m { color: #8D86A8; }
+.lead { font-size: 18px; line-height: 1.45; color: var(--sub); margin-top: 12px; max-width: 900px; }
+.dark .lead, .dusk .lead { color: rgba(255,255,255,.72); }
+p, li { font-size: 15px; line-height: 1.45; }
+.card { background: #fff; border-radius: 22px; padding: 20px 22px; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 14px 34px -18px rgba(31,36,48,.28); }
+.glass { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 20px 22px; }
+.grid { display: grid; gap: 16px; }
+.foot { position: absolute; left: 64px; right: 64px; bottom: 20px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.dark .foot, .dusk .foot { color: rgba(255,255,255,.38); }
+.phone { width: 230px; border-radius: 34px; padding: 8px; background: #11131a; box-shadow: 0 30px 60px -24px rgba(31,36,48,.55); }
+.phone img { width: 100%; display: block; border-radius: 27px; }
+.big { font-size: 46px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.src { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.dark .src, .dusk .src { color: rgba(255,255,255,.45); }
+.hi { font-family: "ND", "NS", sans-serif; }
+.ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 16px; }
+ul.b { list-style: none; } ul.b li { padding-left: 18px; position: relative; margin-top: 7px; }
+ul.b li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--violet); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 12px 8px; }
+td { font-size: 13.5px; line-height: 1.4; padding: 10px 12px; vertical-align: top; background: #fff; border-top: 1px solid #EEE8E5; }
+tr:first-child td { border-top: none; }
+td:first-child { font-weight: 700; }
+.tbl { border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px -20px rgba(31,36,48,.3); }
+.mark { background: linear-gradient(transparent 58%, rgba(143,120,255,.28) 58%); }
+.pill { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; }
+.z > * { zoom: var(--z); }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="s dusk">
+  <div class="glow" style="width:900px;height:700px;right:-200px;top:-180px"></div>
+  <div class="glow" style="width:600px;height:500px;left:-260px;bottom:-260px;opacity:.6"></div>
+  <div class="logo" style="position:relative">
+    <svg width="34" height="34" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff"/><g stroke="#0c0b12" stroke-width="3.6" stroke-linecap="round"><path d="M14 21v6"/><path d="M20 16v16"/><path d="M26 12.5v23"/><path d="M32 18v12"/></g><circle cx="38.5" cy="9.5" r="5" fill="#8f78ff" stroke="#0c0b12" stroke-width="2.5"/></svg>
+    Haq Saathi <span class="hi" style="opacity:.6;font-weight:400">· हक़ साथी</span>
+  </div>
+  <div style="display:flex;gap:56px;align-items:center;flex:1;position:relative">
+    <div style="flex:1">
+      <div class="kick">Scaler × Wispr Flow · Build for Bharat · Round 2</div>
+      <h1 style="margin-top:18px;font-size:60px">Find out why your government money stopped, <span class="m">and exactly what to say at the counter.</span></h1>
+      <p class="lead" style="font-size:20px;margin-top:20px">By voice, in Hindi. The person tells their story; at most three short questions; sourced rules find the cause; a bilingual slip tells the clerk what to do.</p>
+      <p style="margin-top:28px;font-size:26px;font-weight:700;letter-spacing:-.02em">“Spoken in your language, <span style="color:var(--violet2)">printed in theirs.</span>”</p>
+      <p style="margin-top:26px;font-size:14px;color:rgba(255,255,255,.6)">Team RE:SET — Kanishka Mangal · Sarvagya Sharma · Raghav Sharma &nbsp;·&nbsp; Theme: Public infrastructure and civic services</p>
+    </div>
+    <div style="position:relative;width:300px;height:560px">
+      <div class="phone" style="position:absolute;right:70px;top:30px;transform:rotate(-5deg);width:220px;opacity:.9"><img src="img/m_tell.png"></div>
+      <div class="phone" style="position:absolute;right:0;top:0;transform:rotate(4deg);width:236px"><img src="img/m_home.png"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · STORY -->
+<section class="s light">
+  <div class="kick"><span class="num">01</span> The problem in one story</div>
+  <div style="display:flex;gap:48px;margin-top:10px;flex:1">
+    <div style="flex:1.25">
+      <h2>Kamla Devi, 68, has made three trips. <span class="m">Nobody has told her which office can fix it.</span></h2>
+      <p class="lead">Her old-age pension stopped three months ago. Bank, then the e-Mitra kiosk, then the bank again. At the kiosk her fingerprint would not scan. The only message she got was an English SMS she cannot read.</p>
+      <div class="card" style="margin-top:26px;border-left:6px solid var(--violet)">
+        <p style="font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.01em">Her problem is not that she is ineligible. Her problem is that the fix sits at a different office from the one she keeps visiting — and nobody tells her which one.</p>
+      </div>
+      <p class="src" style="margin-top:14px">A composite persona built from the reports cited on the next slide, not a real person.</p>
+    </div>
+    <div style="width:420px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div class="card" style="background:#1F2430;color:#fff">
+        <p style="font-size:11px;letter-spacing:.12em;opacity:.5;font-weight:700">SMS · 09:12</p>
+        <p style="font-family:monospace;font-size:16px;margin-top:8px">Payment status: <b>UID is Disable for DBT</b>. Contact your bank.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="card" style="padding:14px;text-align:center"><div class="big" style="font-size:28px">1</div><p style="font-size:13px;margin-top:6px">Bank<br><span style="color:var(--muted)">“Go to e-Mitra”</span></p></div>
+        <div class="card" style="padding:14px;text-align:center"><div class="big" style="font-size:28px">2</div><p style="font-size:13px;margin-top:6px">e-Mitra<br><span style="color:var(--muted)">thumb won’t scan</span></p></div>
+        <div class="card" style="padding:14px;text-align:center"><div class="big" style="font-size:28px">3</div><p style="font-size:13px;margin-top:6px">Bank again<br><span style="color:var(--muted)">still no answer</span></p></div>
+      </div>
+      <div class="card" style="padding:16px 18px;background:linear-gradient(135deg,#8F78FF,#6C4CF1);color:#fff">
+        <p style="font-size:15px;font-weight:700">With Haq Saathi: one conversation, one slip, one trip to the right counter.</p>
+        <p style="font-size:12px;opacity:.8;margin-top:4px">What we expect — untested until the pilot (slide 13).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SCALE -->
+<section class="s light">
+  <div class="kick"><span class="num">02</span> The problem at scale <span class="tag pot">POTENTIAL</span></div>
+  <h2>Crores of people, one invisible failure: <span class="m">the payment stops and nobody says why.</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:24px;gap:14px">
+    <div class="card"><div class="big" style="color:var(--violet)">3.09 cr</div><p style="margin-top:8px">people receive NSAP pensions — 2.21 crore of them old-age.</p><p class="src">PIB backgrounder, Nov 2025</p></div>
+    <div class="card"><div class="big">55%</div><p style="margin-top:8px">of PM-KISAN farmers didn’t know why a payment was missed; <b>89%</b> didn’t know the grievance number; 34% had missed one.</p><p class="src">MicroSave, n = 13,166 farmers, 20 states (~2022); 55% denominator not stated</p></div>
+    <div class="card"><div class="big">30,18,361</div><p style="margin-top:8px">PM-KISAN farmers had Aadhaar not seeded to their bank account.</p><p class="src">Lok Sabha reply via Global Agriculture, as of 6 Feb 2026</p></div>
+    <div class="card"><div class="big">13.54 lakh</div><p style="margin-top:8px">of 90.98 lakh Rajasthan pensions cancelled amid eKYC failures — wrongly marked dead, failed fingerprints, mismatched names.</p><p class="src">ThePrint, 8 Nov 2024</p></div>
+    <div class="card"><div class="big">69.11%</div><p style="margin-top:8px">success rate of pensioner face authentication in Rajasthan, Jan–Apr 2025.</p><p class="src">The Wire, 6 Jan 2026 (cited as reported; our re-check could not load the body)</p></div>
+    <div class="card"><div class="big">~3 cr</div><p style="margin-top:8px">LPG consumers not yet biometrically authenticated when it became mandatory for subsidised refills (1 Oct 2026).</p><p class="src">ThePrint/PTI, 19 Sep 2026: 27.43 cr done (89.9%); remainder is our arithmetic</p></div>
+    <div class="card"><div class="big">~28%</div><p style="margin-top:8px">of serviceable calls to the national elder helpline 14567 were about pensions — 22,430 of 79,051.</p><p class="src">PTI via Telangana Today, up to ~May 2022</p></div>
+    <div class="card" style="background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center"><p style="font-size:18px;font-weight:700;line-height:1.35">These numbers size the problem. They are not users we have.</p></div>
+  </div>
+</section>
+
+<!-- 4 · WHY IT HAPPENS -->
+<section class="s light">
+  <div class="kick"><span class="num">03</span> Why it happens</div>
+  <h2>The status is cryptic, <span class="m">and the fix is always at a different office.</span></h2>
+  <div style="display:flex;gap:28px;margin-top:24px;flex:1">
+    <div style="flex:1" class="grid">
+      <div class="card"><p style="font-weight:700;font-size:17px">English status, behind OTP-gated portals</p><p style="margin-top:6px;color:var(--sub)">“UID is Disable for DBT” or “Aadhaar Number is not seeded in NPCI” means nothing to an elderly pensioner.</p></div>
+      <div class="card"><p style="font-weight:700;font-size:17px">Nobody tells the citizen which office, or what to say</p><p style="margin-top:6px;color:var(--sub)">Even bankers confuse Aadhaar “seeding” with NPCI “mapping”, and customers can’t find out which account their Aadhaar is mapped to (Ideas for India, 2019).</p></div>
+      <div class="card" style="background:var(--ink);color:#fff"><p style="font-weight:700;font-size:17px">The result</p><p style="margin-top:6px;opacity:.8">Repeated wasted trips, lost wages — and people who simply give up.</p></div>
+    </div>
+    <div style="width:560px">
+      <p style="font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Each rejection reason belongs to a different office</p>
+      <div class="tbl"><table>
+        <tr><td style="width:46%;font-family:monospace;font-weight:400">“not seeded in NPCI”</td><td>Beneficiary’s <b>bank branch</b>: seed Aadhaar and update the NPCI mapper</td></tr>
+        <tr><td style="font-family:monospace;font-weight:400">“account closed” / “invalid IFSC”</td><td>The <b>scheme department</b> needs a valid account</td></tr>
+        <tr><td style="font-family:monospace;font-weight:400">pending KYC</td><td>The <b>bank branch</b></td></tr>
+      </table></div>
+      <p class="src">Government’s own PFMS Validation / Payment Rejection Remedies (Controller General of Accounts)</p>
+      <div class="card" style="margin-top:18px;background:linear-gradient(135deg,#EFCEBE,#DDAD95)"><p style="font-size:17px;font-weight:700;line-height:1.35">Every department builds a bot for its own system. Nobody owns the question: <i>“which other office, and what do I say there?”</i> That is the gap we fill.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHY VOICE -->
+<section class="s dark">
+  <div class="glow" style="width:800px;height:600px;left:240px;top:120px;opacity:.5"></div>
+  <div class="kick" style="position:relative"><span class="num" style="color:rgba(255,255,255,.4)">04</span> Why voice</div>
+  <h2 style="position:relative">Every one of them can tell their story. <span class="m">Not one of them can fill the portal.</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:26px;position:relative;gap:14px">
+    <div class="glass"><p style="font-weight:700;font-size:17px">The users are elderly and often cannot read</p><p style="margin-top:6px;opacity:.72">They can’t type an Aadhaar number into a portal or understand “DBT failure”.</p></div>
+    <div class="glass"><p style="font-weight:700;font-size:17px">The input is a story, not a form</p><p style="margin-top:6px;opacity:.72"><span class="hi">“Meri budhapa pension teen mahine se nahi aayi”</span> takes five seconds to say. Turning it into the right portal, menu and status code is impossible for this user.</p></div>
+    <div class="glass"><p style="font-weight:700;font-size:17px">Questions work better spoken</p><p style="margin-top:6px;opacity:.72">One short spoken question at a time — “Has everyone in the village stopped getting it too?” — and every answer can also be a tap on a picture tile.</p></div>
+    <div class="glass"><p style="font-weight:700;font-size:17px">The output is paper for the clerk</p><p style="margin-top:6px;opacity:.72">She speaks Hindi; the clerk needs precise English banking terms. The slip carries both.</p></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:22px;position:relative;align-items:stretch">
+    <div class="glass" style="flex:1;background:rgba(143,120,255,.16)"><p style="font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:700">SHE SAYS</p><p class="hi" style="font-size:22px;font-weight:700;margin-top:6px">“मेरी बुढ़ापा पेंशन तीन महीने से नहीं आई”</p></div>
+    <div style="display:flex;align-items:center;font-size:26px;color:var(--violet2)">→</div>
+    <div class="glass" style="flex:1.2;background:#fff;color:var(--ink)"><p style="font-size:11px;letter-spacing:.12em;opacity:.5;font-weight:700">THE CLERK READS</p><p style="font-size:17px;font-weight:700;margin-top:6px">“Please seed my Aadhaar and enable it for DBT on the NPCI mapper.”</p></div>
+  </div>
+</section>
+
+<!-- 6 · SOLUTION FLOW -->
+<section class="s light" style="padding-bottom:30px">
+  <div class="kick"><span class="num">05</span> The solution, step by step</div>
+  <h2>From a spoken story to the right counter <span class="m">in about six turns.</span></h2>
+  <div style="display:flex;gap:14px;margin-top:20px;align-items:flex-start">
+    <div style="flex:1"><div class="phone" style="width:100%;border-radius:24px;padding:5px"><img src="img/m_tell.png" style="border-radius:20px"></div><p style="margin-top:10px;font-weight:700;font-size:15px">1 · Speak</p><p style="font-size:12.5px;color:var(--sub)">The person, or a helper, tells it in Hindi or Hinglish. Typing and tiles also work.</p></div>
+    <div style="flex:1"><div class="phone" style="width:100%;border-radius:24px;padding:5px"><img src="img/m_confirm.png" style="border-radius:20px"></div><p style="margin-top:10px;font-weight:700;font-size:15px">2 · Confirm</p><p style="font-size:12.5px;color:var(--sub)">Reads back what it understood; any fact under 80% confidence is read back.</p></div>
+    <div style="flex:1"><div class="phone" style="width:100%;border-radius:24px;padding:5px"><img src="img/m_question.png" style="border-radius:20px"></div><p style="margin-top:10px;font-weight:700;font-size:15px">3 · ≤ 3 questions</p><p style="font-size:12.5px;color:var(--sub)">Each chosen to rule out the most causes. Voice or tap.</p></div>
+    <div style="flex:1"><div class="phone" style="width:100%;border-radius:24px;padding:5px"><img src="img/m_explanation.png" style="border-radius:20px"></div><p style="margin-top:10px;font-weight:700;font-size:15px">4–5 · Cause, spoken</p><p style="font-size:12.5px;color:var(--sub)">Rules pick from 16 sourced causes — or say honestly “I’m not sure; show this at the CSC or bank”.</p></div>
+    <div style="flex:1"><div class="phone" style="width:100%;border-radius:24px;padding:5px"><img src="img/m_slip.png" style="border-radius:20px"></div><p style="margin-top:10px;font-weight:700;font-size:15px">6 · Action Slip</p><p style="font-size:12.5px;color:var(--sub)">Office, exact sentence, documents, helpline, reference ID + QR. Complaint draft for state-side cases.</p></div>
+  </div>
+</section>
+
+<!-- 7 · THREE FEATURES AT THE COUNTER -->
+<section class="s light">
+  <div class="kick"><span class="num">05</span> Three features that matter at the counter</div>
+  <h2>We don’t stop at the answer. <span class="m">We get her through the counter.</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:24px;gap:16px">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="ico" style="background:#E5DEF9;color:var(--violet)">🔊</div><p style="font-weight:700;font-size:19px;letter-spacing:-.01em">Practice what to say</p><p style="color:var(--sub)">The app speaks the counter sentence slowly, phrase by phrase, so the person can rehearse it before facing the clerk.</p></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="ico" style="background:#F6E2D8;color:#8A4B2C">✍</div><p style="font-weight:700;font-size:19px;letter-spacing:-.01em">The form the bank actually processes</p><p style="color:var(--sub)">For Aadhaar-seeding problems it prints an Aadhaar seeding consent form in NPCI’s format, pre-filled <b>except the Aadhaar and account numbers</b>, which the person writes by hand. Matches the PFMS remedy (ask the branch to seed and update the NPCI mapper); layout matches a published bank form (IndusInd, opened 29 Nov).</p></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="ico" style="background:#D7EBF3">⛔</div><p style="font-weight:700;font-size:19px;letter-spacing:-.01em">“Don’t travel” when it isn’t your fault</p><p style="color:var(--sub)">If the whole village is affected, or a known state payment outage matches, the app says not to go to the bank and drafts a complaint instead. Example: Odisha’s Apr–Jun 2026 NSAP disruption (101Reporters, 9 Sep 2026; now marked resolved per OrissaPOST, 10 Nov).</p></div>
+  </div>
+  <div class="card" style="margin-top:16px;display:flex;gap:18px;align-items:center;background:var(--ink);color:#fff">
+    <div class="ico" style="background:rgba(255,255,255,.12);color:#fff">🤝</div>
+    <p style="font-size:16px"><b>Helper mode</b> lets a relative, CSC operator or bank agent run it for someone else — and type or read out a status message to decode it.</p>
+  </div>
+</section>
+
+<!-- 8 · UNDER THE HOOD -->
+<section class="s light">
+  <div class="kick"><span class="num">06</span> What’s under the hood</div>
+  <h2>The AI listens and reads. <span class="m">Deterministic, sourced rules decide.</span></h2>
+  <div style="display:flex;gap:12px;margin-top:24px;align-items:stretch">
+    <div class="card" style="flex:1;text-align:center"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em">INPUT</p><p style="font-weight:700;font-size:17px;margin-top:6px">Voice · tiles · typing</p><p style="font-size:12.5px;color:var(--sub);margin-top:4px">Browser speech (free) or Sarvam</p></div>
+    <div style="display:flex;align-items:center;color:var(--violet);font-size:22px">→</div>
+    <div class="card" style="flex:1;text-align:center"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em">REDACT</p><p style="font-weight:700;font-size:17px;margin-top:6px">Aadhaar / account / OTP removed</p><p style="font-size:12.5px;color:var(--sub);margin-top:4px">Before any log, store or model</p></div>
+    <div style="display:flex;align-items:center;color:var(--violet);font-size:22px">→</div>
+    <div class="card" style="flex:1;text-align:center"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em">EXTRACT ONLY</p><p style="font-weight:700;font-size:17px;margin-top:6px">Scheme · symptom · since when</p><p style="font-size:12.5px;color:var(--sub);margin-top:4px">Keyword extractor; LLM optional</p></div>
+    <div style="display:flex;align-items:center;color:var(--violet);font-size:22px">→</div>
+    <div class="card" style="flex:1.1;text-align:center;background:linear-gradient(135deg,#8F78FF,#6C4CF1);color:#fff"><p style="font-size:11px;font-weight:700;opacity:.7;letter-spacing:.1em">DECIDE</p><p style="font-weight:700;font-size:17px;margin-top:6px">Rule engine · 16 sourced causes</p><p style="font-size:12.5px;opacity:.85;margin-top:4px">+ honest fallback · same input → same output</p></div>
+    <div style="display:flex;align-items:center;color:var(--violet);font-size:22px">→</div>
+    <div class="card" style="flex:1;text-align:center;background:var(--ink);color:#fff"><p style="font-size:11px;font-weight:700;opacity:.6;letter-spacing:.1em">OUTPUT</p><p style="font-weight:700;font-size:17px;margin-top:6px">Spoken answer + slip</p><p style="font-size:12.5px;opacity:.75;margin-top:4px">Hindi + English · PDF · form</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px;gap:14px">
+    <div class="card"><ul class="b" style="margin-top:-6px">
+      <li>The LLM never invents a cause, office, document or sentence. Why: ARMMAN’s FormBharo preprint (arXiv, Aug 2026) reports real ASR errors cut LLM form-filling accuracy by up to ~41 points.</li>
+      <li><b>Every rule carries its source and a last-verified date.</b> 8 of 16 causes are verified (a cited source was opened and supports the office and the ask); the other 8 show “please confirm at the counter”.</li>
+      <li>A <b>“Why this answer?”</b> panel shows facts used, the rule matched (with its source) and causes ruled out.</li>
+    </ul></div>
+    <div class="card"><ul class="b" style="margin-top:-6px">
+      <li><b>Works with zero API keys.</b> Chrome’s own Hindi speech + a keyword extractor; Sarvam and Gemini are optional upgrades. <code>docker compose up</code> runs the whole product.</li>
+      <li><b>Never a dead end.</b> Every step works by voice or picture tiles; spoken “dobara”, “wapas”, “shuru se” repeat, go back or restart.</li>
+      <li><b>Privacy by design:</b> full numbers redacted on the server; no audio stored; slips saved only on the person’s own phone.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 9 · WHO IT'S FOR -->
+<section class="s light z" style="--z:1.17;">
+  <div class="kick"><span class="num">07</span> Who it’s for, and how many <span class="tag pot">POTENTIAL</span></div>
+  <h2>One engine, <span class="m">every household whose DBT payment broke.</span></h2>
+  <div class="grid" style="grid-template-columns:1.1fr 1fr 1fr;margin-top:24px;gap:16px">
+    <div class="card" style="background:var(--ink);color:#fff"><p style="font-size:11px;font-weight:700;opacity:.6;letter-spacing:.1em">PRIMARY USERS</p><div class="big" style="margin-top:12px;color:var(--violet2)">3.09 crore</div><p style="margin-top:10px;opacity:.85">NSAP pensioners (PIB, Nov 2025), plus beneficiaries of state pension schemes — not counted here.</p></div>
+    <div class="card"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em">ALSO SERVED BY THE SAME ENGINE</p><ul class="b" style="margin-top:6px">
+      <li>PM-KISAN farmers with payment problems — e.g. the 30.18 lakh with unseeded Aadhaar</li>
+      <li>~3 crore LPG consumers not yet authenticated in Sep 2026 (our arithmetic)</li>
+      <li>Scholarship students whose accounts are Aadhaar-linked but not DBT-seeded</li></ul></div>
+    <div class="card"><p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em">CHANNEL USERS</p><ul class="b" style="margin-top:6px">
+      <li>5 lakh+ Common Service Centres onboarded for PM-KISAN (PIB, Nov 2025)</li>
+      <li>Bank business-correspondent agents</li>
+      <li>NGO field workers — who get a structured case instead of a confused story</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px;display:flex;gap:16px;align-items:center"><span class="tag exp">EXPECTED</span><p style="font-size:16px"><b>Serviceable first market:</b> one district’s pensioners and LPG households, reached through that district’s CSCs and bank BC points. We have no users yet beyond our test sessions.</p></div>
+</section>
+
+<!-- 10 · COMPETITION -->
+<section class="s light z" style="--z:1.1;padding-bottom:36px">
+  <div class="kick"><span class="num">08</span> Competitors, and why we’re different</div>
+  <h2 style="font-size:34px">Others tell you your status. <span class="m">We tell your bank what to do.</span></h2>
+  <div class="tbl" style="margin-top:16px"><table>
+    <tr><td style="width:19%">Kisan e-Mitra <span style="font-weight:400;color:var(--muted)">(govt, 2023)</span></td><td>PM-KISAN voice/text chatbot in 11 languages; gives a farmer their own status (~20,000 queries/day, PIB Jul 2025). PM-KISAN only — and it has per-farmer data we don’t, so <b>we complement it</b>. An Oct 2026 OAJMR study notes query counts measure activity, not verified outcomes — so we will measure trips to resolution.</td></tr>
+    <tr><td>QuickLink-DBT <span style="font-weight:400;color:var(--muted)">(SIH 2025 runner-up)</span></td><td>IVR/WhatsApp demo explaining Aadhaar-linked vs DBT-seeded, for scholarships; dummy DigiLocker login, not deployed. We diagnose across schemes, print the slip and bank form, and offer helper mode.</td></tr>
+    <tr><td>Jugalbandi · myScheme</td><td>Scheme information and eligibility discovery — not diagnosis of a payment that already stopped.</td></tr>
+    <tr><td>Samadhan Didi · Pension Sahayak · UP Kalyan Sathi</td><td>Files CPGRAMS grievances by voice but doesn’t diagnose (DARPG, May 2026) · NPS/APY only, not NSAP (PFRDA, Jun 2026) · human helpline, UP only.</td></tr>
+    <tr><td>HaqSetu · UIDAI + Sarvam agent</td><td>Text-only rejection-check prototype (Jun 2026) · guides one step, the Jeevan Pramaan life certificate, by phone (Mar 2026); no cross-scheme diagnosis.</td></tr>
+    <tr><td>PFMS / NPCI / PM-KISAN portals · Haqdarshak</td><td>English status flags behind OTPs, no remedy · agent-led scheme discovery and applications, not stuck payments.</td></tr>
+    <tr><td style="background:var(--ink);color:#fff">Haq Saathi</td><td style="background:var(--ink);color:#fff"><b>Voice-first diagnosis across pension, PM-KISAN, LPG and scholarship → the right office, the exact sentence, the bank form, or “don’t travel, escalate”.</b> Works with zero keys.</td></tr>
+  </table></div>
+</section>
+
+<!-- 11 · DEPENDENCIES & RISKS -->
+<section class="s light z" style="--z:1.16;padding-bottom:36px">
+  <div class="kick"><span class="num">09</span> What it depends on, and the risks</div>
+  <h2 style="font-size:34px">Every paid piece has a free fallback. <span class="m">The rules never change.</span></h2>
+  <div class="tbl" style="margin-top:16px"><table>
+    <tr><th style="background:var(--bg)">Dependency</th><th style="background:var(--bg)">Cost</th><th style="background:var(--bg)">If it gets costly or stops</th></tr>
+    <tr><td>Browser speech (Chrome Web Speech, speechSynthesis)</td><td>Free</td><td>Picture tiles always work; Sarvam path where a key is set</td></tr>
+    <tr><td>Sarvam: STT ₹0.49/min, TTS ₹2 per 1,000 chars, LLM ₹10/₹25 per M in/out tokens <span style="font-weight:400;color:var(--muted)">(pricing page, 28 Nov 2026)</span></td><td><span class="tag exp">EXPECTED</span><br>≈ ₹4.1 per conversation if all-Sarvam; ≈ ₹4,093 per 1,000</td><td>Fall back to browser speech and the keyword extractor</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite (optional backup extractor, helper photo OCR)</td><td><span class="tag exp">EXPECTED</span><br>Low per conversation; earlier $1.26/1,000 estimate was for 2.5 Flash-Lite — needs re-pricing</td><td>Keyword extractor; photo button hidden</td></tr>
+    <tr><td>Government rules and procedures</td><td>Free, but they change and vary by state</td><td>Sources and last-verified dates on every rule; operator corrections; “confirm at the counter”</td></tr>
+    <tr><td>No government API</td><td>None</td><td>Status-optional design: the spoken story alone gives a useful slip; partnerships later</td></tr>
+  </table></div>
+  <p style="margin-top:12px;font-size:13px;color:var(--sub)">Sarvam had a ~3-hour outage across all APIs on 26 Mar 2026 (isdown.app) — which is why the whole product runs with no keys at all. Costs are our arithmetic from published prices for a ~2-minute conversation, not measured bills.</p>
+</section>
+
+<!-- 12 · EVIDENCE -->
+<section class="s dusk z" style="--z:1.12;">
+  <div class="glow" style="width:900px;height:600px;left:180px;top:140px;opacity:.5"></div>
+  <div class="kick" style="position:relative"><span class="num" style="color:rgba(255,255,255,.4)">10</span> Evidence we tested it <span class="tag dem">DEMONSTRATED</span></div>
+  <h2 style="position:relative">The rules behave exactly as designed, <span class="m">on every case we wrote.</span></h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:26px;position:relative;gap:14px">
+    <div class="glass"><div class="big">79/79</div><p style="margin-top:8px;opacity:.75">scripted scenarios pass every check; cause accuracy 77 of 77</p></div>
+    <div class="glass"><div class="big">21/21</div><p style="margin-top:8px;opacity:.75">golden-flow runs: by voice, tiles only, and simulated mishearing</p></div>
+    <div class="glass"><div class="big">3.4 → 4.4</div><p style="margin-top:8px;opacity:.75">average user turns to a decision → to the slip (longest: tap-only G1, 6 → 7)</p></div>
+    <div class="glass"><div class="big">1,070 · 34</div><p style="margin-top:8px;opacity:.75">backend tests pass · browser tests pass at phone size (mic denied, network drop, refresh, redaction)</p></div>
+  </div>
+  <div class="glass" style="margin-top:18px;position:relative;background:rgba(255,255,255,.95);color:var(--ink)">
+    <p style="font-size:16px"><b>Real users: not yet tested.</b> Testing with CSC helpers and pensioners is the first step of the pilot; we will report time to slip, unaided completion and expert agreement from the app’s stats page.</p>
+  </div>
+  <p class="src" style="position:relative;margin-top:12px">Scenario suite = scripted conversations written by our team, run through the real rule engine with no keys, 30 Nov 2026. It shows the rules behave as designed on cases we wrote — not real-world accuracy.</p>
+</section>
+
+<!-- 13 · IMPACT -->
+<section class="s light z" style="--z:1.2;">
+  <div class="kick"><span class="num">11</span> Impact, and how we’ll measure it</div>
+  <h2>One trip to the right counter <span class="m">instead of several.</span></h2>
+  <p class="lead"><span class="tag exp">EXPECTED · UNTESTED</span>&nbsp; With the right documents and the right sentence. When the failure is on the state’s side, no wasted trip at all.</p>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:22px;gap:14px">
+    <div class="card"><div class="ico" style="background:#E5DEF9;color:var(--violet)">1</div><p style="font-weight:700;font-size:17px;margin-top:12px">Correct-next-step rate</p><p style="color:var(--sub);margin-top:4px">Does the office on the slip turn out to be the office that fixed it?</p></div>
+    <div class="card"><div class="ico" style="background:#E5DEF9;color:var(--violet)">2</div><p style="font-weight:700;font-size:17px;margin-top:12px">Trips to resolution</p><p style="color:var(--sub);margin-top:4px">How many visits until the payment is restored.</p></div>
+    <div class="card"><div class="ico" style="background:#E5DEF9;color:var(--violet)">3</div><p style="font-weight:700;font-size:17px;margin-top:12px">Time to slip</p><p style="color:var(--sub);margin-top:4px">From first word to a printed plan.</p></div>
+    <div class="card"><div class="ico" style="background:#E5DEF9;color:var(--violet)">4</div><p style="font-weight:700;font-size:17px;margin-top:12px">Clerk comprehension</p><p style="color:var(--sub);margin-top:4px">Did the clerk act on the slip without asking her to explain?</p></div>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:16px">
+    <div class="card" style="flex:1.3;background:var(--ink);color:#fff"><p style="font-weight:700;font-size:17px">Pilot design</p><p style="margin-top:6px;opacity:.8">One block, its CSCs and bank BC points, 60 days. Every slip carries a reference ID, so we follow up on whether the payment was restored and in how many trips.</p></div>
+    <div class="card" style="flex:1"><p style="font-weight:700;font-size:15px">Claims kept separate</p><p style="margin-top:6px;font-size:13.5px"><span class="tag pot">POTENTIAL</span> size of the problem · <span class="tag exp">EXPECTED</span> pilot targets · <span class="tag dem">DEMONSTRATED</span> only slide 10</p></div>
+  </div>
+</section>
+
+<!-- 14 · LAUNCH -->
+<section class="s light z" style="--z:1.18;padding-bottom:36px">
+  <div class="kick"><span class="num">12</span> Launch plan</div>
+  <h2>Helpers first. <span class="m">Then one district. Then the phone line.</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px">
+    <div class="card" style="border-top:5px solid var(--violet)"><p style="font-size:11px;font-weight:700;color:var(--violet);letter-spacing:.1em">STEP 1</p><p style="font-weight:700;font-size:16px;margin-top:4px">Helpers first</p><p style="font-size:13px;color:var(--sub);margin-top:4px">NSS volunteers, CSC VLEs, bank BC agents, NGO field workers (CSA Kisan Mitra, LibTech, MKSS, Haqdarshak agents). Helper mode is built for them.</p></div>
+    <div class="card" style="border-top:5px solid var(--lilac)"><p style="font-size:11px;font-weight:700;color:var(--violet);letter-spacing:.1em">STEP 2</p><p style="font-weight:700;font-size:16px;margin-top:4px">Channels</p><p style="font-size:13px;color:var(--sub);margin-top:4px">Slips shared on WhatsApp spread peer to peer; the elder helpline and panchayats refer callers.</p></div>
+    <div class="card" style="border-top:5px solid var(--peach)"><p style="font-size:11px;font-weight:700;color:var(--violet);letter-spacing:.1em">STEP 3</p><p style="font-weight:700;font-size:16px;margin-top:4px">Pilot</p><p style="font-size:13px;color:var(--sub);margin-top:4px">One district, measuring trips to resolution.</p></div>
+    <div class="card" style="border-top:5px solid var(--ink)"><p style="font-size:11px;font-weight:700;color:var(--violet);letter-spacing:.1em">STEP 4</p><p style="font-weight:700;font-size:16px;margin-top:4px">Scale</p><p style="font-size:13px;color:var(--sub);margin-top:4px">IVR / missed-call line for feature phones; state welfare departments (e.g. UP Kalyan Sathi 14568); PMAY-G, ration eKYC, migrant wage claims.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <p style="font-weight:700;font-size:17px">Business model <span class="tag exp" style="margin-left:6px">ASSUMPTIONS · UNTESTED</span></p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px">
+      <p style="font-size:13.5px"><b>Banks & BC networks</b> pay per resolved DBT case — every fixed seeding or KYC problem is a retained customer and fewer repeat counter visits.</p>
+      <p style="font-size:13.5px"><b>CSCs & assisted-access networks</b> pay a monthly helper-mode subscription; they can charge a per-case fee, as they already do for other services.</p>
+      <p style="font-size:13.5px"><b>State welfare departments</b> license anonymised, aggregated “where are payments failing, and why” data by block and cause. No personal data.</p>
+    </div>
+    <p style="margin-top:10px;font-weight:700;color:var(--violet)">The app stays free for the citizen, always.</p>
+  </div>
+</section>
+
+<!-- 15 · BUILT / NEXT / ASK -->
+<section class="s light z" style="--z:1.3;padding:40px 52px 30px">
+  <div class="kick"><span class="num">13</span> What’s built, what’s next, and our ask</div>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr 1fr;gap:14px;margin-top:14px;flex:1">
+    <div class="card" style="padding:16px 18px"><p style="font-size:11px;font-weight:700;color:#1F6B45;letter-spacing:.1em">BUILT AND WORKING TODAY, NO KEYS</p><ul class="b" style="margin-top:2px">
+      <li style="font-size:12.5px">Hindi/Hinglish voice conversation and the tap-only path</li>
+      <li style="font-size:12.5px">Rule engine: 16 sourced causes + fallback</li>
+      <li style="font-size:12.5px">Slip (PDF + image), bank consent form, complaint draft</li>
+      <li style="font-size:12.5px">Helper mode with status-text decoding, “Why this answer?”, saved slips, stats page, judge demo</li>
+      <li style="font-size:12.5px">534 studio-quality pre-recorded Hindi + Kannada clips</li>
+      <li style="font-size:12.5px">Practice what to say; language-switch offer; helper photo reading (Gemini key)</li>
+      <li style="font-size:12.5px"><b>Kannada end to end</b> (<span style="font-family:NK">ಕನ್ನಡ</span>): machine-written, labelled “not yet reviewed”</li></ul>
+      <p style="font-size:11.5px;color:var(--sub);margin-top:6px"><b>Partly built:</b> runtime sentences use the browser voice without a key; the app shell is cached but still needs the server.</p></div>
+    <div class="card" style="padding:16px 18px"><p style="font-size:11px;font-weight:700;color:var(--violet);letter-spacing:.1em">ROUND 3 ROADMAP (NOT BUILT)</p><ul class="b" style="margin-top:2px">
+      <li style="font-size:12.5px"><b>Phone channel:</b> call or missed call → callback; same engine</li>
+      <li style="font-size:12.5px">Slip + voice note on WhatsApp</li>
+      <li style="font-size:12.5px"><b>7-day follow-up call</b> (separate consent): was it fixed?</li>
+      <li style="font-size:12.5px">Offline speech; operator dashboard with outcomes</li>
+      <li style="font-size:12.5px">Kannada testing with users in Bengaluru</li>
+      <li style="font-size:12.5px">VB-G RAM G (ex-MGNREGA): LibTech reports a net drop of 67,58,121 workers (~2.5%), 29 Jun–14 Jul 2026; reasons not established</li></ul>
+      <p style="font-size:11.5px;color:var(--sub);margin-top:6px"><b>Changed since Round 1, on purpose:</b> wrong-office risk mattered more than four languages, auto-detect and offline — so Round 2 is pension-first with sourced rules, Hindi/Hinglish + Kannada and “don’t travel, escalate”.</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="background:linear-gradient(135deg,#8F78FF,#6C4CF1);color:#fff;padding:18px"><p style="font-size:11px;font-weight:700;opacity:.75;letter-spacing:.1em">OUR ASK</p><p style="font-size:18px;font-weight:700;margin-top:6px;line-height:1.3">Pilot partners: one bank or BC network, one CSC cluster, and one district administration willing to track outcomes with us.</p></div>
+      <div class="card" style="background:var(--ink);color:#fff;padding:16px 18px;flex:1"><p style="font-size:11px;font-weight:700;opacity:.6;letter-spacing:.1em">WHAT WE CAN’T DO, SAID PLAINLY</p><ul class="b" style="margin-top:2px">
+        <li style="font-size:12px">We can’t see government data or release money</li>
+        <li style="font-size:12px">Procedures vary by state; 8 of 16 causes say “confirm at the counter”</li>
+        <li style="font-size:12px">No real-user tests yet</li>
+        <li style="font-size:12px">A branch may ask for its own form</li>
+        <li style="font-size:12px">The business model is untested</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · CLOSE -->
+<section class="s dark" style="justify-content:center;align-items:center;text-align:center">
+  <div class="glow" style="width:1100px;height:700px;left:90px;top:10px;opacity:.6"></div>
+  <svg width="64" height="64" viewBox="0 0 48 48" style="position:relative"><circle cx="24" cy="24" r="21" fill="#fff"/><g stroke="#0c0b12" stroke-width="3.6" stroke-linecap="round"><path d="M14 21v6"/><path d="M20 16v16"/><path d="M26 12.5v23"/><path d="M32 18v12"/></g><circle cx="38.5" cy="9.5" r="5" fill="#8f78ff" stroke="#0c0b12" stroke-width="2.5"/></svg>
+  <h1 style="position:relative;margin-top:26px;font-size:72px">Kisan e-Mitra tells you your status.<br><span style="color:var(--violet2)">Haq Saathi tells your bank what to do.</span></h1>
+  <p class="lead" style="position:relative;font-size:24px;margin-top:24px">Spoken in your language, printed in theirs.</p>
+  <div style="position:relative;display:flex;gap:12px;margin-top:34px">
+    <span class="pill" style="background:#fff;color:var(--ink)">github.com/raghav-shell/Scaler_X_Wispr</span>
+    <span class="pill" style="background:rgba(255,255,255,.1);color:#fff;font-family:monospace">docker compose up → localhost:3000 · no keys</span>
+  </div>
+  <p style="position:relative;margin-top:26px;font-size:14px;opacity:.5">Team RE:SET · Kanishka Mangal · Sarvagya Sharma · Raghav Sharma</p>
+</section>
+
+<!-- 17 · SOURCES -->
+<section class="s light" style="padding:40px 56px 30px">
+  <div class="kick">Sources</div>
+  <p style="font-size:12px;color:var(--sub);margin-top:6px">Named inline above. Full list: research/SOURCES.md, docs/submission/sources_addendum.md, backend/app/data/sources.yaml.</p>
+  <ul class="b" style="columns:2;column-gap:36px;margin-top:8px">
+    <li style="font-size:11px;break-inside:avoid">PIB backgrounder on NSAP, Nov 2025: static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025117686801.pdf</li>
+    <li style="font-size:11px;break-inside:avoid">MicroSave Consulting, “Challenges in the PM Kisan program” (n=13,166), ~Aug 2022: microsave.net/wp-content/uploads/2022/08/SI25_PM-Kisan_Challenges.pdf</li>
+    <li style="font-size:11px;break-inside:avoid">Lok Sabha reply via Global Agriculture, 12 Feb 2026 (30,18,361 unseeded)</li>
+    <li style="font-size:11px;break-inside:avoid">ThePrint, 8 Nov 2024 (Rajasthan 13.54 lakh pensions cancelled)</li>
+    <li style="font-size:11px;break-inside:avoid">The Wire, 6 Jan 2026 (Rajasthan face authentication 69.11%)</li>
+    <li style="font-size:11px;break-inside:avoid">ThePrint/PTI, 19 Sep 2026 (LPG biometric authentication from 1 Oct 2026; 27.43 crore, 89.9%)</li>
+    <li style="font-size:11px;break-inside:avoid">PTI via Telangana Today, 8 May 2022 (elder helpline 14567: 22,430 of 79,051 serviceable calls)</li>
+    <li style="font-size:11px;break-inside:avoid">CGA, PFMS Validation/Payment Rejection Remedies: gifmis.cga.gov.in/SitePages/doc/PFMS_Validation_Payment_Rejection_Remedies.pdf</li>
+    <li style="font-size:11px;break-inside:avoid">Ideas for India, 23 Aug 2019, “Consent to nothing”</li>
+    <li style="font-size:11px;break-inside:avoid">IndusInd Bank Aadhaar seeding consent form (layout reference); NPCI NACH customer FAQ: npci.org.in/what-we-do/nach/faqs/customers</li>
+    <li style="font-size:11px;break-inside:avoid">101Reporters, 9 Sep 2026 (Odisha); OrissaPOST, 10 Nov 2026</li>
+    <li style="font-size:11px;break-inside:avoid">ARMMAN FormBharo preprint, arXiv 2608.06027, Aug 2026</li>
+    <li style="font-size:11px;break-inside:avoid">PIB backgrounder, 19 Nov 2025 (5 lakh+ CSCs onboarded for PM-KISAN)</li>
+    <li style="font-size:11px;break-inside:avoid">Wadhwani AI on Kisan e-Mitra (6 Nov 2025); PIB, 22 Jul 2025 (~20,000 queries a day)</li>
+    <li style="font-size:11px;break-inside:avoid">OAJMR, Oct 2026: oajmr.com/October2026/v2i1002.pdf</li>
+    <li style="font-size:11px;break-inside:avoid">QuickLink-DBT README: github.com/MeGaurav4/QuickLink-DBT</li>
+    <li style="font-size:11px;break-inside:avoid">Jugalbandi (Hindustan Times); myScheme FAQs: myscheme.gov.in/faqs</li>
+    <li style="font-size:11px;break-inside:avoid">Samadhan Didi (Devdiscourse, 30 May 2026); PFRDA Pension Sahayak (PolicyEdge, 22 Jun 2026)</li>
+    <li style="font-size:11px;break-inside:avoid">Sarvam pricing (docs.sarvam.ai, read 28 Nov 2026); Sarvam incident of 26 Mar 2026 (isdown.app)</li>
+    <li style="font-size:11px;break-inside:avoid">LibTech VB-G RAM G briefing, 15 Jul 2026: libtech.in/wp-content/uploads/2026/07/VB-G_RAM_G_Worker_deletions_Jun29-Jul14_15July2026.pdf</li>
+  </ul>
+</section>
+
+</body>
+</html>
