@@ -60,6 +60,16 @@ Her pension stopped. The only message was an English SMS — *“UID is Disable 
 </tr>
 </table>
 
+## ⚡ Try it in 60 seconds
+
+> [!TIP]
+> **No keys, no `.env`, no mic needed.**
+> ```bash
+> git clone https://github.com/raghav-shell/Scaler_X_Wispr.git && cd Scaler_X_Wispr && docker compose up --build
+> ```
+> Open **http://localhost:3000** → tap **60-second demo** → **“Pension stopped, fingerprint failed”**.
+> A scripted conversation runs through the *real* engine and UI, with captions. Then try it yourself: tap **Yes**, and answer with the picture tiles — or press the mic in Chrome and say *“Meri budhapa pension teen mahine se nahi aayi.”*
+
 <a id="see-it-work"></a>
 
 ## See it work
@@ -91,6 +101,59 @@ flowchart LR
 ```
 
 ---
+
+## 💔 Why this matters
+
+<table>
+<tr>
+<td align="center" width="25%"><h2>3.09 cr</h2><sub>people on NSAP pensions<br><i>PIB, Nov 2025</i></sub></td>
+<td align="center" width="25%"><h2>55%</h2><sub>of PM-KISAN farmers didn’t know why a payment was missed — 89% didn’t know the grievance number<br><i>MicroSave, n = 13,166</i></sub></td>
+<td align="center" width="25%"><h2>30.18 lakh</h2><sub>PM-KISAN farmers with Aadhaar not seeded to their bank<br><i>Lok Sabha, Feb 2026</i></sub></td>
+<td align="center" width="25%"><h2>13.54 lakh</h2><sub>Rajasthan pensions cancelled amid eKYC failures<br><i>ThePrint, Nov 2024</i></sub></td>
+</tr>
+</table>
+
+The status, if anyone can see it, is an English flag behind an OTP. **The fix is almost always at a different office** — the government’s own PFMS remedies table sends *“not seeded in NPCI”* to the bank branch, *“account closed”* to the scheme department. Nobody tells the citizen which one, or what to say there. That is the gap Haq Saathi fills.
+
+## ✨ What makes it different
+
+<table>
+<tr>
+<td width="33%" valign="top"><h3>🎙️ Voice-first, tap-always</h3>Tell the story in Hindi, Hinglish or Kannada. Every step can also be finished with picture tiles. Spoken <i>“dobara”, “wapas”, “shuru se”</i> repeat, go back, restart. Never a dead end.</td>
+<td width="33%" valign="top"><h3>⚖️ The AI listens, rules decide</h3>An LLM (if keyed) only extracts facts. The cause, office, documents and sentence come from <b>16 sourced, dated rules</b> — never invented. A <b>“Why this answer?”</b> panel shows the rule and its source.</td>
+<td width="33%" valign="top"><h3>🧾 Paper the clerk can act on</h3>A bilingual <b>Action Slip</b>: office, the exact sentence in her language <i>and</i> the clerk’s, documents, helpline, reference + QR — and the bank’s <b>Aadhaar seeding form</b>, number boxes left blank.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>🗣️ Practice what to say</h3>The counter sentence is spoken slowly, phrase by phrase, so she can rehearse before facing the clerk.</td>
+<td width="33%" valign="top"><h3>🚫 “Don’t travel” when it isn’t her fault</h3>If the whole village is affected, it says don’t waste a trip to the bank — and drafts the complaint instead.</td>
+<td width="33%" valign="top"><h3>🔒 Private by design</h3>Full Aadhaar, account, OTP and phone numbers are redacted on the server <i>before</i> anything is logged, stored or sent to a model. No audio stored. Slips stay on her phone.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><h3>🔑 Zero keys, full product</h3>Browser speech + 534 studio-recorded Hindi & Kannada clips + a keyword extractor run everything. Sarvam and Gemini are optional upgrades with graceful fallback.</td>
+<td width="33%" valign="top"><h3>🤝 Helper mode</h3>A relative, CSC operator or bank agent can run it for someone else, type or read out a status SMS, and get it decoded.</td>
+<td width="33%" valign="top"><h3>🧪 Tested like infrastructure</h3>79/79 scripted scenarios · 21/21 golden-flow runs (voice, tap-only, mishearing) · 1,070 backend tests · 34/34 browser tests at phone size.</td>
+</tr>
+</table>
+
+## 🧱 Built with
+
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python_3.11-1F2430?style=flat-square&logo=python&logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-1F2430?style=flat-square&logo=fastapi&logoColor=white">
+  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic_v2-1F2430?style=flat-square&logo=pydantic&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React_19-1F2430?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-1F2430?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind_4-1F2430?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-1F2430?style=flat-square&logo=pwa&logoColor=white">
+  <img alt="WeasyPrint" src="https://img.shields.io/badge/WeasyPrint_(Devanagari_PDF)-1F2430?style=flat-square">
+  <img alt="Sarvam" src="https://img.shields.io/badge/Sarvam_(optional)-6C4CF1?style=flat-square">
+  <img alt="Gemini" src="https://img.shields.io/badge/Gemini_3.5_Flash--Lite_(optional)-6C4CF1?style=flat-square&logo=googlegemini&logoColor=white">
+  <img alt="Playwright" src="https://img.shields.io/badge/Playwright-1F2430?style=flat-square&logo=playwright&logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-1F2430?style=flat-square&logo=docker&logoColor=white">
+</p>
+
+> [!IMPORTANT]
+> **Honest by design.** We can’t see government data or release money. 8 of 16 causes are not yet verified and say *“please confirm at the counter”* on screen and on the slip. We have **not yet tested with real users** — the scenario results show the rules behave as designed on cases we wrote, not real-world accuracy. Full list in [§7 Limitations](#7-limitations-honest).
 
 ## About
 
@@ -238,7 +301,7 @@ Helplines (`helplines.yaml`) are shown with *"(please confirm)"* when unverified
 - **Speech recognition on elderly, dialect and noisy audio is imperfect.** We mitigate it with confirm-back, read-back below 0.8 confidence, and picture tiles.
 - **The consent form follows NPCI's format, but each bank has its own layout.** A branch may ask the person to fill its own form; the sheet still has all the information they need.
 - **The outages list is curated by hand and can go out of date.** Entries older than 30 days never override the diagnosis.
-- **Hindi + Hinglish are the tested languages.** **Kannada is built end to end** (DECISIONS #65–#67): Kannada voice input and output, prompts, causes, screens and a Kannada + English slip. It is machine-written and **awaiting review by a fluent Kannada speaker; all Kannada text is unverified until then.** Sources are listed in `docs/submission/sources_addendum.md`. Other languages are planned. Without a Sarvam key the Hindi voice is the browser's `speechSynthesis` voice, whose quality depends on the phone. Pre-rendered Sarvam clips are generated by `scripts/render_prompts.py` (needs a key) and are not in the repo yet.
+- **Hindi + Hinglish are the tested languages.** **Kannada is built end to end** (DECISIONS #65–#67): Kannada voice input and output, prompts, causes, screens and a Kannada + English slip. It is machine-written and **awaiting review by a fluent Kannada speaker; all Kannada text is unverified until then.** Sources are listed in `docs/submission/sources_addendum.md`. Other languages are planned. Without a Sarvam key the Hindi voice is the browser's `speechSynthesis` voice, whose quality depends on the phone.
 - **Keyless voice:** every fixed prompt, tile, cause line and slow practice clip is pre-recorded (534 Hindi + Kannada clips, Sarvam Bulbul, in `frontend/public/audio/`). Sentences built at runtime (the confirm summary) use the browser voice when no key is set.
 - **Photo OCR (helpers) needs a Gemini key**; without it the button is hidden and the helper types or reads the status out.
 - **Not built yet:** the offline Vosk profile, phone-call/IVR and WhatsApp follow-up (Round 3 plan in `docs/07`).
@@ -276,3 +339,18 @@ Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag
 **Team RE:SET**: Kanishka Mangal, Sarvagya Sharma, Raghav Sharma.
 
 Built during the **Scaler × Wispr Flow "Build for Bharat / India Runs on Voice" hackathon (27–30 Nov 2026)**, Round 2, theme *Public infrastructure and civic services*. Specs: `docs/`. Decision log: `docs/DECISIONS.md`. Research sources: `research/SOURCES.md`. Licence: Apache-2.0 (`LICENSE`).
+
+---
+
+## 🛣️ What’s next (Round 3)
+
+| | |
+|---|---|
+| 📞 **Phone line** | Call or missed call → callback; the person speaks and hears the answer — same engine, for feature phones |
+| 💬 **WhatsApp** | The slip and a voice note sent after the conversation |
+| 🔁 **7-day follow-up call** | With separate consent: *was it fixed, and in how many trips?* |
+| 🏢 **Pilot** | One block, its CSCs and bank BC points, 60 days — measuring trips to resolution |
+
+**Our ask:** one bank or BC network, one CSC cluster and one district administration willing to track outcomes with us.
+
+<p align="center"><br><b>Kisan e-Mitra tells you your status. Haq Saathi tells your bank what to do.</b><br><i>Spoken in your language, printed in theirs.</i><br><br><sub>Made with care by Team RE:SET — Kanishka Mangal · Sarvagya Sharma · Raghav Sharma</sub></p>
