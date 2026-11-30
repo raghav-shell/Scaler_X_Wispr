@@ -3,10 +3,10 @@
 # Flip verified only after a teammate has called/dialled it (docs/04 §2, §4). Log it in docs/VERIFICATION_LOG.md.
 # kn = Kannada label (F19); machine-written, not reviewed by a fluent speaker (docs/VERIFICATION_LOG.md).
 # LPG emergency/leak line 1906 is NOT a subsidy-grievance line. Never list it here as one.
-pmkisan_helpline: {hi: "PM-किसान हेल्पलाइन 155261", en: "PM-KISAN helpline 155261", kn: "PM-ಕಿಸಾನ್ ಸಹಾಯವಾಣಿ 155261", verified: true}
-kisan_emitra:     {hi: "किसान ई-मित्र (pmkisan.gov.in पर)", en: "Kisan e-Mitra chatbot on pmkisan.gov.in", kn: "ಕಿಸಾನ್ ಇ-ಮಿತ್ರ (pmkisan.gov.in ನಲ್ಲಿ)", verified: true}
-elderline:        {hi: "बुज़ुर्ग हेल्पलाइन 14567", en: "Elderline 14567 (MoSJE)", kn: "ಹಿರಿಯ ನಾಗರಿಕರ ಸಹಾಯವಾಣಿ 14567", verified: true}
+pmkisan_helpline: {hi: "PM-किसान हेल्पलाइन 155261", en: "PM-KISAN helpline 155261", kn: "PM-ಕಿಸಾನ್ ಸಹಾಯವಾಣಿ 155261", verified: false}   # 30 Nov: no call/visit logged yet (docs/04 §2) — flip after a teammate checks
+kisan_emitra:     {hi: "किसान ई-मित्र (pmkisan.gov.in पर)", en: "Kisan e-Mitra chatbot on pmkisan.gov.in", kn: "ಕಿಸಾನ್ ಇ-ಮಿತ್ರ (pmkisan.gov.in ನಲ್ಲಿ)", verified: false}   # 30 Nov: no call/visit logged yet (docs/04 §2) — flip after a teammate checks
+elderline:        {hi: "बुज़ुर्ग हेल्पलाइन 14567", en: "Elderline 14567 (MoSJE)", kn: "ಹಿರಿಯ ನಾಗರಿಕರ ಸಹಾಯವಾಣಿ 14567", verified: false}   # 30 Nov: no call/visit logged yet (docs/04 §2) — flip after a teammate checks
 lpg_helpline:     {hi: "एलपीजी शिकायत 1800-2333-555", en: "LPG grievance 1800-2333-555", kn: "LPG ದೂರು ಸಂಖ್ಯೆ 1800-2333-555", verified: false}   # listed as grievance channel in research; confirm
-cpgrams:          {hi: "ऑनलाइन शिकायत: pgportal.gov.in (CPGRAMS)", en: "CPGRAMS: pgportal.gov.in", kn: "ಆನ್‌ಲೈನ್ ದೂರು: pgportal.gov.in (CPGRAMS)", verified: true}
+cpgrams:          {hi: "ऑनलाइन शिकायत: pgportal.gov.in (CPGRAMS)", en: "CPGRAMS: pgportal.gov.in", kn: "ಆನ್‌ಲೈನ್ ದೂರು: pgportal.gov.in (CPGRAMS)", verified: false}   # 30 Nov: no call/visit logged yet (docs/04 §2) — flip after a teammate checks
 npci_ussd:        {hi: "आधार-बैंक जुड़ाव जाँच: *99*99*1# (मोबाइल से)", en: "Check Aadhaar–bank mapping: dial *99*99*1#", kn: "ಆಧಾರ್–ಬ್ಯಾಂಕ್ ಜೋಡಣೆ ಪರಿಶೀಲನೆ: ಮೊಬೈಲ್‌ನಿಂದ *99*99*1# ಡಯಲ್ ಮಾಡಿ", verified: false}  # from a third-party guide; confirm
-up_kalyan_sathi:  {hi: "उत्तर प्रदेश पेंशन हेल्पलाइन 14568", en: "UP Kalyan Sathi 14568 (UP only)", kn: "ಉತ್ತರ ಪ್ರದೇಶ ಪಿಂಚಣಿ ಸಹಾಯವಾಣಿ 14568 (ಉತ್ತರ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ)", verified: true}
+up_kalyan_sathi:  {hi: "उत्तर प्रदेश पेंशन हेल्पलाइन 14568", en: "UP Kalyan Sathi 14568 (UP only)", kn: "ಉತ್ತರ ಪ್ರದೇಶ ಪಿಂಚಣಿ ಸಹಾಯವಾಣಿ 14568 (ಉತ್ತರ ಪ್ರದೇಶಕ್ಕೆ ಮಾತ್ರ)", verified: false}   # 30 Nov: no call/visit logged yet (docs/04 §2) — flip after a teammate checks

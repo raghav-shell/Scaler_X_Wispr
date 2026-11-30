@@ -55,8 +55,11 @@ def _post(c, data=PNG, ctype="image/png", lang="hi"):
 
 
 def test_ocr_redacts_and_reports_source(caplog):
+    import logging
+    caplog.set_level(logging.INFO)
     c, _ = _client(FakeOCR())
     r = _post(c)
+    assert "123456789012" not in caplog.text and "5678" not in caplog.text   # never in a log line
     assert r.status_code == 200, r.text
     body = r.json()
     assert set(body) == {"text", "confidence", "source", "sensitive_found"}

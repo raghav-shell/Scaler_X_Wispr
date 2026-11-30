@@ -379,6 +379,8 @@ class _Turn:
 
     def conf(self, phrase_conf: float) -> float:
         c = self.req.confidence
+        # 0.0 counts as "no confidence": Chrome on Android reports 0 for every result, which would
+        # otherwise force a read-back on every answer
         if self.req.kind in ("text", "status_text") or self.req.stt_source == "typed" or not c:
             return phrase_conf
         return min(phrase_conf, c)
@@ -518,6 +520,7 @@ def _restart(t: _Turn) -> None:
     s = t.s
     s.slots = Slots(helper_mode=s.helper_mode)
     s.asked, s.undo_stack, s.decision, s.ref = [], [], None, None
+    s.prev_decision = s.prev_ref = None
     s.retries = s.confirm_loops = 0
     s.state = State.LISTEN_STORY
     t.prompt_key = "restart_confirm"
@@ -537,10 +540,12 @@ def _control(t: _Turn, ctrl: Control, lang: str | None = None) -> TurnResponse:
             t.prompt_key = "nothing_to_undo"
             return t.respond()
         if s.undo_stack[-1][0] in (State.EXPLAIN, State.SLIP, State.ANOTHER) and s.decision is None:
-            # a new problem was started: its decision and ref are gone, so going back would show an
-            # empty slip. Stay on the new problem instead (the old slip is still in Saved / printed).
-            t.prompt_key = "nothing_to_undo"
-            return t.respond()
+            if s.prev_decision is None:
+                # nothing to restore the old slip from: stay rather than show an empty slip
+                t.prompt_key = "nothing_to_undo"
+                return t.respond()
+            # back from a new problem to the finished one: restore its decision and slip ref (#79)
+            s.decision, s.ref, s.prev_decision, s.prev_ref = s.prev_decision, s.prev_ref, None, None
         state, slots, asked = s.undo_stack.pop()
         s.state, s.slots, s.asked = state, slots, asked
         s.retries = 0
@@ -601,6 +606,7 @@ def _new_problem(t: _Turn) -> None:
     slots = Slots(**keep)
     if queued:
         slots = _set(slots, "scheme", queued.pop(0), 1.0).model_copy(update={"queued_schemes": queued})
+    s.prev_decision, s.prev_ref = s.decision, s.ref   # Back returns to this slip (#79)
     s.slots, s.asked, s.decision, s.ref = slots, [], None, None
     s.confirm_loops = 0
     t.goto(State.LISTEN_STORY)

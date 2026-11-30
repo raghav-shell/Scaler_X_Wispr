@@ -54,6 +54,7 @@ def test_unknown_scheme_never_decides_early(kn):
 
 def test_low_confidence_fallback_lists_candidates_sorted(kn):
     dec = d(kn, scheme="pension_unknown", symptom="never_started", account_closed="yes")
+    assert dec.low_confidence and dec.alternatives   # the asserts below must actually run
     if dec.low_confidence:
         assert dec.cause_id == "UNKNOWN_GENERAL_CHECK"
         confs = [a.confidence for a in dec.alternatives]

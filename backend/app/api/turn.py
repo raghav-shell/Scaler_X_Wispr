@@ -154,7 +154,9 @@ async def post_turn(
     stats.turn(body.kind, new_session.tester_tag)
     newly_decided = new_session.decision is not None and (
         not had_decision or new_session.decision != session.decision)
-    if new_session.decision is not None and not had_decision:
+    # time/turns to the slip are measured for the FIRST problem only: a second problem in the same
+    # session would count again, from the session start (inflating the median)
+    if new_session.decision is not None and not had_decision and new_session.prev_decision is None:
         created = session.created_at if session.created_at.tzinfo else session.created_at.replace(tzinfo=timezone.utc)
         seconds = (now - created).total_seconds()
         stats.session_completed(new_session.decision.cause_id, seconds, body.seq, new_session.tester_tag)

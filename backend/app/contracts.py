@@ -424,6 +424,10 @@ class Session(BaseModel):
     lang_streak_lang: Lang | None = None
     lang_offer: Lang | None = Field(default=None, description="Target language of the pending switch offer")
     lang_offer_declined: bool = False
+    # "Another problem → yes" keeps the finished problem's decision/ref so Back can return to its
+    # slip (DECISIONS #79); engine-private, not part of any response
+    prev_decision: Decision | None = None
+    prev_ref: str | None = None
 
 
 __all__ = [

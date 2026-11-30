@@ -60,6 +60,8 @@ def test_decision_unverified_flag_also_triggers_banner(kn):
 def test_unverified_helpline_suffixed_and_never_first(kn):
     # No real cause has both kinds today; list the unverified one first to prove reordering.
     k2 = with_cause(kn, "LPG_NOT_AUTHENTICATED", helplines=["lpg_helpline", "elderline"])
+    # Elderline stands in for a verified helpline here (the real data marks it unverified until called)
+    k2 = k2.model_copy(update={"helplines": {**k2.helplines, "elderline": k2.helplines["elderline"].model_copy(update={"verified": True})}})
     h = html(make_session("LPG_NOT_AUTHENTICATED", scheme="lpg", symptom="lpg_full_price"), k2)
     block = h[h.index('data-test="helplines"'):]
     block = block[: block.index("</div>")]

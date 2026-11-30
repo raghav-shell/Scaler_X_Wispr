@@ -108,3 +108,27 @@ def test_llm_override_slots_are_capped():
                      "confidence": {"others_affected": 0.99, "marked_dead_or_moved": 0.95}})
     assert out["others_affected"][1] <= LLM_OVERRIDE_CAP < 0.8
     assert out["marked_dead_or_moved"][1] <= LLM_OVERRIDE_CAP
+
+
+def test_back_after_another_yes_returns_to_previous_slip(kn):
+    c = Conv(kn)
+    c.say("Meri pension bhi nahi aayi aur gas ki subsidy bhi nahi aa rahi")
+    c.tap("yes")
+    c.tap("others_affected.yes")
+    c.tap("make_slip")
+    ref, cause = c.s.ref, c.cause
+    c.tap("another.yes")
+    assert c.state == "listen_story" and c.s.decision is None
+    c.ctrl("back")
+    assert c.state == "slip" and c.s.ref == ref and c.s.decision.cause_id == cause
+    assert c.r.slip_url
+    c.tap("another.yes")                      # and forward again works
+    assert c.state == "listen_story" and c.s.decision is None
+
+
+def test_since_this_month_is_one_month():
+    from datetime import datetime, timezone
+    from app.engine.numbers import parse_since_months
+    now = datetime(2026, 11, 30, tzinfo=timezone.utc)
+    assert parse_since_months("november se pension nahi aayi".split(), now) == 1
+    assert parse_since_months("august se pension nahi aayi".split(), now) == 3

@@ -57,7 +57,7 @@ symptoms:
   stopped: {hi: "{scheme} आनी बंद हो गई", en: "{scheme} has stopped", kn: "{scheme} ಬರುವುದು ನಿಂತಿದೆ"}
   never_started: {hi: "{scheme} एक बार भी नहीं आई", en: "{scheme} never received", kn: "{scheme} ಒಮ್ಮೆಯೂ ಬಂದಿಲ್ಲ"}
   credited_cant_withdraw: {hi: "{scheme} खाते में आई, पर निकाल नहीं पा रहे", en: "{scheme} credited, but cannot withdraw", kn: "{scheme} ಖಾತೆಗೆ ಬಂದಿದೆ, ಆದರೆ ತೆಗೆಯಲು ಆಗುತ್ತಿಲ್ಲ"}
-  partial: {hi: "{scheme} कभी आती है, कभी नहीं", en: "{scheme} received only sometimes", kn: "{scheme} ಕೆಲವೊಮ್ಮೆ ಮಾತ್ರ ಬರುತ್ತದೆ"}
+  partial: {hi: "{scheme} पूरी नहीं आई", en: "{scheme} received only in part", kn: "{scheme} ಪೂರ್ತಿ ಬಂದಿಲ್ಲ"}
   lpg_full_price: {hi: "गैस सिलेंडर पूरे दाम पर मिल रहा है", en: "LPG refill charged at full price", kn: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಪೂರ್ಣ ಬೆಲೆಗೆ ಸಿಗುತ್ತಿದೆ"}
   lpg_subsidy_missing: {hi: "गैस सब्सिडी खाते में नहीं आई", en: "LPG subsidy not credited", kn: "ಗ್ಯಾಸ್ ಸಬ್ಸಿಡಿ ಖಾತೆಗೆ ಬಂದಿಲ್ಲ"}
   lpg_booking_blocked: {hi: "गैस सिलेंडर बुक नहीं हो रहा", en: "LPG refill booking blocked", kn: "ಗ್ಯಾಸ್ ಸಿಲಿಂಡರ್ ಬುಕ್ ಆಗುತ್ತಿಲ್ಲ"}
@@ -66,7 +66,7 @@ symptoms:
 since:
   months: {hi: "{n} महीने से", en: "for {n} months", kn: "{n} ತಿಂಗಳಿಂದ"}
   one_month: {hi: "1 महीने से", en: "for 1 month", kn: "1 ತಿಂಗಳಿಂದ"}
-  # fills "{since}" inside cause text (e.g. STATE_SIDE_BLOCK ask_en: "stalled since {since}")
+  # fills "{since}" inside cause text (none use it since 29 Nov; the validator forbids it)
   fill_known: {hi: "{month}", en: "{month}", kn: "{month}"}
   fill_unknown: {hi: "कई महीनों", en: "several months", kn: "ಹಲವು ತಿಂಗಳು"}
 

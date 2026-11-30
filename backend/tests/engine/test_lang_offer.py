@@ -207,6 +207,18 @@ def test_no_offer_at_consent_or_after_decision(kn):
     c.say(HI_STORY)
     c.say(HI_MORE)
     assert c.s.lang_offer is None                                    # consent screen: not eligible
+    # after a decision: two Hindi answers in an English session still offer nothing
+    d = Conv(kn, lang="en")
+    d.say("my pension has not come for three months, everyone in the village is affected")
+    for _ in range(6):
+        if d.s.decision is not None:
+            break
+        ids = [o.id for o in d.r.options]
+        d.tap("yes" if "yes" in ids else ids[0])
+    assert d.s.decision is not None
+    d.say(HI_STORY)
+    d.say(HI_MORE)
+    assert d.s.lang_offer is None                                    # after a decision: not eligible
 
 
 def test_deterministic(kn):

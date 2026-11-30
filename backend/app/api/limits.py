@@ -141,6 +141,9 @@ class BodyLimitMiddleware:
 
 
 async def _reject(send: Send) -> None:
+    # this middleware sits outside the request logger, so log the rejection here (no body content)
+    from app.observability import log_event
+    log_event("request_rejected", status=413, reason="body_too_large")
     body = _error_body("invalid_request")
     await send({"type": "http.response.start", "status": 413,
                 "headers": [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]})

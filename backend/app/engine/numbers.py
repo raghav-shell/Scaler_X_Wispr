@@ -168,10 +168,10 @@ def parse_since_months(toks: list[str], now: datetime | None = None) -> int | No
             m = MONTH_SINCE.get(tok)
             if m is not None:
                 diff = (now.month - m) % 12
-                return diff if diff > 0 else 12
+                return diff if diff > 0 else 1   # "<this month> se" = since this month, not a year
         for i, tok in enumerate(toks[:-1]):
             m = MONTH_NAMES.get(tok)
             if m is not None and toks[i + 1] in _SE:
                 diff = (now.month - m) % 12
-                return diff if diff > 0 else 12
+                return diff if diff > 0 else 1   # "<this month> se" = since this month, not a year
     return None

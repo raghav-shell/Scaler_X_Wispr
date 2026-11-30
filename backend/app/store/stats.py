@@ -63,6 +63,12 @@ class StatsStore:
                     self._conn.execute(
                         "INSERT INTO stats_samples(bucket, metric, value) VALUES (?, ?, ?)", (b, metric, value)
                     )
+                    # same bound as memory: keep the newest MAX_SAMPLES rows per bucket and metric
+                    self._conn.execute(
+                        "DELETE FROM stats_samples WHERE bucket = ? AND metric = ? AND rowid NOT IN "
+                        "(SELECT rowid FROM stats_samples WHERE bucket = ? AND metric = ? ORDER BY rowid DESC LIMIT ?)",
+                        (b, metric, b, metric, MAX_SAMPLES),
+                    )
                 else:
                     lst = self._samples[(b, metric)]
                     lst.append(value)
