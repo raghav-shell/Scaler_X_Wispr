@@ -72,7 +72,7 @@ docker-compose: service `app` (port 3000:3000). Optional profile `offline` → `
 |---|---|---|---|
 | STT | Browser Web Speech `hi-IN` (Chrome/Android Chrome); Demo scripts | Sarvam **Saaras v4** (`saaras:v4`), `mode=codemix` for Hinglish; REST ≤30 s clips | (optional) Gemini audio input |
 | TTS | Pre-rendered MP3s for fixed prompts + `speechSynthesis` (`hi-IN`) for dynamic text | Sarvam **Bulbul v4 Flash** (`bulbul:v4-flash`) | — |
-| LLM extraction | **Lexicon extractor** (rules) | `sarvam-105b` (JSON output) | `gemini-2.5-flash-lite` |
+| LLM extraction | **Lexicon extractor** (rules) | `sarvam-105b` (JSON output) | `gemini-3.5-flash-lite` |
 | OCR (P2) | disabled ("key not set") | Sarvam vision/doc API if available (verify docs) | Gemini image input |
 
 - `GET /api/providers` returns `{stt: "browser"|"sarvam", tts: ..., llm: "lexicon"|"sarvam"|"gemini", ocr: ..., notes: ["SARVAM_API_KEY not set"]}`. The frontend shows it as a status chip and on the Providers screen.

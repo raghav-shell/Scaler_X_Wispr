@@ -5,7 +5,7 @@ header (never in the URL, so it can't leak into error strings). We request
 `responseMimeType: application/json` and put the schema in the instruction,
 then validate the reply ourselves. Thinking is not configured (flash-lite
 does not think by default). Model id from GEMINI_MODEL, default
-gemini-2.5-flash-lite.
+gemini-3.5-flash-lite.
 
 Privacy: only redacted text is sent, never audio (the free tier may train on data).
 """
@@ -20,7 +20,7 @@ import httpx
 from app.providers.base import LLM_TIMEOUT_S, LLMProvider, LLMRequest, ProviderError, parse_json_reply
 
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-GEMINI_DEFAULT_MODEL = "gemini-2.5-flash-lite"
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 class GeminiLLM(LLMProvider):

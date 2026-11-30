@@ -74,7 +74,7 @@ def test_gemini_request_shape_key_in_header_not_url():
 
     llm = GeminiLLM("gem-key", transport=_mock(handler))
     out = asyncio.run(llm.extract(default_llm_request("gas subsidy nahi aa rahi")))
-    assert seen["url"].endswith("/v1beta/models/gemini-2.5-flash-lite:generateContent")
+    assert seen["url"].endswith("/v1beta/models/gemini-3.5-flash-lite:generateContent")
     assert "gem-key" not in seen["url"] and seen["headers"]["x-goog-api-key"] == "gem-key"
     gc = seen["body"]["generationConfig"]
     assert gc["responseMimeType"] == "application/json" and gc["temperature"] == 0
