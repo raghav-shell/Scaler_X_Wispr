@@ -168,14 +168,14 @@ Current results (working tree on 30 Nov 2026, no keys; **re-run at the final tag
 
 | Check | Result |
 |---|---|
-| `pytest` | **1,032 tests collected** (30 Nov). `[[CHECK: confirm the full pass count in Docker/CI at the final tag. A local Windows run showed 974 passed, 35 skipped, 23 failed, all in WeasyPrint PDF rendering and one network-guard test, which come from the local environment]]` |
+| `pytest` | **1,056 passed, 0 failed** (30 Nov, commit `c61421c`, macOS + GitHub Actions CI) |
 | Scenario suite: scenarios passing every check | **79/79** |
 | Cause accuracy, all scenarios with an expected cause | **77/77** |
 | Cause accuracy, golden flows G1–G7 by voice, by tiles only, and with simulated mishearing | **21/21** |
 | Average user turns to the decision / to the slip (golden flows) | **3.4 / 4.4** (longest: tap-only G1, 6 to the decision and 7 to the slip) |
 | `validate_data.py` | 17 cause entries (16 + fallback), 21 sources, 7 helplines, 1 form, 1 outage, 195 prompts: **0 errors** (3 warnings: two sources have no public URL) |
-| Playwright e2e (Chromium, mobile 360×800) | **31/31 passed** (specs 01–10, qa-evaluator run on the working tree, docs/submission/feature_audit.md): home, demo G1, tap-only G3, mic denied → tiles, network drop, refresh/resume, controls, spoken "dobara", sensitive-number redaction, "thinking" line |
-| `scripts/preflight.sh` (fresh-clone gate) | `[[not run yet: run on a fresh clone before tagging]]` |
+| Playwright e2e (Chromium, mobile 360×800) | **34/34 passed** (specs 01–11, 30 Nov, against the keyless Docker container): home, demo G1, tap-only G3, mic denied → tiles, network drop, refresh/resume, controls, spoken "dobara", sensitive-number redaction, "thinking" line |
+| `scripts/preflight.sh` (fresh-clone gate) | **PASS** (30 Nov, commit `c61421c`): fresh clone, no `.env`, app on :3000, Playwright smoke, secret scan, `.env.example`, 18,668 lines of own code |
 | Real-user tests | `[[TESTING: n testers, unaided completion, median time to slip, expert agreement — see docs/submission/testing_results.md]]`. If no tests happen, write: "Not yet tested with real users." |
 
 "Simulated mishearing" means scripted noisy transcripts (for example *"meri budapa pinshan tin mahine se nahi ai"*). It is not a measure of speech-recognition accuracy on real audio.

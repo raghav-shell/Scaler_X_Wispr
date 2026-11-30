@@ -70,8 +70,8 @@ If any provider gets costly or stops, the app falls back to the keyless path for
   - scenario suite 79 of 79;
   - cause accuracy 77 of 77;
   - golden flows 21 of 21 by voice, tiles only and simulated mishearing;
-  - 1,032 backend tests collected (working tree, 30 Nov; `[[CHECK: confirm the full pass count at the final tag]]`);
-  - 31 of 31 browser tests at phone size, including Kannada.
+  - 1,056 backend tests, all passing (30 Nov);
+  - 34 of 34 browser tests at phone size, including Kannada and spoken controls.
 
 ## Team
 

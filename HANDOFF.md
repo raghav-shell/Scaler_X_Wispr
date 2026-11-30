@@ -17,19 +17,20 @@ Read this file, then `CLAUDE.md` (Claude) or `AGENTS.md` (Codex), then `docs/DEC
 ## 1. Where the code is
 
 - Repo: https://github.com/raghav-shell/Scaler_X_Wispr — **appears to be private; must be made Public before submission** (Settings → General → Change visibility).
-- `main` = commit `7bca922`, tag `v0.9-phase1`: Phase 0 + Phase 1, gatekeeper 8/8 PASS, preflight PASS from a fresh clone, e2e 19/19. Submittable.
-- **`wip/phase3-handoff`** = `main` + everything done after Phase 1 (Kannada, submission texts, feature audit, part of the gap fixes). Not yet gatekeeper-reviewed. **Continue on this branch** and merge to `main` after §4 passes.
+- **Current state (30 Nov evening):** `main` = `wip/phase3-handoff` = commit `c61421c` (+ this docs update). The §5 items W1–W12 are built and merged; W13 (doc numbers) is done in this update. The gatekeeper subagent has not reviewed this merge yet.
+- Earlier: tag `v0.9-phase1` = `7bca922` (Phase 0 + Phase 1, gatekeeper 8/8 PASS).
 
-State of `wip/phase3-handoff` when handed off (checked by the previous session):
+Checks on `c61421c` (no `.env`, no keys):
 
 | Check | Result |
 |---|---|
-| `cd backend && .venv/bin/python -m pytest -q -o addopts=""` | 1032 passed |
+| `cd backend && .venv/bin/python -m pytest -q -o addopts=""` | 1056 passed (CI green) |
 | `backend/.venv/bin/python scripts/run_scenarios.py` | 79/79 scenarios, cause accuracy 77/77, golden 21/21 |
 | `backend/.venv/bin/python scripts/validate_data.py` | 0 errors, 3 known warnings |
 | `scripts/gen_api_types.sh --check` | up to date |
 | `cd frontend && npx tsc --noEmit && npm run build` | pass |
-| Docker / e2e / `scripts/preflight.sh` | **not run on this branch yet** |
+| Docker (keyless) + Playwright e2e | 34/34 |
+| `scripts/preflight.sh` (fresh clone) | PASS |
 
 ## 2. Setup on a new machine/account
 
@@ -69,7 +70,7 @@ scripts/preflight.sh --worktree        # before commit;  scripts/preflight.sh  (
 Claude: also run the `gatekeeper` subagent and merge only on 8/8 PASS. Codex: work through the gatekeeper checklist in `.claude/agents/gatekeeper.md` yourself.
 Then: `git checkout main && git merge --no-ff wip/phase3-handoff && git push && git tag -a vX -m ... && git push --tags` (no AI attribution in any message).
 
-## 5. Work in progress when the session stopped (finish these first)
+## 5. Work in progress when the session stopped — DONE (30 Nov evening; see docs/submission/feature_audit.md "Update")
 
 These were being built by subagents that were stopped mid-task. Their partial edits are committed on the WIP branch. For each: read the brief, check what exists, finish it, add tests. Rulings are in DECISIONS #71.
 

@@ -8,7 +8,7 @@
 # Judge Q&A: the 15 hardest questions
 
 **1. How accurate is it, really?**
-On 74 scripted cases written by our team, the rules pick the expected cause every time. That shows the rules behave as designed, not real-world accuracy. Real-world accuracy comes from the expert check, `[[TESTING: y of z slips judged correct by a bank/BC/CSC expert]]`, and then from the pilot, where the KPI is whether the office on the slip is the one that fixed it.
+On 79 scripted conversations written by our team (77 with an expected cause), the rules pick the expected cause every time. That shows the rules behave as designed, not real-world accuracy. Real-world accuracy comes from the expert check, `[[TESTING: y of z slips judged correct by a bank/BC/CSC expert]]`, and then from the pilot, where the KPI is whether the office on the slip is the one that fixed it.
 *If no expert check happened, say instead:* "We haven't had an expert check yet. That is the first thing the pilot measures."
 
 **2. What happens when it's wrong?**
@@ -51,7 +51,7 @@ They are real, reported failure modes, such as failed fingerprints and people wr
 
 **14. Has any real user actually used it?**
 `[[TESTING: We tested with n people; x of n finished unaided; median time to slip m:ss; a bank/BC/CSC person agreed with y of z slips.]]` It is small-n, and we claim only what we measured.
-*If no user tests happened, say instead:* "Not yet. So far we have 79 scripted scenarios and 31 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot."
+*If no user tests happened, say instead:* "Not yet. So far we have 79 scripted scenarios and 34 browser tests at phone size, and real-user testing with CSC helpers is the first step of the pilot."
 
 **15. Will a bank clerk actually accept your slip and form?**
 We don't claim they must. The slip is guidance in the precise English a clerk uses, and the consent form follows a published bank form's layout. It says on its face that if the branch prefers its own form, the person should fill that one with the same information. `[[TESTING: expert verdict on the form]]`

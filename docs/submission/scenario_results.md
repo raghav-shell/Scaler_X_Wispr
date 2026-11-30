@@ -1,6 +1,6 @@
 # Scenario results
 
-Generated 2026-11-30 02:19 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge 8652c57ec853). Scripted conversations through the real rule engine, no keys, no LLM.
+Generated 2026-11-30 13:04 UTC by `scripts/run_scenarios.py` from `backend/tests/scenarios.yaml` (knowledge 9b7047f1f442). Scripted conversations through the real rule engine, no keys, no LLM.
 
 | Metric | Value |
 |---|---|
@@ -71,7 +71,7 @@ Generated 2026-11-30 02:19 UTC by `scripts/run_scenarios.py` from `backend/tests
 | OOS_job | out_of_scope, voice | None | None | – | – | yes |
 | HM_typed_story | helper | LPG_AUTH_FAILING | LPG_AUTH_FAILING | 4 | – | yes |
 | CONSENT_declined | consent | None | None | – | – | yes |
-| LANG_english_session | language | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 3 | – | yes |
+| LANG_english_session | language | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 4 | – | yes |
 | OUTAGE_stale | outage | PEN_LIFE_CERT_NOT_RECORDED | PEN_LIFE_CERT_NOT_RECORDED | 5 | – | yes |
 | CTRL_repeat_tile | control | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 4 | – | yes |
 | CTRL_dobara_spoken | control, voice | STATE_SIDE_BLOCK | STATE_SIDE_BLOCK | 3 | – | yes |

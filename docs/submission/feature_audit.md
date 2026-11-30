@@ -19,39 +19,52 @@ During the audit other agents were editing the working tree (Kannada F19, slip, 
 
 **In-flight edits vs the gaps below:** `git diff HEAD` was checked on the files each gap cites. Only the F2 providers label is already fixed in the working tree. The demo picker gets one more card (`G1-KN`). No other gap is touched by the in-flight edits.
 
+## Update — 30 Nov 2026, evening (commit `c61421c`)
+
+The HANDOFF.md §5 work (W1–W13) has landed on `main`. The rows in §1–§3 below have been updated to match; §4 is kept as the original gap list for the record (items 2, 3, 4, 6, 7, 8, 12 and 13 are now closed).
+
+Checks on `c61421c` (no `.env`, no keys):
+- `pytest`: **1,056 passed**, 0 failed (also green in GitHub Actions CI).
+- `run_scenarios.py`: 79/79 scenarios, cause accuracy 77/77, golden 21/21.
+- `validate_data.py`: 0 errors, 3 known warnings. `gen_api_types.sh --check`: in sync. `tsc` + `npm run build`: pass.
+- Playwright e2e against the keyless Docker container: **34/34** (specs 01–11).
+- `scripts/preflight.sh` from a fresh clone: **PASS**.
+
+Still open: pre-rendered voice clips (F2, needs a Sarvam key), F20 helper case list, F21 offline profile, R3 items, manual checks M1–M10, real-user tests, fluent Kannada review.
+
 ## 1. Feature table (docs/02 §5)
 
 | Feature | Priority | Status | Evidence | Gap | Owner agent |
 |---|---|---|---|---|---|
 | F1 Voice in Hindi + Hinglish (Web Speech `hi-IN`; Sarvam Saaras when keyed) | P0 | DONE | `voice/WebSpeechIn.ts`, `voice/RecorderIn.ts`, `providers/stt_sarvam.py`; `test_voice_api.py`; e2e `08_checklist` (stubbed recogniser); golden `G*_voice` scenarios | No recorded live-mic run in Chrome (M1) | voice-engineer |
-| F2 Spoken prompts (pre-rendered MP3 → Sarvam Bulbul → speechSynthesis) | P0 | PARTIAL | `voice/VoiceOut.ts` fallback chain; `engine/audio.py` clip plumbing | **No pre-rendered clips exist.** There is no `frontend/public/audio/` and `GET /audio/manifest.json` returns 404. Keyless speech depends on a Hindi `speechSynthesis` voice being installed (often missing on Android/Linux), otherwise text only. `/api/providers` reports `tts: "prerendered"` with no keys at HEAD, which is misleading on the judge screen. The uncommitted working tree already reports `browser` plus a "No pre-rendered clips" note | voice-engineer (render clips, needs a Sarvam key, ≈₹21); platform-engineer (`api/providers.py` label) |
+| F2 Spoken prompts (pre-rendered MP3 → Sarvam Bulbul → speechSynthesis) | P0 | PARTIAL | `voice/VoiceOut.ts` fallback chain; `engine/audio.py` clip plumbing; `/api/providers` now reports `tts: "browser"` plus the note "No pre-rendered clips — run scripts/render_prompts.py with SARVAM_API_KEY" (checked 30 Nov in the keyless container) | **No pre-rendered clips yet** (`GET /audio/manifest.json` → 404). Keyless speech depends on a Hindi `speechSynthesis` voice, otherwise text only. Needs one run of `scripts/render_prompts.py` with a Sarvam key (≈₹21–30) | team (Sarvam key) + voice-engineer |
 | F3a Slot extraction: lexicon extractor | P0 | DONE | `engine/extract_rules.py`; `tests/engine/test_extract_rules.py`; 72/72 scenarios | — | dialogue-engineer |
 | F3b Slot extraction: LLM (Sarvam-105b / Gemini) | P1 | DONE (code) | `engine/extract_llm.py`, `providers/llm_*.py`; `test_extract_llm.py`, `test_api_llm.py` (fakes) | Not run against a live key | dialogue-engineer / platform-engineer |
 | F4 Confirm-back + ≤3 adaptive questions with picture answers | P0 | DONE | `engine/questions.py`; `CF_*`, `LC_readback`, `RB_*` scenarios; golden flows ≤6 turns (`scenario_results.md`: average 3.4 turns to decide) | — | dialogue-engineer |
 | F5 Deterministic cause engine (pension, LPG, bank/Aadhaar, state-side, unknown) | P0 | DONE | `engine/decide.py`, `data/causes.yaml` (17 causes); `COV_*` covers every cause; `test_purity.py` | — | dialogue-engineer / knowledge-curator |
 | F6 Spoken explanation + Explanation screen | P0 | DONE | `screens/Explanation.tsx`, `ExplanationCard.tsx`; e2e `07_screenshots` (06_explanation), `09` G5 | — | interface-engineer |
 | F7 Bilingual slip: HTML + PDF + PNG, ref + QR, print | P0 | DONE | `slip/render.py`, `api/slip.py` (html/pdf/png); `tests/slip/*`; e2e `02_demo_g1` (PDF `%PDF-`) | — | documents-engineer |
-| F8 Demo Mode + "Simulate mishearing" | P0 | PARTIAL | `screens/DemoPicker.tsx`, `App.tsx` demo player; e2e `02_demo_g1`; new e2e `09` "demo G1 with Simulate mishearing" (same cause, recovery step, Try it live) | (a) The picker shows **7 cards (G1–G7)** at HEAD and **8** in the working tree (adds `G1-KN`); docs/08 §8 and DECISIONS #60 say 4 (G1, G2, G3, G5). (b) No 1.5× speed: fixed 1100 ms pause, speech at rate 0.9. (c) Misheard G1 took **44 s with instant stubbed audio**; with real speech the "60-second demo" will likely run over 60 s. (d) `02_demo_g1` failed once on the first cold HEAD container; not reproduced in 3 later runs (incl. a second cold container), cause undiagnosed | interface-engineer (picker filter, pacing); dialogue-engineer (`demo_scripts.yaml` if cards should be flagged) |
+| F8 Demo Mode + "Simulate mishearing" | P0 | DONE (code + e2e) | Picker shows G1, G2, G3, G5 (+ G1-KN only in the Kannada UI): `screens/DemoPicker.tsx` `PICKER`/`pickerScripts`; 1.5× speech and pauses: `voice/practice.ts` `demoRate`, `VoiceController.ts`; e2e `02_demo_g1`, `09` (mishearing), stable on a cold container in the 30 Nov runs (34/34 and preflight) | G1 with real (unstubbed) speech not yet timed against the ~60 s target | interface-engineer |
 | F9 Privacy guard: redaction, spoken interrupt, consent line | P0 | DONE | `engine/redact.py`; `SN_*` scenarios; `test_redact.py`; `test_slip_privacy.py`; e2e `08` (12-digit number never shown); **container logs checked on 30 Nov** after the full e2e run: no 6+ digit run (timestamps/ids excluded), one `sensitive: true` event logged | M5 on a real phone (PDF + consent form by eye) not run | dialogue-engineer |
 | F10 Provider status panel | P0 | DONE | `screens/Providers.tsx`, `StatusChip.tsx`; new e2e `09` "Providers screen" (shows "SARVAM_API_KEY not set") | See F2: `tts: prerendered` is wrong with no clips | platform-engineer |
 | F11 PM-KISAN causes + Kisan e-Mitra / 155261 pointer | P1 | DONE | `PMK_EKYC_PENDING`, `PMK_LAND_SEEDING_PENDING`; `G6_*`, `COV_pmk_land`; `helplines.yaml` `pmkisan_helpline` | — | knowledge-curator |
-| F12 Helper mode | P1 | PARTIAL | `helper.*` prompts (third person), `allow_typing`, status offered after confirm, Why open by default, slip footer; new e2e `09` helper test (typed story, typed status text → `PMK_EKYC_PENDING`, "Prepared with help of" on the slip); `HM_typed_story`, `TP_then_second_problem` | Switching the UI to English also switches the **spoken** voice to English (`App.tsx` `hub.setLang(next)`). docs/02 §9 and docs/08 §7 say spoken prompts stay Hindi for the beneficiary. Helper "<2 min per case" not measured | interface-engineer |
+| F12 Helper mode | P1 | DONE (code + e2e) | `helper.*` prompts (third person), typing, status offered after confirm, Why open by default, slip footer; e2e `09` helper test, `11_spoken_controls` (helper status-text). English UI keeps speech in the session language: `App.tsx` (`hub.setLang(conv.lang)`; UI language held separately in helper mode) | No e2e asserts the spoken language when the helper UI is English. Helper "<2 min per case" not measured | interface-engineer |
 | F13 Status-text decoder | P1 | DONE | `ST_inoperative`, `ST_npci_not_seeded`, `RB_status_fuzzy_70_85`, `G6_voice`; new e2e `09` (typed "e-KYC Status: No") | — | dialogue-engineer |
 | F14 Escalation draft | P1 | DONE | `slip/templates/escalation.txt.j2`, slip page 2, `GET /api/case/{id}/escalation.txt`; copy + download in `Slip.tsx`; new e2e `09` (state-side escalation.txt 200) | The download button has no `data-action` hook (not testable by selector) | documents-engineer / interface-engineer |
 | F15 Saved slips (IndexedDB) + Web Share | P1 | DONE | `storage/savedSlips.ts`, `Slip.tsx` `doShare` / `doSave`; new e2e `09` (save → Saved list → open) | Web Share not testable headless. (A full-page screenshot showed the saved-slip iframe empty, but e2e `09` reads its body text, >200 chars, so this is a screenshot artefact, not a bug) | interface-engineer |
 | F16a Error handling: low-confidence re-ask → tiles | P0 | DONE | `LC_retry_then_tiles`; new e2e `09` (`retry_1` then `retry_tiles`) | — | dialogue-engineer |
-| F16b Silence timers, noise hint, barge-in, off-topic | P1 | PARTIAL | Silence: `voice/config.ts` (2.5 s / 8 s), `useVoiceDriver.ts` repeat once → `tap_mic`; new e2e `09` silence test. Barge-in: `VoiceController.ts` (code). Off-topic: `OT_question`, `OT_story` | Noise on the Web Speech path (Chrome Android) is approximated as "sound but no words for 3 s" (`WebSpeechIn.ts`), and the level meter there is synthetic. Real RMS noise detection exists only on the recorder path (Sarvam). Acceptable for a demo; not the "level high for 3 s" in the spec | voice-engineer |
-| F16c Language-switch prompt (two answers in another language) | P2 | MISSING | No detection in `engine/` or `voice/` | Not built | dialogue-engineer |
+| F16b Silence timers, noise hint, barge-in, off-topic | P1 | DONE | Silence: `voice/config.ts`, `useVoiceDriver.ts`; e2e `09` silence. Noise hint: `useVoiceDriver.ts` (`onNoise` → `hint: "noise"`); real level meter on the recorder path, "sound but no words for 3 s" on Web Speech (accepted, DECISIONS #71). Barge-in: `VoiceController.ts`. Off-topic: `OT_*` | Barge-in and noise need a real-device check (manual M-list) | voice-engineer |
+| F16c Language-switch offer (two answers in another language) | P2 | DONE | `engine/lang_detect.py`, `engine/state_machine.py`; `tests/engine/test_lang_offer.py`; scenario (English session, two Hindi answers → offer, decline); DECISIONS #72 | — | dialogue-engineer |
 | F17 Scholarship cause | P2 | DONE | `SCH_LINKED_NOT_SEEDED`; `COV_scholarship`; `scheme.scholarship` tile | — | knowledge-curator |
-| F18 Photo → OCR → trigger | P2 | MISSING | No OCR route or UI | Not built. `/api/providers` reports `ocr: sarvam/gemini` when a key is set although no OCR exists | platform-engineer (endpoint), interface-engineer (camera UI), dialogue-engineer (decoder reuse) |
-| F19 One regional language (Kannada) | P2 | IN PROGRESS | Working tree: `i18n/kn.json`, `LangChoice.tsx`, Kannada fonts, `kn` in causes/helplines/labels, `test_slip_kannada.py`; e2e `10_kannada.spec.ts` (2/2 pass against a container built from the working tree); scenarios `KN_G1_voice`, `KN_G1_tap`, `KN_G3_voice`, `KN_G3_tap` pass | Being built by interface-, documents-, knowledge- and voice-engineer; needs a fluent reviewer (docs/02 F19) | interface-engineer (lead) |
-| F20 Helper case list + "Did it work?" outcome | P2 | PARTIAL | `screens/Saved.tsx`, `POST /api/outcome`; new e2e `09` (Nahi → escalation letter, `/api/stats` `outcomes.not_resolved` goes up) | S9 "Nahi" should also show the next alternative cause's checks (not stored or shown). "Abhi gaye nahi" speaks office + sentence but not the documents. No separate helper case list (same device list) | interface-engineer |
+| F18 Photo → OCR → trigger | P2 | DONE (keyed) | `api/ocr.py`, `providers/ocr_base.py`, `providers/ocr_gemini.py` (redacted text, 8 s timeout + breaker, image never stored, ≤2 MB); `tests/test_api_ocr.py`; "Photo of SMS/passbook" button in `screens/StatusText.tsx` shown only when `/api/providers.ocr != "off"`; keyless container reports `ocr: "off"` | Not run against a live Gemini key. No Sarvam vision endpoint is documented (DECISIONS #72) | platform-engineer / interface-engineer |
+| F19 One regional language (Kannada) | P2 | DONE (awaiting fluent review) | `i18n/kn.json`, `LangChoice.tsx`, Kannada fonts, `kn` in causes/helplines/labels/prompts, `test_slip_kannada.py`; e2e `10_kannada` (2 tests) and the Kannada case in `11_spoken_controls`; scenarios `KN_*` | All Kannada text is machine-written; a fluent reviewer must sign off (`labels.yaml` `kn_reviewed: false`, checklist in `docs/VERIFICATION_LOG.md`) | team (fluent reviewer) |
+| F20 Helper case list + "Did it work?" outcome | P2 | PARTIAL | `screens/Saved.tsx`, `storage/savedSlips.ts`, `POST /api/outcome`; "Nahi" shows the escalation letter **and** the next likely cause's checks (`alternatives` saved with the slip); "Abhi gaye nahi" also speaks the documents; e2e `09` (Nahi → escalation letter, stats count) | No separate helper case list beyond saved slips on this device (HANDOFF §6 backlog) | interface-engineer |
 | F21 Offline profile (Vosk + service-worker caching) | P2 | PARTIAL | `vite.config.ts` VitePWA precaches the shell + fonts, audio CacheFirst | No `offline` compose profile, no Vosk; `/api/turn` needs the server. (Piper is rejected for licence reasons, DECISIONS #41) | platform-engineer / voice-engineer |
 | F24 Pre-filled Aadhaar seeding consent form | P1 | DONE | `consent_form.html.j2`, `forms.yaml`; `test_slip_api.py` (bank-name prefill), slip privacy tests; new e2e `09` G5 (bank-form button → `consent_form` request → `%PDF-`; "form ready" on Explanation) | — | documents-engineer |
-| F25 "Practice what to say" | P0 | PARTIAL | `components/PracticeButton.tsx` (button, phrase by phrase with pauses, clerk English); e2e `09` exercises the button | No keys: not slowed. It uses the normal 0.9 synth rate; the spec says ~0.85× and DECISIONS #35/#56 say pace 0.8 clips. No slow practice clips are pre-rendered (no `causes/*` clips in the image; `practice.mp3` returned 404 for an undecided session, decided-session behaviour without a key not curled) | voice-engineer |
+| F25 "Practice what to say" | P0 | DONE (code + e2e) | `components/PracticeButton.tsx`, `voice/practice.ts` (speechSynthesis rate 0.8, normal clips at 0.85×, phrase by phrase with 1.2 s pauses, clerk English at normal rate); `GET /api/case/{id}/practice.mp3` (slow clip → Sarvam slow TTS → 404 for the browser fallback), `test_voice_api.py`; e2e `09` | No slow practice clips pre-rendered yet (see F2) | voice-engineer |
 | F26 Known state outages | P1 | DONE | `outages.yaml`; `G7_voice` / `G7_mishear` (injected active outage), `G7_resolved`, `OUTAGE_stale` | Live Odisha entry is `resolved` (DECISIONS #48); re-check before the demo | knowledge-curator |
 | F28 "Why this answer?" panel | P1 | DONE | `components/WhyPanel.tsx`; e2e `02` (open after demo), `09` (helper default open) | — | interface-engineer |
-| F29 Anonymous stats page | P1 | PARTIAL | `store/stats.py`, `/api/stats`, Providers screen; `test_api_turn.py` (tester tag T3); e2e `09` | No scenario accuracy on the Providers screen (docs/08 §8.4). No real user data yet | interface-engineer (show accuracy); platform-engineer (expose it) |
+| F29 Anonymous stats page | P1 | DONE | `store/stats.py`, `/api/stats` incl. `scenario_results` (from `backend/app/data/scenario_results.json`, written by `run_scenarios.py`); Providers screen shows passed/total, cause and golden accuracy and run date (`screens/Providers.tsx`); e2e `09` | No real user data yet | — |
 | F30 Tap-only path | P0 | DONE | `G1_tap`…`G7_tap`; e2e `03_tap_only_g3`, `04_mic_denied` | — | dialogue-engineer / interface-engineer |
 | F31 Global controls + spoken commands | P0 | DONE | `CTRL_*` scenarios; e2e `08` (bar, browser back, spoken "dobara") | Spoken controls on the status-text step are not automated (M4 manual) | dialogue-engineer / interface-engineer |
 | F32 "Another problem?" + "Did it work?" | P1 | DONE | `TP_then_second_problem`; new e2e `09` (two-problem → `another.yes` resumes the queued problem; Saved → outcome) | — | dialogue-engineer / interface-engineer |
@@ -76,7 +89,7 @@ Flow items take the priority of their feature.
 | S6 Explanation order, cards, practice, form line, source, Why | P0 | DONE (practice partial, see F25) | e2e `09` G5 | See F25 | interface-engineer |
 | S7 Slip, buttons confirmed aloud, form, escalation, another problem | P0 | DONE | `Slip.tsx` `confirmAloud`; e2e `02`, `09` | — | interface-engineer |
 | S8 Done | P0 | DONE | e2e `07` (09_done) | — | interface-engineer |
-| S9 Returning: Did it work? | P1 | PARTIAL | e2e `09` saved slip | See F20 | interface-engineer |
+| S9 Returning: Did it work? | P1 | PARTIAL | e2e `09` saved slip; Nahi → escalation + next cause's checks | No separate helper case list (see F20) | interface-engineer |
 | Branch: state-side | P0 | DONE | `G2_*`; e2e `09` | — | dialogue-engineer |
 | Branch: known outage | P1 | DONE | `G7_*` | — | dialogue-engineer |
 | Branch: marked dead / migrated | P0 | DONE | `COV_marked_dead` | — | dialogue-engineer |
@@ -89,28 +102,28 @@ Flow items take the priority of their feature.
 | Failure: no speech recognition | P0 | DONE | e2e `03` (recogniser absent → tiles-only, `hint_no_speech`) | — | voice-engineer |
 | Failure: mic denied | P0 | DONE | e2e `04` | — | voice-engineer |
 | Failure: silence 8 s | P1 | DONE | e2e `09` silence | — | voice-engineer |
-| Failure: noise | P1 | PARTIAL | `WebSpeechIn.ts` approximation | See F16b | voice-engineer |
-| Failure: no Hindi TTS voice | P0 | PARTIAL | Text-only fallback exists | No pre-rendered clips (F2) | voice-engineer |
+| Failure: noise | P1 | DONE | `useVoiceDriver.ts` noise hint; Web Speech approximation accepted (DECISIONS #71) | Real-device check | voice-engineer |
+| Failure: no Hindi TTS voice | P0 | PARTIAL | Text-only fallback exists; providers label now honest (`tts: browser` + note) | No pre-rendered clips (F2) | team + voice-engineer |
 | Failure: provider error / slow (breaker) | P0 | DONE (code + unit) | `providers/base.py` circuit breaker; `test_voice_api.py` | — | platform-engineer |
 | Failure: network lost | P0 | DONE | e2e `05_network_drop` | — | interface-engineer |
 | Failure: server restarted | P0 | DONE (code) | `useConversation.ts` `session_not_found` → new session + replay | No automated test; M7 not run | interface-engineer |
 | Failure: refresh / back | P0 | DONE | e2e `06`, `08` browser back | — | interface-engineer |
 | Failure: PDF render fails → print | P0 | DONE (code) | `Slip.tsx` `doPdf` catch → `doPrint` | No automated test | interface-engineer |
 | §7 Helper: third-person prompts | P1 | DONE | `helper.*` prompts | — | dialogue-engineer |
-| §7 Helper: English UI, Hindi speech | P1 | PARTIAL | — | Speech follows the UI language (F12) | interface-engineer |
+| §7 Helper: English UI, Hindi speech | P1 | DONE (code) | `App.tsx` keeps speech in the session language when the helper UI is English (DECISIONS #71) | No automated check of the spoken language | interface-engineer |
 | §7 Helper: typing | P1 | DONE | e2e `09` | — | interface-engineer |
 | §7 Helper: status text after confirm | P1 | DONE | e2e `09`, `HM_typed_story` | — | dialogue-engineer |
 | §7 Helper: Why default + footer | P1 | DONE | e2e `09` | — | interface / documents |
 | §7 Helper: case in under 2 minutes | P1 | PARTIAL | e2e helper walk runs in seconds with stubs | Not measured with a trained helper | team (user tests) |
 | §8 Judge: 60-second demo button | P0 | DONE | e2e `02` | — | interface-engineer |
-| §8 Judge: 4 cards, 1.5×, captions, mishearing | P0 | PARTIAL | e2e `09` | 7 cards, no 1.5× (F8) | interface-engineer |
+| §8 Judge: 4 cards, 1.5×, captions, mishearing | P0 | DONE (code + e2e) | `DemoPicker.tsx` `PICKER` (G1, G2, G3, G5; + G1-KN in Kannada UI); demo rate 1.5× (`voice/practice.ts`); e2e `02`, `09` | Real-speech timing to be measured once | interface-engineer |
 | §8 Judge: ends on slip, Why open, Try it live | P0 | DONE | e2e `02`, `09` | — | interface-engineer |
-| §8 Judge: Providers + stats + scenario accuracy | P1 | PARTIAL | e2e `09` | No scenario accuracy (F29) | interface-engineer |
+| §8 Judge: Providers + stats + scenario accuracy | P1 | DONE | `screens/Providers.tsx` + `/api/stats` `scenario_results`; e2e `09` | — | interface-engineer |
 | §11.1 G1–G7 by voice and tiles ≤6 turns | P0 | DONE (automated) | 21 golden scenarios; e2e `03`, `04` | Live voice run M1 not recorded | qa-evaluator |
 | §11.2 Mic denied completes with tiles | P0 | DONE | e2e `04` | — | — |
 | §11.3 Confirm "Nahi" → only the wrong slot | P0 | DONE | `CF_*` | — | — |
 | §11.4 Peeche / restart / repeat | P0 | DONE | `CTRL_*`; e2e `08` | — | — |
-| §11.5 Spoken controls in every listening state | P0 | PARTIAL | `CTRL_dobara_spoken` (confirm), `CTRL_wapas_spoken` (question), `CTRL_shuru_se_spoken` (explanation); e2e `08` "dobara" | Tell and status-text states not automated; M4 not run | qa-evaluator |
+| §11.5 Spoken controls in every listening state | P0 | DONE | `CTRL_*_spoken` scenarios; e2e `08` ("dobara") and `11_spoken_controls` (tell, helper status-text, Kannada) | M4 on a real device not run | qa-evaluator |
 | §11.6 12-digit number never in response/log/slip | P0 | DONE | `SN_*`, slip privacy tests, e2e `08`; container-log grep on 30 Nov: 0 matches | Real-phone M5 not run | qa-evaluator |
 | §11.7 Network kill loses no answers | P0 | DONE | e2e `05` | — | — |
 | §11.8 Refresh on any screen resumes | P0 | DONE | e2e `06` (tell, confirm, question, explanation, slip) | — | — |
@@ -120,14 +133,16 @@ Flow items take the priority of their feature.
 
 ## 3. Counts
 
+As of the 30 Nov evening update (commit `c61421c`).
+
 | Priority | DONE | PARTIAL | MISSING | IN PROGRESS |
 |---|---|---|---|---|
-| Features P0 (F1, F2, F3a, F4–F10, F16a, F25, F30, F31) | 11 | 3 (F2, F8, F25) | 0 | 0 |
-| Features P1 (F3b, F11–F16b, F24, F26, F28, F29, F32) | 9 | 3 (F12, F16b, F29) | 0 | 0 |
-| Features P2 (F16c, F17–F21) | 1 | 2 (F20, F21) | 2 (F16c, F18) | 1 (F19) |
+| Features P0 (F1, F2, F3a, F4–F10, F16a, F25, F30, F31) | 13 | 1 (F2: clips need a Sarvam key) | 0 | 0 |
+| Features P1 (F3b, F11–F16b, F24, F26, F28, F29, F32) | 12 | 0 | 0 | 0 |
+| Features P2 (F16c, F17–F21) | 4 | 2 (F20, F21) | 0 | 0 |
 | Features R3 (F22, F23, F27, R3) | 0 | 0 | 4 | 0 |
-| Flow items P0 (35 rows) | 32 | 3 | 0 | 0 |
-| Flow items P1 (16 rows) | 10 | 6 | 0 | 0 |
+| Flow items P0 (35 rows) | 34 | 1 (no Hindi TTS voice → clips) | 0 | 0 |
+| Flow items P1 (16 rows) | 13 | 3 (S9, helper <2 min, median time to slip) | 0 | 0 |
 
 ## 4. Prioritised gaps
 
