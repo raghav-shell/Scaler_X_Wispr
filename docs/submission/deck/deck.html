@@ -66,6 +66,11 @@ td:first-child { font-weight: 700; }
 .pfoot { position:absolute; left:72px; right:72px; bottom:26px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); font-weight:700; }
 .pfoot span { display:flex; align-items:center; gap:8px; }
 .apx { background: var(--ink); color:#fff; padding:3px 10px; border-radius:999px; font-size:11px; letter-spacing:.1em; }
+
+/* PDF-safe: blurred shadows are rasterised (and mis-placed on zoomed slides) by PDF viewers. Use hairlines. */
+* { box-shadow: none !important; }
+.card, .tbl { border: 1px solid rgba(31,36,48,.09); }
+.light [style*="background:#fff"], .s:not(.dark):not(.dusk) [style*="background:#fff"] { border: 1px solid rgba(31,36,48,.09); }
 </style>
 </head>
 <body>
