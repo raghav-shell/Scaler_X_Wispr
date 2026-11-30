@@ -162,10 +162,15 @@ test.describe("tiles only", () => {
     await expect(page.locator(sel.screenNamed("explanation"))).toBeVisible();
     await page.waitForTimeout(1500);
     const n0 = await page.evaluate(() => (window as any).__spoken.length);
+    // With pre-rendered clips the slow practice clip plays (F25); without them, speechSynthesis speaks.
+    let slowClip = false;
+    page.on("request", (r) => { if (/ask_slow\.mp3|practice\.mp3/.test(r.url())) slowClip = true; });
     await page.locator(sel.action("practice")).click();
-    await expect.poll(() => page.evaluate(() => (window as any).__spoken.length)).toBeGreaterThan(n0);
-    const sayHi = await page.evaluate(() => (window as any).__spoken.at(-1).text as string);
-    expect(sayHi.length).toBeGreaterThan(10);
+    await expect.poll(async () => slowClip || (await page.evaluate(() => (window as any).__spoken.length)) > n0).toBe(true);
+    if (!slowClip) {
+      const sayHi = await page.evaluate(() => (window as any).__spoken.at(-1).text as string);
+      expect(sayHi.length).toBeGreaterThan(10);
+    }
   });
 });
 

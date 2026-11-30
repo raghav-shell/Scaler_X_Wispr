@@ -1,0 +1,3754 @@
+{
+ "version": 1,
+ "voice": {
+  "model": "bulbul:v4-flash",
+  "speaker": "aparna_hi_customer",
+  "pace": 0.9,
+  "pace_slow": 0.8,
+  "lang": "hi-IN",
+  "speakers": {
+   "hi-IN": "aparna_hi_customer",
+   "kn-IN": "chaitra_kn_conversation"
+  }
+ },
+ "clips": {
+  "causes/AADHAAR_MAPPED_OTHER_ACCOUNT/ask.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.ask",
+   "lang": "hi",
+   "text_hash": "314a2c38d3415708",
+   "slow": false,
+   "bytes": 99056
+  },
+  "causes/AADHAAR_MAPPED_OTHER_ACCOUNT/ask_slow.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.ask_slow",
+   "lang": "hi",
+   "text_hash": "0bcb09617b7413a1",
+   "slow": true,
+   "bytes": 107833
+  },
+  "causes/AADHAAR_MAPPED_OTHER_ACCOUNT/explain.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.explain",
+   "lang": "hi",
+   "text_hash": "1777c7f1e0f507d4",
+   "slow": false,
+   "bytes": 138762
+  },
+  "causes/AADHAAR_MAPPED_OTHER_ACCOUNT/office.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.office",
+   "lang": "hi",
+   "text_hash": "6832d643eedfdd49",
+   "slow": false,
+   "bytes": 41795
+  },
+  "causes/AADHAAR_NOT_SEEDED_NPCI/ask.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.ask",
+   "lang": "hi",
+   "text_hash": "32bb0ea0cccf8217",
+   "slow": false,
+   "bytes": 89025
+  },
+  "causes/AADHAAR_NOT_SEEDED_NPCI/ask_slow.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.ask_slow",
+   "lang": "hi",
+   "text_hash": "a4ea898de3f59fdb",
+   "slow": true,
+   "bytes": 106579
+  },
+  "causes/AADHAAR_NOT_SEEDED_NPCI/explain.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.explain",
+   "lang": "hi",
+   "text_hash": "407b77091ace1ab9",
+   "slow": false,
+   "bytes": 134582
+  },
+  "causes/AADHAAR_NOT_SEEDED_NPCI/office.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.office",
+   "lang": "hi",
+   "text_hash": "ab3ba9ef72ac3ec1",
+   "slow": false,
+   "bytes": 42213
+  },
+  "causes/ACCOUNT_CLOSED_OR_INVALID/ask.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.ask",
+   "lang": "hi",
+   "text_hash": "9c8976e8da6727f8",
+   "slow": false,
+   "bytes": 76068
+  },
+  "causes/ACCOUNT_CLOSED_OR_INVALID/ask_slow.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.ask_slow",
+   "lang": "hi",
+   "text_hash": "1c58133a838481c0",
+   "slow": true,
+   "bytes": 82337
+  },
+  "causes/ACCOUNT_CLOSED_OR_INVALID/explain.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.explain",
+   "lang": "hi",
+   "text_hash": "62c9d3af49190516",
+   "slow": false,
+   "bytes": 96130
+  },
+  "causes/ACCOUNT_CLOSED_OR_INVALID/office.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.office",
+   "lang": "hi",
+   "text_hash": "2216fd50dd2ddbfe",
+   "slow": false,
+   "bytes": 158406
+  },
+  "causes/BANK_KYC_FROZEN/ask.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.ask",
+   "lang": "hi",
+   "text_hash": "8ad19ffa74e69e38",
+   "slow": false,
+   "bytes": 83173
+  },
+  "causes/BANK_KYC_FROZEN/ask_slow.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.ask_slow",
+   "lang": "hi",
+   "text_hash": "940271ac521fcfe5",
+   "slow": true,
+   "bytes": 95294
+  },
+  "causes/BANK_KYC_FROZEN/explain.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.explain",
+   "lang": "hi",
+   "text_hash": "abf4cd63d5a51d1f",
+   "slow": false,
+   "bytes": 135836
+  },
+  "causes/BANK_KYC_FROZEN/office.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.office",
+   "lang": "hi",
+   "text_hash": "ab3ba9ef72ac3ec1",
+   "slow": false,
+   "bytes": 37616
+  },
+  "causes/LPG_AUTH_FAILING/ask.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.ask",
+   "lang": "hi",
+   "text_hash": "08c305db60a8806a",
+   "slow": false,
+   "bytes": 130403
+  },
+  "causes/LPG_AUTH_FAILING/ask_slow.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.ask_slow",
+   "lang": "hi",
+   "text_hash": "c0bc0fa57461828b",
+   "slow": true,
+   "bytes": 158824
+  },
+  "causes/LPG_AUTH_FAILING/explain.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.explain",
+   "lang": "hi",
+   "text_hash": "2a15b9935ea2b661",
+   "slow": false,
+   "bytes": 195604
+  },
+  "causes/LPG_AUTH_FAILING/office.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.office",
+   "lang": "hi",
+   "text_hash": "7ea8b638b679a363",
+   "slow": false,
+   "bytes": 29257
+  },
+  "causes/LPG_CONNECTION_LOCKED/ask.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.ask",
+   "lang": "hi",
+   "text_hash": "5f2df1d6e578e2a1",
+   "slow": false,
+   "bytes": 108669
+  },
+  "causes/LPG_CONNECTION_LOCKED/ask_slow.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.ask_slow",
+   "lang": "hi",
+   "text_hash": "5c36aeac6822aed9",
+   "slow": true,
+   "bytes": 130403
+  },
+  "causes/LPG_CONNECTION_LOCKED/explain.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.explain",
+   "lang": "hi",
+   "text_hash": "8b0d5b2eca818373",
+   "slow": false,
+   "bytes": 147121
+  },
+  "causes/LPG_CONNECTION_LOCKED/office.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.office",
+   "lang": "hi",
+   "text_hash": "7ea8b638b679a363",
+   "slow": false,
+   "bytes": 32182
+  },
+  "causes/LPG_NOT_AUTHENTICATED/ask.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.ask",
+   "lang": "hi",
+   "text_hash": "e57c3640fe7f4ce8",
+   "slow": false,
+   "bytes": 100310
+  },
+  "causes/LPG_NOT_AUTHENTICATED/ask_slow.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.ask_slow",
+   "lang": "hi",
+   "text_hash": "4ec3b12b66837b91",
+   "slow": true,
+   "bytes": 133329
+  },
+  "causes/LPG_NOT_AUTHENTICATED/explain.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.explain",
+   "lang": "hi",
+   "text_hash": "78369232a9e591e9",
+   "slow": false,
+   "bytes": 178468
+  },
+  "causes/LPG_NOT_AUTHENTICATED/office.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.office",
+   "lang": "hi",
+   "text_hash": "6c1c2f8fcb78d9ac",
+   "slow": false,
+   "bytes": 83173
+  },
+  "causes/LPG_SUBSIDY_NOT_CREDITED/ask.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.ask",
+   "lang": "hi",
+   "text_hash": "5986c84a3eba91f4",
+   "slow": false,
+   "bytes": 134582
+  },
+  "causes/LPG_SUBSIDY_NOT_CREDITED/ask_slow.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.ask_slow",
+   "lang": "hi",
+   "text_hash": "73c2a029ef7031d6",
+   "slow": true,
+   "bytes": 178468
+  },
+  "causes/LPG_SUBSIDY_NOT_CREDITED/explain.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.explain",
+   "lang": "hi",
+   "text_hash": "d5f478ec623b4a7a",
+   "slow": false,
+   "bytes": 134582
+  },
+  "causes/LPG_SUBSIDY_NOT_CREDITED/office.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.office",
+   "lang": "hi",
+   "text_hash": "87c51f2dfcd24e84",
+   "slow": false,
+   "bytes": 58932
+  },
+  "causes/NAME_DOB_MISMATCH/ask.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.ask",
+   "lang": "hi",
+   "text_hash": "03f0bfbc3f9c1394",
+   "slow": false,
+   "bytes": 125805
+  },
+  "causes/NAME_DOB_MISMATCH/ask_slow.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.ask_slow",
+   "lang": "hi",
+   "text_hash": "999cf657de1de73e",
+   "slow": true,
+   "bytes": 130403
+  },
+  "causes/NAME_DOB_MISMATCH/explain.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.explain",
+   "lang": "hi",
+   "text_hash": "fc71ebdf28a87b15",
+   "slow": false,
+   "bytes": 97384
+  },
+  "causes/NAME_DOB_MISMATCH/office.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.office",
+   "lang": "hi",
+   "text_hash": "2dc4a581e8b9e3f1",
+   "slow": false,
+   "bytes": 94876
+  },
+  "causes/PEN_BIOMETRIC_FAIL_VERIFICATION/ask.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.ask",
+   "lang": "hi",
+   "text_hash": "d66af6aa7e2211b5",
+   "slow": false,
+   "bytes": 144613
+  },
+  "causes/PEN_BIOMETRIC_FAIL_VERIFICATION/ask_slow.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.ask_slow",
+   "lang": "hi",
+   "text_hash": "1628018cdeb40333",
+   "slow": true,
+   "bytes": 160914
+  },
+  "causes/PEN_BIOMETRIC_FAIL_VERIFICATION/explain.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.explain",
+   "lang": "hi",
+   "text_hash": "0dc2847a06eea1fc",
+   "slow": false,
+   "bytes": 118700
+  },
+  "causes/PEN_BIOMETRIC_FAIL_VERIFICATION/office.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.office",
+   "lang": "hi",
+   "text_hash": "a84f192e8bec76bb",
+   "slow": false,
+   "bytes": 97384
+  },
+  "causes/PEN_LIFE_CERT_NOT_RECORDED/ask.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.ask",
+   "lang": "hi",
+   "text_hash": "50e999f6553032db",
+   "slow": false,
+   "bytes": 103235
+  },
+  "causes/PEN_LIFE_CERT_NOT_RECORDED/ask_slow.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.ask_slow",
+   "lang": "hi",
+   "text_hash": "b28b9166a2e2f76f",
+   "slow": true,
+   "bytes": 111177
+  },
+  "causes/PEN_LIFE_CERT_NOT_RECORDED/explain.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.explain",
+   "lang": "hi",
+   "text_hash": "a62f07cc7e5b2f8e",
+   "slow": false,
+   "bytes": 126223
+  },
+  "causes/PEN_LIFE_CERT_NOT_RECORDED/office.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.office",
+   "lang": "hi",
+   "text_hash": "239bfff60ec34f93",
+   "slow": false,
+   "bytes": 77740
+  },
+  "causes/PEN_MARKED_DEAD_OR_MIGRATED/ask.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask",
+   "lang": "hi",
+   "text_hash": "2e130f7864875fd6",
+   "slow": false,
+   "bytes": 131657
+  },
+  "causes/PEN_MARKED_DEAD_OR_MIGRATED/ask_slow.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask_slow",
+   "lang": "hi",
+   "text_hash": "18051ecb1374499c",
+   "slow": true,
+   "bytes": 142942
+  },
+  "causes/PEN_MARKED_DEAD_OR_MIGRATED/explain.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.explain",
+   "lang": "hi",
+   "text_hash": "2c35c894dc3f582f",
+   "slow": false,
+   "bytes": 110341
+  },
+  "causes/PEN_MARKED_DEAD_OR_MIGRATED/office.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.office",
+   "lang": "hi",
+   "text_hash": "87ad981e99487dba",
+   "slow": false,
+   "bytes": 74814
+  },
+  "causes/PMK_EKYC_PENDING/ask.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.ask",
+   "lang": "hi",
+   "text_hash": "2342f42f8920e117",
+   "slow": false,
+   "bytes": 39288
+  },
+  "causes/PMK_EKYC_PENDING/ask_slow.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.ask_slow",
+   "lang": "hi",
+   "text_hash": "88e78a2c39d1f496",
+   "slow": true,
+   "bytes": 48901
+  },
+  "causes/PMK_EKYC_PENDING/explain.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.explain",
+   "lang": "hi",
+   "text_hash": "9efef9641f9d8238",
+   "slow": false,
+   "bytes": 106161
+  },
+  "causes/PMK_EKYC_PENDING/office.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.office",
+   "lang": "hi",
+   "text_hash": "a835b0cb763b880c",
+   "slow": false,
+   "bytes": 123297
+  },
+  "causes/PMK_LAND_SEEDING_PENDING/ask.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.ask",
+   "lang": "hi",
+   "text_hash": "fb04e3a91d7e319a",
+   "slow": false,
+   "bytes": 59350
+  },
+  "causes/PMK_LAND_SEEDING_PENDING/ask_slow.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.ask_slow",
+   "lang": "hi",
+   "text_hash": "005b99643fba93af",
+   "slow": true,
+   "bytes": 66037
+  },
+  "causes/PMK_LAND_SEEDING_PENDING/explain.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.explain",
+   "lang": "hi",
+   "text_hash": "ed8c35bf624c636b",
+   "slow": false,
+   "bytes": 76068
+  },
+  "causes/PMK_LAND_SEEDING_PENDING/office.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.office",
+   "lang": "hi",
+   "text_hash": "881ed393bc37b65d",
+   "slow": false,
+   "bytes": 49319
+  },
+  "causes/SCH_LINKED_NOT_SEEDED/ask.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.ask",
+   "lang": "hi",
+   "text_hash": "66d55b3e8821e30e",
+   "slow": false,
+   "bytes": 134582
+  },
+  "causes/SCH_LINKED_NOT_SEEDED/ask_slow.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.ask_slow",
+   "lang": "hi",
+   "text_hash": "1497fd3674d8c443",
+   "slow": true,
+   "bytes": 152973
+  },
+  "causes/SCH_LINKED_NOT_SEEDED/explain.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.explain",
+   "lang": "hi",
+   "text_hash": "71965967ffbf0812",
+   "slow": false,
+   "bytes": 145867
+  },
+  "causes/SCH_LINKED_NOT_SEEDED/office.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.office",
+   "lang": "hi",
+   "text_hash": "9c96ff87065ae0b3",
+   "slow": false,
+   "bytes": 19226
+  },
+  "causes/STATE_SIDE_BLOCK/ask.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.ask",
+   "lang": "hi",
+   "text_hash": "96d003be171eb18c",
+   "slow": false,
+   "bytes": 123297
+  },
+  "causes/STATE_SIDE_BLOCK/ask_slow.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.ask_slow",
+   "lang": "hi",
+   "text_hash": "bfdc8f4e36f541f1",
+   "slow": true,
+   "bytes": 122462
+  },
+  "causes/STATE_SIDE_BLOCK/explain.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.explain",
+   "lang": "hi",
+   "text_hash": "4fb4cc619789f2f1",
+   "slow": false,
+   "bytes": 135836
+  },
+  "causes/STATE_SIDE_BLOCK/office.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.office",
+   "lang": "hi",
+   "text_hash": "0729a1773d972160",
+   "slow": false,
+   "bytes": 131657
+  },
+  "causes/UNKNOWN_GENERAL_CHECK/ask.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.ask",
+   "lang": "hi",
+   "text_hash": "f9d58cc2070a6d17",
+   "slow": false,
+   "bytes": 194351
+  },
+  "causes/UNKNOWN_GENERAL_CHECK/ask_slow.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.ask_slow",
+   "lang": "hi",
+   "text_hash": "ce95c024aa6ee4b8",
+   "slow": true,
+   "bytes": 200620
+  },
+  "causes/UNKNOWN_GENERAL_CHECK/explain.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.explain",
+   "lang": "hi",
+   "text_hash": "6c07a694ac1058d2",
+   "slow": false,
+   "bytes": 135836
+  },
+  "causes/UNKNOWN_GENERAL_CHECK/office.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.office",
+   "lang": "hi",
+   "text_hash": "bcd5720b7e12a2ca",
+   "slow": false,
+   "bytes": 29257
+  },
+  "causes/kn/AADHAAR_MAPPED_OTHER_ACCOUNT/ask.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.ask",
+   "lang": "kn",
+   "text_hash": "276837cd45aa9724",
+   "slow": false,
+   "bytes": 129985
+  },
+  "causes/kn/AADHAAR_MAPPED_OTHER_ACCOUNT/ask_slow.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.ask_slow",
+   "lang": "kn",
+   "text_hash": "e034948ff8076f1c",
+   "slow": true,
+   "bytes": 157570
+  },
+  "causes/kn/AADHAAR_MAPPED_OTHER_ACCOUNT/explain.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.explain",
+   "lang": "kn",
+   "text_hash": "5d9ff8f0de5b28b0",
+   "slow": false,
+   "bytes": 122880
+  },
+  "causes/kn/AADHAAR_MAPPED_OTHER_ACCOUNT/office.mp3": {
+   "key": "cause.AADHAAR_MAPPED_OTHER_ACCOUNT.office",
+   "lang": "kn",
+   "text_hash": "4c76124654b61974",
+   "slow": false,
+   "bytes": 59350
+  },
+  "causes/kn/AADHAAR_NOT_SEEDED_NPCI/ask.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.ask",
+   "lang": "kn",
+   "text_hash": "0ce0e3af728ef9c3",
+   "slow": false,
+   "bytes": 86099
+  },
+  "causes/kn/AADHAAR_NOT_SEEDED_NPCI/ask_slow.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.ask_slow",
+   "lang": "kn",
+   "text_hash": "018e0998e94a5f53",
+   "slow": true,
+   "bytes": 112431
+  },
+  "causes/kn/AADHAAR_NOT_SEEDED_NPCI/explain.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.explain",
+   "lang": "kn",
+   "text_hash": "bcd485f656cbc7da",
+   "slow": false,
+   "bytes": 147121
+  },
+  "causes/kn/AADHAAR_NOT_SEEDED_NPCI/office.mp3": {
+   "key": "cause.AADHAAR_NOT_SEEDED_NPCI.office",
+   "lang": "kn",
+   "text_hash": "378090d5efb6c799",
+   "slow": false,
+   "bytes": 42213
+  },
+  "causes/kn/ACCOUNT_CLOSED_OR_INVALID/ask.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.ask",
+   "lang": "kn",
+   "text_hash": "2aa86c177db2a0c6",
+   "slow": false,
+   "bytes": 101564
+  },
+  "causes/kn/ACCOUNT_CLOSED_OR_INVALID/ask_slow.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.ask_slow",
+   "lang": "kn",
+   "text_hash": "71adc5834f54da23",
+   "slow": true,
+   "bytes": 130403
+  },
+  "causes/kn/ACCOUNT_CLOSED_OR_INVALID/explain.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.explain",
+   "lang": "kn",
+   "text_hash": "ef88534b88e7ce8e",
+   "slow": false,
+   "bytes": 113266
+  },
+  "causes/kn/ACCOUNT_CLOSED_OR_INVALID/office.mp3": {
+   "key": "cause.ACCOUNT_CLOSED_OR_INVALID.office",
+   "lang": "kn",
+   "text_hash": "e397f8b05c865ac3",
+   "slow": false,
+   "bytes": 170109
+  },
+  "causes/kn/BANK_KYC_FROZEN/ask.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.ask",
+   "lang": "kn",
+   "text_hash": "ac9d713987993364",
+   "slow": false,
+   "bytes": 101982
+  },
+  "causes/kn/BANK_KYC_FROZEN/ask_slow.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.ask_slow",
+   "lang": "kn",
+   "text_hash": "7a3b3ba927a45940",
+   "slow": true,
+   "bytes": 112849
+  },
+  "causes/kn/BANK_KYC_FROZEN/explain.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.explain",
+   "lang": "kn",
+   "text_hash": "d7c53c12ccf19927",
+   "slow": false,
+   "bytes": 152973
+  },
+  "causes/kn/BANK_KYC_FROZEN/office.mp3": {
+   "key": "cause.BANK_KYC_FROZEN.office",
+   "lang": "kn",
+   "text_hash": "378090d5efb6c799",
+   "slow": false,
+   "bytes": 37616
+  },
+  "causes/kn/LPG_AUTH_FAILING/ask.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.ask",
+   "lang": "kn",
+   "text_hash": "f50622e7639f302e",
+   "slow": false,
+   "bytes": 151301
+  },
+  "causes/kn/LPG_AUTH_FAILING/ask_slow.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.ask_slow",
+   "lang": "kn",
+   "text_hash": "41c56093b4f1c87e",
+   "slow": true,
+   "bytes": 155898
+  },
+  "causes/kn/LPG_AUTH_FAILING/explain.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.explain",
+   "lang": "kn",
+   "text_hash": "f938d590a0d8bbab",
+   "slow": false,
+   "bytes": 219846
+  },
+  "causes/kn/LPG_AUTH_FAILING/office.mp3": {
+   "key": "cause.LPG_AUTH_FAILING.office",
+   "lang": "kn",
+   "text_hash": "2983cba9201a2341",
+   "slow": false,
+   "bytes": 42213
+  },
+  "causes/kn/LPG_CONNECTION_LOCKED/ask.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.ask",
+   "lang": "kn",
+   "text_hash": "2ecaa78feed912a5",
+   "slow": false,
+   "bytes": 135836
+  },
+  "causes/kn/LPG_CONNECTION_LOCKED/ask_slow.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.ask_slow",
+   "lang": "kn",
+   "text_hash": "338517048d6de600",
+   "slow": true,
+   "bytes": 151301
+  },
+  "causes/kn/LPG_CONNECTION_LOCKED/explain.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.explain",
+   "lang": "kn",
+   "text_hash": "a6e6ba3b398f5c54",
+   "slow": false,
+   "bytes": 181394
+  },
+  "causes/kn/LPG_CONNECTION_LOCKED/office.mp3": {
+   "key": "cause.LPG_CONNECTION_LOCKED.office",
+   "lang": "kn",
+   "text_hash": "2983cba9201a2341",
+   "slow": false,
+   "bytes": 27585
+  },
+  "causes/kn/LPG_NOT_AUTHENTICATED/ask.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.ask",
+   "lang": "kn",
+   "text_hash": "677502eaa9b41cf4",
+   "slow": false,
+   "bytes": 103235
+  },
+  "causes/kn/LPG_NOT_AUTHENTICATED/ask_slow.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.ask_slow",
+   "lang": "kn",
+   "text_hash": "664a62313755632b",
+   "slow": true,
+   "bytes": 132075
+  },
+  "causes/kn/LPG_NOT_AUTHENTICATED/explain.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.explain",
+   "lang": "kn",
+   "text_hash": "e6355001230474ba",
+   "slow": false,
+   "bytes": 198530
+  },
+  "causes/kn/LPG_NOT_AUTHENTICATED/office.mp3": {
+   "key": "cause.LPG_NOT_AUTHENTICATED.office",
+   "lang": "kn",
+   "text_hash": "69184bef63737b80",
+   "slow": false,
+   "bytes": 101564
+  },
+  "causes/kn/LPG_SUBSIDY_NOT_CREDITED/ask.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.ask",
+   "lang": "kn",
+   "text_hash": "789b6b6ba65ed130",
+   "slow": false,
+   "bytes": 171363
+  },
+  "causes/kn/LPG_SUBSIDY_NOT_CREDITED/ask_slow.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.ask_slow",
+   "lang": "kn",
+   "text_hash": "bffcc2868a9bc3e5",
+   "slow": true,
+   "bytes": 171781
+  },
+  "causes/kn/LPG_SUBSIDY_NOT_CREDITED/explain.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.explain",
+   "lang": "kn",
+   "text_hash": "3f51844a73cfa56a",
+   "slow": false,
+   "bytes": 168855
+  },
+  "causes/kn/LPG_SUBSIDY_NOT_CREDITED/office.mp3": {
+   "key": "cause.LPG_SUBSIDY_NOT_CREDITED.office",
+   "lang": "kn",
+   "text_hash": "f9268f1db26ff70f",
+   "slow": false,
+   "bytes": 67709
+  },
+  "causes/kn/NAME_DOB_MISMATCH/ask.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.ask",
+   "lang": "kn",
+   "text_hash": "0c15a3ca53e628a4",
+   "slow": false,
+   "bytes": 129149
+  },
+  "causes/kn/NAME_DOB_MISMATCH/ask_slow.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.ask_slow",
+   "lang": "kn",
+   "text_hash": "a1728efb8277c00c",
+   "slow": true,
+   "bytes": 163840
+  },
+  "causes/kn/NAME_DOB_MISMATCH/explain.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.explain",
+   "lang": "kn",
+   "text_hash": "026811f952ce13f6",
+   "slow": false,
+   "bytes": 121626
+  },
+  "causes/kn/NAME_DOB_MISMATCH/office.mp3": {
+   "key": "cause.NAME_DOB_MISMATCH.office",
+   "lang": "kn",
+   "text_hash": "9997e7be6969ca0d",
+   "slow": false,
+   "bytes": 73142
+  },
+  "causes/kn/PEN_BIOMETRIC_FAIL_VERIFICATION/ask.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.ask",
+   "lang": "kn",
+   "text_hash": "c2f782b55dd37647",
+   "slow": false,
+   "bytes": 178886
+  },
+  "causes/kn/PEN_BIOMETRIC_FAIL_VERIFICATION/ask_slow.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.ask_slow",
+   "lang": "kn",
+   "text_hash": "3a048cc98ee8698a",
+   "slow": true,
+   "bytes": 192679
+  },
+  "causes/kn/PEN_BIOMETRIC_FAIL_VERIFICATION/explain.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.explain",
+   "lang": "kn",
+   "text_hash": "60582b4d67649acd",
+   "slow": false,
+   "bytes": 137508
+  },
+  "causes/kn/PEN_BIOMETRIC_FAIL_VERIFICATION/office.mp3": {
+   "key": "cause.PEN_BIOMETRIC_FAIL_VERIFICATION.office",
+   "lang": "kn",
+   "text_hash": "24c86dabc47b7a03",
+   "slow": false,
+   "bytes": 69381
+  },
+  "causes/kn/PEN_LIFE_CERT_NOT_RECORDED/ask.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.ask",
+   "lang": "kn",
+   "text_hash": "03f7f926c4c85bca",
+   "slow": false,
+   "bytes": 113266
+  },
+  "causes/kn/PEN_LIFE_CERT_NOT_RECORDED/ask_slow.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.ask_slow",
+   "lang": "kn",
+   "text_hash": "2b86e96cf113462c",
+   "slow": true,
+   "bytes": 133329
+  },
+  "causes/kn/PEN_LIFE_CERT_NOT_RECORDED/explain.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.explain",
+   "lang": "kn",
+   "text_hash": "8032d78998db9f3f",
+   "slow": false,
+   "bytes": 127477
+  },
+  "causes/kn/PEN_LIFE_CERT_NOT_RECORDED/office.mp3": {
+   "key": "cause.PEN_LIFE_CERT_NOT_RECORDED.office",
+   "lang": "kn",
+   "text_hash": "6fdf72fe17220959",
+   "slow": false,
+   "bytes": 83173
+  },
+  "causes/kn/PEN_MARKED_DEAD_OR_MIGRATED/ask.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask",
+   "lang": "kn",
+   "text_hash": "85434d3eaa5df51a",
+   "slow": false,
+   "bytes": 127477
+  },
+  "causes/kn/PEN_MARKED_DEAD_OR_MIGRATED/ask_slow.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.ask_slow",
+   "lang": "kn",
+   "text_hash": "00a072d2a27e917e",
+   "slow": true,
+   "bytes": 157570
+  },
+  "causes/kn/PEN_MARKED_DEAD_OR_MIGRATED/explain.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.explain",
+   "lang": "kn",
+   "text_hash": "c604a52bb059c092",
+   "slow": false,
+   "bytes": 157152
+  },
+  "causes/kn/PEN_MARKED_DEAD_OR_MIGRATED/office.mp3": {
+   "key": "cause.PEN_MARKED_DEAD_OR_MIGRATED.office",
+   "lang": "kn",
+   "text_hash": "0a6ea10ba455139b",
+   "slow": false,
+   "bytes": 73142
+  },
+  "causes/kn/PMK_EKYC_PENDING/ask.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.ask",
+   "lang": "kn",
+   "text_hash": "05e27aa73b5df926",
+   "slow": false,
+   "bytes": 34690
+  },
+  "causes/kn/PMK_EKYC_PENDING/ask_slow.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.ask_slow",
+   "lang": "kn",
+   "text_hash": "0177b3b90886b40d",
+   "slow": true,
+   "bytes": 47229
+  },
+  "causes/kn/PMK_EKYC_PENDING/explain.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.explain",
+   "lang": "kn",
+   "text_hash": "2a3ee42b22e6767b",
+   "slow": false,
+   "bytes": 81920
+  },
+  "causes/kn/PMK_EKYC_PENDING/office.mp3": {
+   "key": "cause.PMK_EKYC_PENDING.office",
+   "lang": "kn",
+   "text_hash": "846466325e07a1f5",
+   "slow": false,
+   "bytes": 113266
+  },
+  "causes/kn/PMK_LAND_SEEDING_PENDING/ask.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.ask",
+   "lang": "kn",
+   "text_hash": "2e4bf441671f03aa",
+   "slow": false,
+   "bytes": 70635
+  },
+  "causes/kn/PMK_LAND_SEEDING_PENDING/ask_slow.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.ask_slow",
+   "lang": "kn",
+   "text_hash": "88ca68c7cf5513ea",
+   "slow": true,
+   "bytes": 85263
+  },
+  "causes/kn/PMK_LAND_SEEDING_PENDING/explain.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.explain",
+   "lang": "kn",
+   "text_hash": "1314f87a35a70962",
+   "slow": false,
+   "bytes": 100310
+  },
+  "causes/kn/PMK_LAND_SEEDING_PENDING/office.mp3": {
+   "key": "cause.PMK_LAND_SEEDING_PENDING.office",
+   "lang": "kn",
+   "text_hash": "889dd787d38071d3",
+   "slow": false,
+   "bytes": 49319
+  },
+  "causes/kn/SCH_LINKED_NOT_SEEDED/ask.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.ask",
+   "lang": "kn",
+   "text_hash": "18e1a3596450c8ec",
+   "slow": false,
+   "bytes": 129985
+  },
+  "causes/kn/SCH_LINKED_NOT_SEEDED/ask_slow.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.ask_slow",
+   "lang": "kn",
+   "text_hash": "7b33912879f25a5e",
+   "slow": true,
+   "bytes": 135000
+  },
+  "causes/kn/SCH_LINKED_NOT_SEEDED/explain.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.explain",
+   "lang": "kn",
+   "text_hash": "d8f54a4d21225aac",
+   "slow": false,
+   "bytes": 175542
+  },
+  "causes/kn/SCH_LINKED_NOT_SEEDED/office.mp3": {
+   "key": "cause.SCH_LINKED_NOT_SEEDED.office",
+   "lang": "kn",
+   "text_hash": "bd73f2e52b9e3dfc",
+   "slow": false,
+   "bytes": 15046
+  },
+  "causes/kn/STATE_SIDE_BLOCK/ask.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.ask",
+   "lang": "kn",
+   "text_hash": "5a2bd185d8af74cc",
+   "slow": false,
+   "bytes": 167183
+  },
+  "causes/kn/STATE_SIDE_BLOCK/ask_slow.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.ask_slow",
+   "lang": "kn",
+   "text_hash": "575c9dc1fb186c16",
+   "slow": true,
+   "bytes": 168855
+  },
+  "causes/kn/STATE_SIDE_BLOCK/explain.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.explain",
+   "lang": "kn",
+   "text_hash": "d161bcdbf0831eaa",
+   "slow": false,
+   "bytes": 158824
+  },
+  "causes/kn/STATE_SIDE_BLOCK/office.mp3": {
+   "key": "cause.STATE_SIDE_BLOCK.office",
+   "lang": "kn",
+   "text_hash": "7ec59d3b2d2cbd36",
+   "slow": false,
+   "bytes": 121626
+  },
+  "causes/kn/UNKNOWN_GENERAL_CHECK/ask.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.ask",
+   "lang": "kn",
+   "text_hash": "a89970f3872c362a",
+   "slow": false,
+   "bytes": 195604
+  },
+  "causes/kn/UNKNOWN_GENERAL_CHECK/ask_slow.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.ask_slow",
+   "lang": "kn",
+   "text_hash": "109f37ed2765ed97",
+   "slow": true,
+   "bytes": 258298
+  },
+  "causes/kn/UNKNOWN_GENERAL_CHECK/explain.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.explain",
+   "lang": "kn",
+   "text_hash": "8033cd40453e647d",
+   "slow": false,
+   "bytes": 134582
+  },
+  "causes/kn/UNKNOWN_GENERAL_CHECK/office.mp3": {
+   "key": "cause.UNKNOWN_GENERAL_CHECK.office",
+   "lang": "kn",
+   "text_hash": "2d289c637b3391f2",
+   "slow": false,
+   "bytes": 36362
+  },
+  "frag/kn/scheme/helper.lpg.mp3": {
+   "key": "helper.frag.scheme.lpg",
+   "lang": "kn",
+   "text_hash": "a5109cb873ad5b51",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/kn/scheme/helper.pension_disability.mp3": {
+   "key": "helper.frag.scheme.pension_disability",
+   "lang": "kn",
+   "text_hash": "1fef78c52acbb878",
+   "slow": false,
+   "bytes": 28003
+  },
+  "frag/kn/scheme/helper.pension_oldage.mp3": {
+   "key": "helper.frag.scheme.pension_oldage",
+   "lang": "kn",
+   "text_hash": "7465163deb8ffb19",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/scheme/helper.pension_unknown.mp3": {
+   "key": "helper.frag.scheme.pension_unknown",
+   "lang": "kn",
+   "text_hash": "06332b82bb6f5de1",
+   "slow": false,
+   "bytes": 25077
+  },
+  "frag/kn/scheme/helper.pension_widow.mp3": {
+   "key": "helper.frag.scheme.pension_widow",
+   "lang": "kn",
+   "text_hash": "498f9cffd08987e0",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/scheme/helper.pm_kisan.mp3": {
+   "key": "helper.frag.scheme.pm_kisan",
+   "lang": "kn",
+   "text_hash": "a7cc10c0b15d6c37",
+   "slow": false,
+   "bytes": 30511
+  },
+  "frag/kn/scheme/helper.scholarship.mp3": {
+   "key": "helper.frag.scheme.scholarship",
+   "lang": "kn",
+   "text_hash": "1d52d86ca23f99e2",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/kn/scheme/helper.unknown.mp3": {
+   "key": "helper.frag.scheme.unknown",
+   "lang": "kn",
+   "text_hash": "d60cfcdaf89f3d83",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/scheme/lpg.mp3": {
+   "key": "frag.scheme.lpg",
+   "lang": "kn",
+   "text_hash": "8a90f4f1a50059d6",
+   "slow": false,
+   "bytes": 33436
+  },
+  "frag/kn/scheme/pension_disability.mp3": {
+   "key": "frag.scheme.pension_disability",
+   "lang": "kn",
+   "text_hash": "d77ba01764aa78ca",
+   "slow": false,
+   "bytes": 40542
+  },
+  "frag/kn/scheme/pension_oldage.mp3": {
+   "key": "frag.scheme.pension_oldage",
+   "lang": "kn",
+   "text_hash": "ad9b6b143f9c1ea5",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/kn/scheme/pension_unknown.mp3": {
+   "key": "frag.scheme.pension_unknown",
+   "lang": "kn",
+   "text_hash": "726c25784c1e700c",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/scheme/pension_widow.mp3": {
+   "key": "frag.scheme.pension_widow",
+   "lang": "kn",
+   "text_hash": "2f1ca51551291e71",
+   "slow": false,
+   "bytes": 30511
+  },
+  "frag/kn/scheme/pm_kisan.mp3": {
+   "key": "frag.scheme.pm_kisan",
+   "lang": "kn",
+   "text_hash": "567b5102ae78944a",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/kn/scheme/scholarship.mp3": {
+   "key": "frag.scheme.scholarship",
+   "lang": "kn",
+   "text_hash": "904c771479891393",
+   "slow": false,
+   "bytes": 32182
+  },
+  "frag/kn/scheme/unknown.mp3": {
+   "key": "frag.scheme.unknown",
+   "lang": "kn",
+   "text_hash": "b488984aecb096f3",
+   "slow": false,
+   "bytes": 35108
+  },
+  "frag/kn/since/1.mp3": {
+   "key": "frag.since.1",
+   "lang": "kn",
+   "text_hash": "834d8940174bd403",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/since/10.mp3": {
+   "key": "frag.since.10",
+   "lang": "kn",
+   "text_hash": "8716f62233b13c7f",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/since/11.mp3": {
+   "key": "frag.since.11",
+   "lang": "kn",
+   "text_hash": "4573cd059e109987",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/since/12.mp3": {
+   "key": "frag.since.12",
+   "lang": "kn",
+   "text_hash": "08bf104f8514ca82",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/since/13.mp3": {
+   "key": "frag.since.13",
+   "lang": "kn",
+   "text_hash": "e92d987f06f0ff45",
+   "slow": false,
+   "bytes": 22151
+  },
+  "frag/kn/since/14.mp3": {
+   "key": "frag.since.14",
+   "lang": "kn",
+   "text_hash": "2aadd07c1a905d80",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/since/15.mp3": {
+   "key": "frag.since.15",
+   "lang": "kn",
+   "text_hash": "eed38cb034dd5aa1",
+   "slow": false,
+   "bytes": 27585
+  },
+  "frag/kn/since/16.mp3": {
+   "key": "frag.since.16",
+   "lang": "kn",
+   "text_hash": "274b3bf9655c4dd9",
+   "slow": false,
+   "bytes": 26331
+  },
+  "frag/kn/since/17.mp3": {
+   "key": "frag.since.17",
+   "lang": "kn",
+   "text_hash": "cf46b11da60228a6",
+   "slow": false,
+   "bytes": 24659
+  },
+  "frag/kn/since/18.mp3": {
+   "key": "frag.since.18",
+   "lang": "kn",
+   "text_hash": "f6cc64e0cc7663c5",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/since/19.mp3": {
+   "key": "frag.since.19",
+   "lang": "kn",
+   "text_hash": "61d9f7eb620cebf4",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/kn/since/2.mp3": {
+   "key": "frag.since.2",
+   "lang": "kn",
+   "text_hash": "2b69f473a9c19068",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/since/20.mp3": {
+   "key": "frag.since.20",
+   "lang": "kn",
+   "text_hash": "c122e37e2def16d7",
+   "slow": false,
+   "bytes": 26331
+  },
+  "frag/kn/since/21.mp3": {
+   "key": "frag.since.21",
+   "lang": "kn",
+   "text_hash": "1eda8b09bc835ae4",
+   "slow": false,
+   "bytes": 26331
+  },
+  "frag/kn/since/22.mp3": {
+   "key": "frag.since.22",
+   "lang": "kn",
+   "text_hash": "ef1180d4c6a89ab6",
+   "slow": false,
+   "bytes": 24659
+  },
+  "frag/kn/since/23.mp3": {
+   "key": "frag.since.23",
+   "lang": "kn",
+   "text_hash": "0961f73507e178a2",
+   "slow": false,
+   "bytes": 28003
+  },
+  "frag/kn/since/24.mp3": {
+   "key": "frag.since.24",
+   "lang": "kn",
+   "text_hash": "cf689f438ce26631",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/kn/since/3.mp3": {
+   "key": "frag.since.3",
+   "lang": "kn",
+   "text_hash": "5d5e429adfda4e19",
+   "slow": false,
+   "bytes": 22151
+  },
+  "frag/kn/since/4.mp3": {
+   "key": "frag.since.4",
+   "lang": "kn",
+   "text_hash": "aba8e48454cacb22",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/since/5.mp3": {
+   "key": "frag.since.5",
+   "lang": "kn",
+   "text_hash": "4639893a04a5076f",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/kn/since/6.mp3": {
+   "key": "frag.since.6",
+   "lang": "kn",
+   "text_hash": "92c6d2f6ec32edcb",
+   "slow": false,
+   "bytes": 22151
+  },
+  "frag/kn/since/7.mp3": {
+   "key": "frag.since.7",
+   "lang": "kn",
+   "text_hash": "829d28a96c824e60",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/kn/since/8.mp3": {
+   "key": "frag.since.8",
+   "lang": "kn",
+   "text_hash": "6972b4bdafb9018c",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/kn/since/9.mp3": {
+   "key": "frag.since.9",
+   "lang": "kn",
+   "text_hash": "01fbe610f9db553f",
+   "slow": false,
+   "bytes": 22987
+  },
+  "frag/kn/since/many.mp3": {
+   "key": "frag.since.many",
+   "lang": "kn",
+   "text_hash": "f9afeec0735531dc",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/kn/tail/credited_cant_withdraw.mp3": {
+   "key": "frag.tail.credited_cant_withdraw",
+   "lang": "kn",
+   "text_hash": "8880bd28c32c790f",
+   "slow": false,
+   "bytes": 57678
+  },
+  "frag/kn/tail/lpg_booking_blocked.mp3": {
+   "key": "frag.tail.lpg_booking_blocked",
+   "lang": "kn",
+   "text_hash": "0a09eb962d216872",
+   "slow": false,
+   "bytes": 45139
+  },
+  "frag/kn/tail/lpg_full_price.mp3": {
+   "key": "frag.tail.lpg_full_price",
+   "lang": "kn",
+   "text_hash": "ebe8ed52b34096fd",
+   "slow": false,
+   "bytes": 42213
+  },
+  "frag/kn/tail/lpg_subsidy_missing.mp3": {
+   "key": "frag.tail.lpg_subsidy_missing",
+   "lang": "kn",
+   "text_hash": "8c06f93a4afdf38e",
+   "slow": false,
+   "bytes": 16300
+  },
+  "frag/kn/tail/never_started.mp3": {
+   "key": "frag.tail.never_started",
+   "lang": "kn",
+   "text_hash": "f37e31eb09ecb620",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/kn/tail/partial.mp3": {
+   "key": "frag.tail.partial",
+   "lang": "kn",
+   "text_hash": "9ffa9bdda5c495e9",
+   "slow": false,
+   "bytes": 16300
+  },
+  "frag/kn/tail/stopped.mp3": {
+   "key": "frag.tail.stopped",
+   "lang": "kn",
+   "text_hash": "fb9a1e998eb32930",
+   "slow": false,
+   "bytes": 9195
+  },
+  "frag/kn/tail/unknown.mp3": {
+   "key": "frag.tail.unknown",
+   "lang": "kn",
+   "text_hash": "06b6dccc6181886b",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/scheme/helper.lpg.mp3": {
+   "key": "helper.frag.scheme.lpg",
+   "lang": "hi",
+   "text_hash": "ab632eb00823bc42",
+   "slow": false,
+   "bytes": 34690
+  },
+  "frag/scheme/helper.pension_disability.mp3": {
+   "key": "helper.frag.scheme.pension_disability",
+   "lang": "hi",
+   "text_hash": "8d128e20f0fdf695",
+   "slow": false,
+   "bytes": 35108
+  },
+  "frag/scheme/helper.pension_oldage.mp3": {
+   "key": "helper.frag.scheme.pension_oldage",
+   "lang": "hi",
+   "text_hash": "102c16212988bcd1",
+   "slow": false,
+   "bytes": 26331
+  },
+  "frag/scheme/helper.pension_unknown.mp3": {
+   "key": "helper.frag.scheme.pension_unknown",
+   "lang": "hi",
+   "text_hash": "56825b4c53dd6d87",
+   "slow": false,
+   "bytes": 13374
+  },
+  "frag/scheme/helper.pension_widow.mp3": {
+   "key": "helper.frag.scheme.pension_widow",
+   "lang": "hi",
+   "text_hash": "664646b57ca6588a",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/scheme/helper.pm_kisan.mp3": {
+   "key": "helper.frag.scheme.pm_kisan",
+   "lang": "hi",
+   "text_hash": "2f51b76825d57ef0",
+   "slow": false,
+   "bytes": 44721
+  },
+  "frag/scheme/helper.scholarship.mp3": {
+   "key": "helper.frag.scheme.scholarship",
+   "lang": "hi",
+   "text_hash": "e8e1e0eab6f8209d",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/scheme/helper.unknown.mp3": {
+   "key": "helper.frag.scheme.unknown",
+   "lang": "hi",
+   "text_hash": "4c9250e7179010e5",
+   "slow": false,
+   "bytes": 24659
+  },
+  "frag/scheme/lpg.mp3": {
+   "key": "frag.scheme.lpg",
+   "lang": "hi",
+   "text_hash": "2c844ab790fcdb41",
+   "slow": false,
+   "bytes": 31764
+  },
+  "frag/scheme/pension_disability.mp3": {
+   "key": "frag.scheme.pension_disability",
+   "lang": "hi",
+   "text_hash": "aa4a55c95724c25a",
+   "slow": false,
+   "bytes": 24659
+  },
+  "frag/scheme/pension_oldage.mp3": {
+   "key": "frag.scheme.pension_oldage",
+   "lang": "hi",
+   "text_hash": "0d9da9e8b7f4a084",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/scheme/pension_unknown.mp3": {
+   "key": "frag.scheme.pension_unknown",
+   "lang": "hi",
+   "text_hash": "b57eb7844001e773",
+   "slow": false,
+   "bytes": 15046
+  },
+  "frag/scheme/pension_widow.mp3": {
+   "key": "frag.scheme.pension_widow",
+   "lang": "hi",
+   "text_hash": "9f201a05e26a62c9",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/scheme/pm_kisan.mp3": {
+   "key": "frag.scheme.pm_kisan",
+   "lang": "hi",
+   "text_hash": "3ba4e1e2a381e0c1",
+   "slow": false,
+   "bytes": 35108
+  },
+  "frag/scheme/scholarship.mp3": {
+   "key": "frag.scheme.scholarship",
+   "lang": "hi",
+   "text_hash": "992a9d99a2bccce6",
+   "slow": false,
+   "bytes": 27585
+  },
+  "frag/scheme/unknown.mp3": {
+   "key": "frag.scheme.unknown",
+   "lang": "hi",
+   "text_hash": "4378853fddcec24e",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/since/1.mp3": {
+   "key": "frag.since.1",
+   "lang": "hi",
+   "text_hash": "0590ba8b2127a833",
+   "slow": false,
+   "bytes": 17554
+  },
+  "frag/since/10.mp3": {
+   "key": "frag.since.10",
+   "lang": "hi",
+   "text_hash": "10ae9d7516352478",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/11.mp3": {
+   "key": "frag.since.11",
+   "lang": "hi",
+   "text_hash": "d30d9254e1360f1d",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/12.mp3": {
+   "key": "frag.since.12",
+   "lang": "hi",
+   "text_hash": "f5f9b07a75bcd748",
+   "slow": false,
+   "bytes": 16300
+  },
+  "frag/since/13.mp3": {
+   "key": "frag.since.13",
+   "lang": "hi",
+   "text_hash": "109f7b7c5ab91c84",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/since/14.mp3": {
+   "key": "frag.since.14",
+   "lang": "hi",
+   "text_hash": "3eac6c0a1c26c29f",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/15.mp3": {
+   "key": "frag.since.15",
+   "lang": "hi",
+   "text_hash": "464fba6ca8335167",
+   "slow": false,
+   "bytes": 22151
+  },
+  "frag/since/16.mp3": {
+   "key": "frag.since.16",
+   "lang": "hi",
+   "text_hash": "687368774913f9d5",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/since/17.mp3": {
+   "key": "frag.since.17",
+   "lang": "hi",
+   "text_hash": "e3e4b28c5402efa9",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/since/18.mp3": {
+   "key": "frag.since.18",
+   "lang": "hi",
+   "text_hash": "6a1318f5cac6da30",
+   "slow": false,
+   "bytes": 16718
+  },
+  "frag/since/19.mp3": {
+   "key": "frag.since.19",
+   "lang": "hi",
+   "text_hash": "cd56a8ebacbca5a8",
+   "slow": false,
+   "bytes": 23405
+  },
+  "frag/since/2.mp3": {
+   "key": "frag.since.2",
+   "lang": "hi",
+   "text_hash": "f4161b86792ac884",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/20.mp3": {
+   "key": "frag.since.20",
+   "lang": "hi",
+   "text_hash": "5db982f7f96d4784",
+   "slow": false,
+   "bytes": 25077
+  },
+  "frag/since/21.mp3": {
+   "key": "frag.since.21",
+   "lang": "hi",
+   "text_hash": "dd1cc64e1e633282",
+   "slow": false,
+   "bytes": 20480
+  },
+  "frag/since/22.mp3": {
+   "key": "frag.since.22",
+   "lang": "hi",
+   "text_hash": "53a9ddb8ad6d40ed",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/since/23.mp3": {
+   "key": "frag.since.23",
+   "lang": "hi",
+   "text_hash": "d4c0125dce1b396f",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/since/24.mp3": {
+   "key": "frag.since.24",
+   "lang": "hi",
+   "text_hash": "5ea5bd0334c7dd77",
+   "slow": false,
+   "bytes": 15046
+  },
+  "frag/since/3.mp3": {
+   "key": "frag.since.3",
+   "lang": "hi",
+   "text_hash": "f185fb3ba862236c",
+   "slow": false,
+   "bytes": 29257
+  },
+  "frag/since/4.mp3": {
+   "key": "frag.since.4",
+   "lang": "hi",
+   "text_hash": "e4597eec6bb13eaf",
+   "slow": false,
+   "bytes": 22151
+  },
+  "frag/since/5.mp3": {
+   "key": "frag.since.5",
+   "lang": "hi",
+   "text_hash": "bb1e0e43b7249598",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/since/6.mp3": {
+   "key": "frag.since.6",
+   "lang": "hi",
+   "text_hash": "6baa9d8d2634f6c1",
+   "slow": false,
+   "bytes": 17972
+  },
+  "frag/since/7.mp3": {
+   "key": "frag.since.7",
+   "lang": "hi",
+   "text_hash": "13a524b7179bfe54",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/8.mp3": {
+   "key": "frag.since.8",
+   "lang": "hi",
+   "text_hash": "48f0f741152708f1",
+   "slow": false,
+   "bytes": 19226
+  },
+  "frag/since/9.mp3": {
+   "key": "frag.since.9",
+   "lang": "hi",
+   "text_hash": "a9e8c2f1bac9857b",
+   "slow": false,
+   "bytes": 20897
+  },
+  "frag/since/many.mp3": {
+   "key": "frag.since.many",
+   "lang": "hi",
+   "text_hash": "64cb81a6949ec368",
+   "slow": false,
+   "bytes": 36362
+  },
+  "frag/tail/credited_cant_withdraw.mp3": {
+   "key": "frag.tail.credited_cant_withdraw",
+   "lang": "hi",
+   "text_hash": "8f9e5f53dc2f149f",
+   "slow": false,
+   "bytes": 43467
+  },
+  "frag/tail/lpg_booking_blocked.mp3": {
+   "key": "frag.tail.lpg_booking_blocked",
+   "lang": "hi",
+   "text_hash": "1c78751ae62cc434",
+   "slow": false,
+   "bytes": 35108
+  },
+  "frag/tail/lpg_full_price.mp3": {
+   "key": "frag.tail.lpg_full_price",
+   "lang": "hi",
+   "text_hash": "505a73d69541df42",
+   "slow": false,
+   "bytes": 35108
+  },
+  "frag/tail/lpg_subsidy_missing.mp3": {
+   "key": "frag.tail.lpg_subsidy_missing",
+   "lang": "hi",
+   "text_hash": "adbf014eb3176acd",
+   "slow": false,
+   "bytes": 17972
+  },
+  "frag/tail/never_started.mp3": {
+   "key": "frag.tail.never_started",
+   "lang": "hi",
+   "text_hash": "1421ad053b964d39",
+   "slow": false,
+   "bytes": 17972
+  },
+  "frag/tail/partial.mp3": {
+   "key": "frag.tail.partial",
+   "lang": "hi",
+   "text_hash": "048c1bcf59ed75c3",
+   "slow": false,
+   "bytes": 15046
+  },
+  "frag/tail/stopped.mp3": {
+   "key": "frag.tail.stopped",
+   "lang": "hi",
+   "text_hash": "06aec48263266c76",
+   "slow": false,
+   "bytes": 12120
+  },
+  "frag/tail/unknown.mp3": {
+   "key": "frag.tail.unknown",
+   "lang": "hi",
+   "text_hash": "64abc917292934ce",
+   "slow": false,
+   "bytes": 16300
+  },
+  "prompts/another_problem.mp3": {
+   "key": "another_problem",
+   "lang": "hi",
+   "text_hash": "278335e7a360300c",
+   "slow": false,
+   "bytes": 25077
+  },
+  "prompts/another_queued.mp3": {
+   "key": "another_queued",
+   "lang": "hi",
+   "text_hash": "1cb09160fa4e8d4b",
+   "slow": false,
+   "bytes": 61857
+  },
+  "prompts/ask_scheme.mp3": {
+   "key": "ask_scheme",
+   "lang": "hi",
+   "text_hash": "390ecbd5c540b9f0",
+   "slow": false,
+   "bytes": 74814
+  },
+  "prompts/ask_since.mp3": {
+   "key": "ask_since",
+   "lang": "hi",
+   "text_hash": "a24147e405bf2662",
+   "slow": false,
+   "bytes": 23405
+  },
+  "prompts/ask_symptom.mp3": {
+   "key": "ask_symptom",
+   "lang": "hi",
+   "text_hash": "c7b3d7f1d730f2b1",
+   "slow": false,
+   "bytes": 53080
+  },
+  "prompts/back_hint.mp3": {
+   "key": "back_hint",
+   "lang": "hi",
+   "text_hash": "13ceef7511cc318f",
+   "slow": false,
+   "bytes": 36362
+  },
+  "prompts/check.marked_dead_or_moved.mp3": {
+   "key": "check.marked_dead_or_moved",
+   "lang": "hi",
+   "text_hash": "f32a08c59c514f04",
+   "slow": false,
+   "bytes": 78994
+  },
+  "prompts/check.others_affected.mp3": {
+   "key": "check.others_affected",
+   "lang": "hi",
+   "text_hash": "2365204cce136d7d",
+   "slow": false,
+   "bytes": 56006
+  },
+  "prompts/check.status.mp3": {
+   "key": "check.status",
+   "lang": "hi",
+   "text_hash": "f968c9cc9f0b0cd0",
+   "slow": false,
+   "bytes": 29257
+  },
+  "prompts/confirm_q.mp3": {
+   "key": "confirm_q",
+   "lang": "hi",
+   "text_hash": "95eeabf31a4628ee",
+   "slow": false,
+   "bytes": 10866
+  },
+  "prompts/confirm_what_wrong.mp3": {
+   "key": "confirm_what_wrong",
+   "lang": "hi",
+   "text_hash": "851b46536e7c2cab",
+   "slow": false,
+   "bytes": 40542
+  },
+  "prompts/consent.mp3": {
+   "key": "consent",
+   "lang": "hi",
+   "text_hash": "a61fd0507ed92df0",
+   "slow": false,
+   "bytes": 87771
+  },
+  "prompts/consent_no.mp3": {
+   "key": "consent_no",
+   "lang": "hi",
+   "text_hash": "cc6c0cae2cb57854",
+   "slow": false,
+   "bytes": 7941
+  },
+  "prompts/consent_yes.mp3": {
+   "key": "consent_yes",
+   "lang": "hi",
+   "text_hash": "e86d4e4a906fd1fd",
+   "slow": false,
+   "bytes": 20897
+  },
+  "prompts/consent_yes_spoken.mp3": {
+   "key": "consent_yes_spoken",
+   "lang": "hi",
+   "text_hash": "58e0782746654e36",
+   "slow": false,
+   "bytes": 84845
+  },
+  "prompts/contradiction.mp3": {
+   "key": "contradiction",
+   "lang": "hi",
+   "text_hash": "94f8ac351debd903",
+   "slow": false,
+   "bytes": 45139
+  },
+  "prompts/did_it_work.mp3": {
+   "key": "did_it_work",
+   "lang": "hi",
+   "text_hash": "d25210b3bd6c5b56",
+   "slow": false,
+   "bytes": 13374
+  },
+  "prompts/did_it_work_no.mp3": {
+   "key": "did_it_work_no",
+   "lang": "hi",
+   "text_hash": "4347cb7bbbea30a2",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/did_it_work_not_visited.mp3": {
+   "key": "did_it_work_not_visited",
+   "lang": "hi",
+   "text_hash": "547849e6a455a96b",
+   "slow": false,
+   "bytes": 69381
+  },
+  "prompts/did_it_work_yes.mp3": {
+   "key": "did_it_work_yes",
+   "lang": "hi",
+   "text_hash": "4a1e3724e28e7672",
+   "slow": false,
+   "bytes": 15046
+  },
+  "prompts/done.mp3": {
+   "key": "done",
+   "lang": "hi",
+   "text_hash": "84bcfff5680145b5",
+   "slow": false,
+   "bytes": 56006
+  },
+  "prompts/done_followup.mp3": {
+   "key": "done_followup",
+   "lang": "hi",
+   "text_hash": "0366d16f2586543a",
+   "slow": false,
+   "bytes": 87353
+  },
+  "prompts/example_story.mp3": {
+   "key": "example_story",
+   "lang": "hi",
+   "text_hash": "fe1f91dcf9fddc1b",
+   "slow": false,
+   "bytes": 45139
+  },
+  "prompts/exit.mp3": {
+   "key": "exit",
+   "lang": "hi",
+   "text_hash": "499be430ab6316ea",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/explain_intro.mp3": {
+   "key": "explain_intro",
+   "lang": "hi",
+   "text_hash": "9bd763ffee9ba25e",
+   "slow": false,
+   "bytes": 25077
+  },
+  "prompts/explain_ready.mp3": {
+   "key": "explain_ready",
+   "lang": "hi",
+   "text_hash": "0d20468e8322b75b",
+   "slow": false,
+   "bytes": 33436
+  },
+  "prompts/footer_unverified.mp3": {
+   "key": "footer_unverified",
+   "lang": "hi",
+   "text_hash": "4b10e5f846631b0d",
+   "slow": false,
+   "bytes": 27585
+  },
+  "prompts/form_ready.mp3": {
+   "key": "form_ready",
+   "lang": "hi",
+   "text_hash": "4367ff458b965d5c",
+   "slow": false,
+   "bytes": 52244
+  },
+  "prompts/greet.mp3": {
+   "key": "greet",
+   "lang": "hi",
+   "text_hash": "6451d931415c7fbe",
+   "slow": false,
+   "bytes": 93204
+  },
+  "prompts/helper.check.marked_dead_or_moved.mp3": {
+   "key": "helper.check.marked_dead_or_moved",
+   "lang": "hi",
+   "text_hash": "67737ad7ec081089",
+   "slow": false,
+   "bytes": 74814
+  },
+  "prompts/helper.greet.mp3": {
+   "key": "helper.greet",
+   "lang": "hi",
+   "text_hash": "226ca9e991f06eeb",
+   "slow": false,
+   "bytes": 100310
+  },
+  "prompts/helper.q.account_changed.mp3": {
+   "key": "helper.q.account_changed",
+   "lang": "hi",
+   "text_hash": "7f4eb530d1ae6e94",
+   "slow": false,
+   "bytes": 67709
+  },
+  "prompts/helper.q.account_closed.mp3": {
+   "key": "helper.q.account_closed",
+   "lang": "hi",
+   "text_hash": "751526ea75096f22",
+   "slow": false,
+   "bytes": 70635
+  },
+  "prompts/helper.q.life_cert_done.mp3": {
+   "key": "helper.q.life_cert_done",
+   "lang": "hi",
+   "text_hash": "84aa411bc3b2a6f9",
+   "slow": false,
+   "bytes": 58932
+  },
+  "prompts/helper.q.marked_dead_or_moved.mp3": {
+   "key": "helper.q.marked_dead_or_moved",
+   "lang": "hi",
+   "text_hash": "855b84c94c1de4c2",
+   "slow": false,
+   "bytes": 58932
+  },
+  "prompts/helper.q.name_mismatch.mp3": {
+   "key": "helper.q.name_mismatch",
+   "lang": "hi",
+   "text_hash": "7782eb1356ec14f9",
+   "slow": false,
+   "bytes": 57678
+  },
+  "prompts/helper.status_ask.mp3": {
+   "key": "helper.status_ask",
+   "lang": "hi",
+   "text_hash": "6881f3beb211452a",
+   "slow": false,
+   "bytes": 71889
+  },
+  "prompts/helper.tell.mp3": {
+   "key": "helper.tell",
+   "lang": "hi",
+   "text_hash": "a1181b96b8f495bb",
+   "slow": false,
+   "bytes": 61857
+  },
+  "prompts/helper_off.mp3": {
+   "key": "helper_off",
+   "lang": "hi",
+   "text_hash": "cfa74d164363f0ae",
+   "slow": false,
+   "bytes": 38870
+  },
+  "prompts/helper_on.mp3": {
+   "key": "helper_on",
+   "lang": "hi",
+   "text_hash": "053841645bc5427f",
+   "slow": false,
+   "bytes": 37616
+  },
+  "prompts/internal_error.mp3": {
+   "key": "internal_error",
+   "lang": "hi",
+   "text_hash": "dfb3eef1c1e9bcb7",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/kn/another_problem.mp3": {
+   "key": "another_problem",
+   "lang": "kn",
+   "text_hash": "c2ca156429f68632",
+   "slow": false,
+   "bytes": 32182
+  },
+  "prompts/kn/another_queued.mp3": {
+   "key": "another_queued",
+   "lang": "kn",
+   "text_hash": "007b36397cb349f5",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/kn/ask_scheme.mp3": {
+   "key": "ask_scheme",
+   "lang": "kn",
+   "text_hash": "cf72c25b6cdb6cc8",
+   "slow": false,
+   "bytes": 68963
+  },
+  "prompts/kn/ask_since.mp3": {
+   "key": "ask_since",
+   "lang": "kn",
+   "text_hash": "0b38cd7ca6be0118",
+   "slow": false,
+   "bytes": 25077
+  },
+  "prompts/kn/ask_symptom.mp3": {
+   "key": "ask_symptom",
+   "lang": "kn",
+   "text_hash": "5dd8c013b1390b9b",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/back_hint.mp3": {
+   "key": "back_hint",
+   "lang": "kn",
+   "text_hash": "b59a88a4d1c48d8e",
+   "slow": false,
+   "bytes": 56006
+  },
+  "prompts/kn/check.marked_dead_or_moved.mp3": {
+   "key": "check.marked_dead_or_moved",
+   "lang": "kn",
+   "text_hash": "0b29e8a7f7533089",
+   "slow": false,
+   "bytes": 78994
+  },
+  "prompts/kn/check.others_affected.mp3": {
+   "key": "check.others_affected",
+   "lang": "kn",
+   "text_hash": "02732143ebc670e6",
+   "slow": false,
+   "bytes": 83591
+  },
+  "prompts/kn/check.status.mp3": {
+   "key": "check.status",
+   "lang": "kn",
+   "text_hash": "0ab286040f1a62a0",
+   "slow": false,
+   "bytes": 30929
+  },
+  "prompts/kn/confirm_q.mp3": {
+   "key": "confirm_q",
+   "lang": "kn",
+   "text_hash": "8bfafb4b1d858255",
+   "slow": false,
+   "bytes": 10449
+  },
+  "prompts/kn/confirm_what_wrong.mp3": {
+   "key": "confirm_what_wrong",
+   "lang": "kn",
+   "text_hash": "6e14e124c20417e7",
+   "slow": false,
+   "bytes": 40542
+  },
+  "prompts/kn/consent.mp3": {
+   "key": "consent",
+   "lang": "kn",
+   "text_hash": "3698794e9c0a9a45",
+   "slow": false,
+   "bytes": 116192
+  },
+  "prompts/kn/consent_no.mp3": {
+   "key": "consent_no",
+   "lang": "kn",
+   "text_hash": "8e707b2647ffad1f",
+   "slow": false,
+   "bytes": 9195
+  },
+  "prompts/kn/consent_yes.mp3": {
+   "key": "consent_yes",
+   "lang": "kn",
+   "text_hash": "2ab8b6ef8cd83148",
+   "slow": false,
+   "bytes": 20480
+  },
+  "prompts/kn/consent_yes_spoken.mp3": {
+   "key": "consent_yes_spoken",
+   "lang": "kn",
+   "text_hash": "93f2dc107b4fe5b4",
+   "slow": false,
+   "bytes": 99056
+  },
+  "prompts/kn/contradiction.mp3": {
+   "key": "contradiction",
+   "lang": "kn",
+   "text_hash": "ad1d13052a1a429f",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/did_it_work.mp3": {
+   "key": "did_it_work",
+   "lang": "kn",
+   "text_hash": "9af73109993e2a9b",
+   "slow": false,
+   "bytes": 16300
+  },
+  "prompts/kn/did_it_work_no.mp3": {
+   "key": "did_it_work_no",
+   "lang": "kn",
+   "text_hash": "c26dc710ce87ccd8",
+   "slow": false,
+   "bytes": 49319
+  },
+  "prompts/kn/did_it_work_not_visited.mp3": {
+   "key": "did_it_work_not_visited",
+   "lang": "kn",
+   "text_hash": "05a1398ad278acc2",
+   "slow": false,
+   "bytes": 61857
+  },
+  "prompts/kn/did_it_work_yes.mp3": {
+   "key": "did_it_work_yes",
+   "lang": "kn",
+   "text_hash": "8982baa42446a617",
+   "slow": false,
+   "bytes": 17554
+  },
+  "prompts/kn/done.mp3": {
+   "key": "done",
+   "lang": "kn",
+   "text_hash": "2383150e9a660c32",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/kn/done_followup.mp3": {
+   "key": "done_followup",
+   "lang": "kn",
+   "text_hash": "171f24ac724260ac",
+   "slow": false,
+   "bytes": 96130
+  },
+  "prompts/kn/example_story.mp3": {
+   "key": "example_story",
+   "lang": "kn",
+   "text_hash": "898f217b8da1048f",
+   "slow": false,
+   "bytes": 56424
+  },
+  "prompts/kn/exit.mp3": {
+   "key": "exit",
+   "lang": "kn",
+   "text_hash": "3fde656ffa941073",
+   "slow": false,
+   "bytes": 64783
+  },
+  "prompts/kn/explain_intro.mp3": {
+   "key": "explain_intro",
+   "lang": "kn",
+   "text_hash": "c5803e75416b1ad2",
+   "slow": false,
+   "bytes": 35108
+  },
+  "prompts/kn/explain_ready.mp3": {
+   "key": "explain_ready",
+   "lang": "kn",
+   "text_hash": "37e1f1a3c50cc630",
+   "slow": false,
+   "bytes": 33436
+  },
+  "prompts/kn/footer_unverified.mp3": {
+   "key": "footer_unverified",
+   "lang": "kn",
+   "text_hash": "699132fb1fdc0914",
+   "slow": false,
+   "bytes": 41795
+  },
+  "prompts/kn/form_ready.mp3": {
+   "key": "form_ready",
+   "lang": "kn",
+   "text_hash": "0a7770284c30ce3d",
+   "slow": false,
+   "bytes": 70635
+  },
+  "prompts/kn/greet.mp3": {
+   "key": "greet",
+   "lang": "kn",
+   "text_hash": "dd1497b01d1ff7f2",
+   "slow": false,
+   "bytes": 97384
+  },
+  "prompts/kn/helper.check.marked_dead_or_moved.mp3": {
+   "key": "helper.check.marked_dead_or_moved",
+   "lang": "kn",
+   "text_hash": "a859c263b7a484ab",
+   "slow": false,
+   "bytes": 111595
+  },
+  "prompts/kn/helper.greet.mp3": {
+   "key": "helper.greet",
+   "lang": "kn",
+   "text_hash": "4fe1c17b8b47cd7b",
+   "slow": false,
+   "bytes": 81920
+  },
+  "prompts/kn/helper.q.account_changed.mp3": {
+   "key": "helper.q.account_changed",
+   "lang": "kn",
+   "text_hash": "6eb8060c12fec93b",
+   "slow": false,
+   "bytes": 80248
+  },
+  "prompts/kn/helper.q.account_closed.mp3": {
+   "key": "helper.q.account_closed",
+   "lang": "kn",
+   "text_hash": "2ab359fbf64cb4f8",
+   "slow": false,
+   "bytes": 89025
+  },
+  "prompts/kn/helper.q.life_cert_done.mp3": {
+   "key": "helper.q.life_cert_done",
+   "lang": "kn",
+   "text_hash": "6d37027a005c109b",
+   "slow": false,
+   "bytes": 46393
+  },
+  "prompts/kn/helper.q.marked_dead_or_moved.mp3": {
+   "key": "helper.q.marked_dead_or_moved",
+   "lang": "kn",
+   "text_hash": "4f70a6848279a744",
+   "slow": false,
+   "bytes": 78994
+  },
+  "prompts/kn/helper.q.name_mismatch.mp3": {
+   "key": "helper.q.name_mismatch",
+   "lang": "kn",
+   "text_hash": "c6ca2f2d56709fb7",
+   "slow": false,
+   "bytes": 99056
+  },
+  "prompts/kn/helper.status_ask.mp3": {
+   "key": "helper.status_ask",
+   "lang": "kn",
+   "text_hash": "c75624b578e77321",
+   "slow": false,
+   "bytes": 99056
+  },
+  "prompts/kn/helper.tell.mp3": {
+   "key": "helper.tell",
+   "lang": "kn",
+   "text_hash": "5d165978ea5f5324",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/kn/helper_off.mp3": {
+   "key": "helper_off",
+   "lang": "kn",
+   "text_hash": "53af548bc421d1d1",
+   "slow": false,
+   "bytes": 47647
+  },
+  "prompts/kn/helper_on.mp3": {
+   "key": "helper_on",
+   "lang": "kn",
+   "text_hash": "58c5a5fe83ed29b7",
+   "slow": false,
+   "bytes": 45975
+  },
+  "prompts/kn/internal_error.mp3": {
+   "key": "internal_error",
+   "lang": "kn",
+   "text_hash": "d71383521b2dcba3",
+   "slow": false,
+   "bytes": 57678
+  },
+  "prompts/kn/lang_switched.mp3": {
+   "key": "lang_switched",
+   "lang": "kn",
+   "text_hash": "ff8e197567639533",
+   "slow": false,
+   "bytes": 37616
+  },
+  "prompts/kn/mic_denied.mp3": {
+   "key": "mic_denied",
+   "lang": "kn",
+   "text_hash": "d4da1dd337c895e9",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/mic_explain.mp3": {
+   "key": "mic_explain",
+   "lang": "kn",
+   "text_hash": "6ed26649f8e98276",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/kn/multi_problem.mp3": {
+   "key": "multi_problem",
+   "lang": "kn",
+   "text_hash": "879d709767020863",
+   "slow": false,
+   "bytes": 69381
+  },
+  "prompts/kn/network_lost.mp3": {
+   "key": "network_lost",
+   "lang": "kn",
+   "text_hash": "0b52bae25395c15e",
+   "slow": false,
+   "bytes": 54752
+  },
+  "prompts/kn/network_retry.mp3": {
+   "key": "network_retry",
+   "lang": "kn",
+   "text_hash": "32cb172eb76a5c9a",
+   "slow": false,
+   "bytes": 70635
+  },
+  "prompts/kn/no_speech_support.mp3": {
+   "key": "no_speech_support",
+   "lang": "kn",
+   "text_hash": "fca1f41d8c7eaf49",
+   "slow": false,
+   "bytes": 80248
+  },
+  "prompts/kn/noise.mp3": {
+   "key": "noise",
+   "lang": "kn",
+   "text_hash": "3b0d575bb321a9a7",
+   "slow": false,
+   "bytes": 30929
+  },
+  "prompts/kn/noise_hint.mp3": {
+   "key": "noise_hint",
+   "lang": "kn",
+   "text_hash": "3b0d575bb321a9a7",
+   "slow": false,
+   "bytes": 42213
+  },
+  "prompts/kn/nothing_to_undo.mp3": {
+   "key": "nothing_to_undo",
+   "lang": "kn",
+   "text_hash": "e6c899b6a54044cb",
+   "slow": false,
+   "bytes": 32182
+  },
+  "prompts/kn/off_topic.mp3": {
+   "key": "off_topic",
+   "lang": "kn",
+   "text_hash": "0d998d05e103070f",
+   "slow": false,
+   "bytes": 54752
+  },
+  "prompts/kn/out_of_scope.mp3": {
+   "key": "out_of_scope",
+   "lang": "kn",
+   "text_hash": "f87443402eb51ba2",
+   "slow": false,
+   "bytes": 148793
+  },
+  "prompts/kn/outage_found.mp3": {
+   "key": "outage_found",
+   "lang": "kn",
+   "text_hash": "fd64f2bd1d2eeda2",
+   "slow": false,
+   "bytes": 101564
+  },
+  "prompts/kn/outcome_no.mp3": {
+   "key": "outcome_no",
+   "lang": "kn",
+   "text_hash": "75ef05fe5a540270",
+   "slow": false,
+   "bytes": 49319
+  },
+  "prompts/kn/practice_intro.mp3": {
+   "key": "practice_intro",
+   "lang": "kn",
+   "text_hash": "32650bc7d08cdaae",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/kn/q.account_changed.mp3": {
+   "key": "q.account_changed",
+   "lang": "kn",
+   "text_hash": "a1ac3bf77d53fdc9",
+   "slow": false,
+   "bytes": 67709
+  },
+  "prompts/kn/q.account_closed.mp3": {
+   "key": "q.account_closed",
+   "lang": "kn",
+   "text_hash": "ca437a6f23107248",
+   "slow": false,
+   "bytes": 87771
+  },
+  "prompts/kn/q.bank_said.mp3": {
+   "key": "q.bank_said",
+   "lang": "kn",
+   "text_hash": "929c9724718a9cfd",
+   "slow": false,
+   "bytes": 36362
+  },
+  "prompts/kn/q.biometric_failed.mp3": {
+   "key": "q.biometric_failed",
+   "lang": "kn",
+   "text_hash": "7abf59ebd8941aac",
+   "slow": false,
+   "bytes": 64783
+  },
+  "prompts/kn/q.credited_cant_withdraw.mp3": {
+   "key": "q.credited_cant_withdraw",
+   "lang": "kn",
+   "text_hash": "ca349ac93944e4af",
+   "slow": false,
+   "bytes": 54752
+  },
+  "prompts/kn/q.ekyc_done.mp3": {
+   "key": "q.ekyc_done",
+   "lang": "kn",
+   "text_hash": "cae2ed3f5803b42b",
+   "slow": false,
+   "bytes": 52244
+  },
+  "prompts/kn/q.land_seeded.mp3": {
+   "key": "q.land_seeded",
+   "lang": "kn",
+   "text_hash": "b8aceeb7e0cfac17",
+   "slow": false,
+   "bytes": 67291
+  },
+  "prompts/kn/q.life_cert_done.mp3": {
+   "key": "q.life_cert_done",
+   "lang": "kn",
+   "text_hash": "01d0e180fb360b94",
+   "slow": false,
+   "bytes": 40542
+  },
+  "prompts/kn/q.lpg_auth_done.mp3": {
+   "key": "q.lpg_auth_done",
+   "lang": "kn",
+   "text_hash": "9f666aea8cb22645",
+   "slow": false,
+   "bytes": 73560
+  },
+  "prompts/kn/q.lpg_symptom.mp3": {
+   "key": "q.lpg_symptom",
+   "lang": "kn",
+   "text_hash": "828a24dc23cb19e6",
+   "slow": false,
+   "bytes": 67709
+  },
+  "prompts/kn/q.marked_dead_or_moved.mp3": {
+   "key": "q.marked_dead_or_moved",
+   "lang": "kn",
+   "text_hash": "ed0203e6e2808f59",
+   "slow": false,
+   "bytes": 73560
+  },
+  "prompts/kn/q.mobile_linked.mp3": {
+   "key": "q.mobile_linked",
+   "lang": "kn",
+   "text_hash": "cf3907630f9943c9",
+   "slow": false,
+   "bytes": 56424
+  },
+  "prompts/kn/q.name_mismatch.mp3": {
+   "key": "q.name_mismatch",
+   "lang": "kn",
+   "text_hash": "c40b5d2d65a639eb",
+   "slow": false,
+   "bytes": 90279
+  },
+  "prompts/kn/q.others_affected.mp3": {
+   "key": "q.others_affected",
+   "lang": "kn",
+   "text_hash": "c7596d4cd30d1d77",
+   "slow": false,
+   "bytes": 38034
+  },
+  "prompts/kn/q.symptom.mp3": {
+   "key": "q.symptom",
+   "lang": "kn",
+   "text_hash": "09e140e07b2dccf3",
+   "slow": false,
+   "bytes": 83591
+  },
+  "prompts/kn/rate_limited.mp3": {
+   "key": "rate_limited",
+   "lang": "kn",
+   "text_hash": "4bb9c37968ff81c0",
+   "slow": false,
+   "bytes": 48901
+  },
+  "prompts/kn/repeat_hint.mp3": {
+   "key": "repeat_hint",
+   "lang": "kn",
+   "text_hash": "70db3aa400931560",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/restart_confirm.mp3": {
+   "key": "restart_confirm",
+   "lang": "kn",
+   "text_hash": "80a8254c78a73fde",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/kn/retry_1.mp3": {
+   "key": "retry_1",
+   "lang": "kn",
+   "text_hash": "47837ff0560d20a8",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/retry_tiles.mp3": {
+   "key": "retry_tiles",
+   "lang": "kn",
+   "text_hash": "82c2ded340c96d5f",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/kn/sensitive.mp3": {
+   "key": "sensitive",
+   "lang": "kn",
+   "text_hash": "69c6d78ff5c11467",
+   "slow": false,
+   "bytes": 51826
+  },
+  "prompts/kn/session_lost.mp3": {
+   "key": "session_lost",
+   "lang": "kn",
+   "text_hash": "bf6c06ffb765eaed",
+   "slow": false,
+   "bytes": 42213
+  },
+  "prompts/kn/silence.mp3": {
+   "key": "silence",
+   "lang": "kn",
+   "text_hash": "75a4575c2774e0d2",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/kn/slip_downloaded.mp3": {
+   "key": "slip_downloaded",
+   "lang": "kn",
+   "text_hash": "f2b3090626212134",
+   "slow": false,
+   "bytes": 22151
+  },
+  "prompts/kn/slip_printing.mp3": {
+   "key": "slip_printing",
+   "lang": "kn",
+   "text_hash": "bebf0514cf708674",
+   "slow": false,
+   "bytes": 17972
+  },
+  "prompts/kn/slip_ready.mp3": {
+   "key": "slip_ready",
+   "lang": "kn",
+   "text_hash": "755abab54bba517a",
+   "slow": false,
+   "bytes": 89025
+  },
+  "prompts/kn/slip_saved.mp3": {
+   "key": "slip_saved",
+   "lang": "kn",
+   "text_hash": "34f9b4b43a0e9cdd",
+   "slow": false,
+   "bytes": 19226
+  },
+  "prompts/kn/slip_shared.mp3": {
+   "key": "slip_shared",
+   "lang": "kn",
+   "text_hash": "c066b5845171bacf",
+   "slow": false,
+   "bytes": 39288
+  },
+  "prompts/kn/state_side.mp3": {
+   "key": "state_side",
+   "lang": "kn",
+   "text_hash": "5e081e0bcdcfcf45",
+   "slow": false,
+   "bytes": 127477
+  },
+  "prompts/kn/status_ask.mp3": {
+   "key": "status_ask",
+   "lang": "kn",
+   "text_hash": "e9d3b71836d4091c",
+   "slow": false,
+   "bytes": 113266
+  },
+  "prompts/kn/status_not_understood.mp3": {
+   "key": "status_not_understood",
+   "lang": "kn",
+   "text_hash": "ad07913c5335daf0",
+   "slow": false,
+   "bytes": 71889
+  },
+  "prompts/kn/tap_mic.mp3": {
+   "key": "tap_mic",
+   "lang": "kn",
+   "text_hash": "d4668160698e2bc1",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/kn/tell.mp3": {
+   "key": "tell",
+   "lang": "kn",
+   "text_hash": "7d6c332d654534bb",
+   "slow": false,
+   "bytes": 47647
+  },
+  "prompts/kn/tell_queued.mp3": {
+   "key": "tell_queued",
+   "lang": "kn",
+   "text_hash": "bd29038334193fba",
+   "slow": false,
+   "bytes": 39288
+  },
+  "prompts/kn/thinking.mp3": {
+   "key": "thinking",
+   "lang": "kn",
+   "text_hash": "5ed7f4fceb16af8d",
+   "slow": false,
+   "bytes": 35108
+  },
+  "prompts/kn/unsure.mp3": {
+   "key": "unsure",
+   "lang": "kn",
+   "text_hash": "a795d838029d59aa",
+   "slow": false,
+   "bytes": 108669
+  },
+  "prompts/lang_switched.mp3": {
+   "key": "lang_switched",
+   "lang": "hi",
+   "text_hash": "94c7a489b616e102",
+   "slow": false,
+   "bytes": 21733
+  },
+  "prompts/mic_denied.mp3": {
+   "key": "mic_denied",
+   "lang": "hi",
+   "text_hash": "ea60e4f8d83d12b4",
+   "slow": false,
+   "bytes": 40542
+  },
+  "prompts/mic_explain.mp3": {
+   "key": "mic_explain",
+   "lang": "hi",
+   "text_hash": "98cfe716819b29dc",
+   "slow": false,
+   "bytes": 60604
+  },
+  "prompts/multi_problem.mp3": {
+   "key": "multi_problem",
+   "lang": "hi",
+   "text_hash": "f4d424a4ff58ab4a",
+   "slow": false,
+   "bytes": 49319
+  },
+  "prompts/network_lost.mp3": {
+   "key": "network_lost",
+   "lang": "hi",
+   "text_hash": "54ce8516f1cac303",
+   "slow": false,
+   "bytes": 47647
+  },
+  "prompts/network_retry.mp3": {
+   "key": "network_retry",
+   "lang": "hi",
+   "text_hash": "e06cd48a99d7d5f0",
+   "slow": false,
+   "bytes": 52244
+  },
+  "prompts/no_speech_support.mp3": {
+   "key": "no_speech_support",
+   "lang": "hi",
+   "text_hash": "9e39aad2d58f6e92",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/noise.mp3": {
+   "key": "noise",
+   "lang": "hi",
+   "text_hash": "061cc151409a36cb",
+   "slow": false,
+   "bytes": 21733
+  },
+  "prompts/noise_hint.mp3": {
+   "key": "noise_hint",
+   "lang": "hi",
+   "text_hash": "061cc151409a36cb",
+   "slow": false,
+   "bytes": 22151
+  },
+  "prompts/nothing_to_undo.mp3": {
+   "key": "nothing_to_undo",
+   "lang": "hi",
+   "text_hash": "06245dcdb73e8aba",
+   "slow": false,
+   "bytes": 23823
+  },
+  "prompts/off_topic.mp3": {
+   "key": "off_topic",
+   "lang": "hi",
+   "text_hash": "b9cfd18846908726",
+   "slow": false,
+   "bytes": 37616
+  },
+  "prompts/out_of_scope.mp3": {
+   "key": "out_of_scope",
+   "lang": "hi",
+   "text_hash": "882a56c0c5a2eb63",
+   "slow": false,
+   "bytes": 158406
+  },
+  "prompts/outage_found.mp3": {
+   "key": "outage_found",
+   "lang": "hi",
+   "text_hash": "f2e973eba71e2343",
+   "slow": false,
+   "bytes": 83173
+  },
+  "prompts/outcome_no.mp3": {
+   "key": "outcome_no",
+   "lang": "hi",
+   "text_hash": "09cd386edb23143f",
+   "slow": false,
+   "bytes": 42213
+  },
+  "prompts/practice_intro.mp3": {
+   "key": "practice_intro",
+   "lang": "hi",
+   "text_hash": "d3aaadeb973c23ee",
+   "slow": false,
+   "bytes": 44721
+  },
+  "prompts/q.account_changed.mp3": {
+   "key": "q.account_changed",
+   "lang": "hi",
+   "text_hash": "81e54c9a4143b7c7",
+   "slow": false,
+   "bytes": 70635
+  },
+  "prompts/q.account_closed.mp3": {
+   "key": "q.account_closed",
+   "lang": "hi",
+   "text_hash": "b910ed6fbe7c2920",
+   "slow": false,
+   "bytes": 68963
+  },
+  "prompts/q.bank_said.mp3": {
+   "key": "q.bank_said",
+   "lang": "hi",
+   "text_hash": "54ab95a69ece0066",
+   "slow": false,
+   "bytes": 37616
+  },
+  "prompts/q.biometric_failed.mp3": {
+   "key": "q.biometric_failed",
+   "lang": "hi",
+   "text_hash": "e428f7128d38915e",
+   "slow": false,
+   "bytes": 45139
+  },
+  "prompts/q.credited_cant_withdraw.mp3": {
+   "key": "q.credited_cant_withdraw",
+   "lang": "hi",
+   "text_hash": "fc2929cc3d336ce9",
+   "slow": false,
+   "bytes": 68963
+  },
+  "prompts/q.ekyc_done.mp3": {
+   "key": "q.ekyc_done",
+   "lang": "hi",
+   "text_hash": "9b3b006a7b0d9523",
+   "slow": false,
+   "bytes": 41795
+  },
+  "prompts/q.land_seeded.mp3": {
+   "key": "q.land_seeded",
+   "lang": "hi",
+   "text_hash": "b83ef72c40c6c887",
+   "slow": false,
+   "bytes": 57678
+  },
+  "prompts/q.life_cert_done.mp3": {
+   "key": "q.life_cert_done",
+   "lang": "hi",
+   "text_hash": "10dbe931eb249932",
+   "slow": false,
+   "bytes": 57678
+  },
+  "prompts/q.lpg_auth_done.mp3": {
+   "key": "q.lpg_auth_done",
+   "lang": "hi",
+   "text_hash": "02c39bc76f6fb559",
+   "slow": false,
+   "bytes": 73142
+  },
+  "prompts/q.lpg_symptom.mp3": {
+   "key": "q.lpg_symptom",
+   "lang": "hi",
+   "text_hash": "ea6fa50a235f27f8",
+   "slow": false,
+   "bytes": 61857
+  },
+  "prompts/q.marked_dead_or_moved.mp3": {
+   "key": "q.marked_dead_or_moved",
+   "lang": "hi",
+   "text_hash": "62d4531752d99737",
+   "slow": false,
+   "bytes": 43467
+  },
+  "prompts/q.mobile_linked.mp3": {
+   "key": "q.mobile_linked",
+   "lang": "hi",
+   "text_hash": "a156eb03de5b63be",
+   "slow": false,
+   "bytes": 36362
+  },
+  "prompts/q.name_mismatch.mp3": {
+   "key": "q.name_mismatch",
+   "lang": "hi",
+   "text_hash": "a38fbbeceaeaf960",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/q.others_affected.mp3": {
+   "key": "q.others_affected",
+   "lang": "hi",
+   "text_hash": "0b4d2ef77b274ab2",
+   "slow": false,
+   "bytes": 38034
+  },
+  "prompts/q.symptom.mp3": {
+   "key": "q.symptom",
+   "lang": "hi",
+   "text_hash": "b1f8695d155f84cc",
+   "slow": false,
+   "bytes": 66455
+  },
+  "prompts/rate_limited.mp3": {
+   "key": "rate_limited",
+   "lang": "hi",
+   "text_hash": "e0c3a3cafbd11213",
+   "slow": false,
+   "bytes": 49319
+  },
+  "prompts/repeat_hint.mp3": {
+   "key": "repeat_hint",
+   "lang": "hi",
+   "text_hash": "329a7287f9279fbd",
+   "slow": false,
+   "bytes": 26331
+  },
+  "prompts/restart_confirm.mp3": {
+   "key": "restart_confirm",
+   "lang": "hi",
+   "text_hash": "ccc86ce7a0d7937c",
+   "slow": false,
+   "bytes": 70635
+  },
+  "prompts/retry_1.mp3": {
+   "key": "retry_1",
+   "lang": "hi",
+   "text_hash": "9be6667fa9c6d6a7",
+   "slow": false,
+   "bytes": 56424
+  },
+  "prompts/retry_tiles.mp3": {
+   "key": "retry_tiles",
+   "lang": "hi",
+   "text_hash": "2367ed532c080385",
+   "slow": false,
+   "bytes": 43467
+  },
+  "prompts/sensitive.mp3": {
+   "key": "sensitive",
+   "lang": "hi",
+   "text_hash": "b7832de5fd4da7ce",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/session_lost.mp3": {
+   "key": "session_lost",
+   "lang": "hi",
+   "text_hash": "ce479a8e50934199",
+   "slow": false,
+   "bytes": 36362
+  },
+  "prompts/silence.mp3": {
+   "key": "silence",
+   "lang": "hi",
+   "text_hash": "e301b1b87df31a40",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/slip_downloaded.mp3": {
+   "key": "slip_downloaded",
+   "lang": "hi",
+   "text_hash": "ddc9ac5a8f421951",
+   "slow": false,
+   "bytes": 22151
+  },
+  "prompts/slip_printing.mp3": {
+   "key": "slip_printing",
+   "lang": "hi",
+   "text_hash": "4651480ba7aea11d",
+   "slow": false,
+   "bytes": 17554
+  },
+  "prompts/slip_ready.mp3": {
+   "key": "slip_ready",
+   "lang": "hi",
+   "text_hash": "24b55bced4ee16dc",
+   "slow": false,
+   "bytes": 63529
+  },
+  "prompts/slip_saved.mp3": {
+   "key": "slip_saved",
+   "lang": "hi",
+   "text_hash": "8ec8270c999baeb9",
+   "slow": false,
+   "bytes": 29257
+  },
+  "prompts/slip_shared.mp3": {
+   "key": "slip_shared",
+   "lang": "hi",
+   "text_hash": "93804e26e52ad05f",
+   "slow": false,
+   "bytes": 30511
+  },
+  "prompts/state_side.mp3": {
+   "key": "state_side",
+   "lang": "hi",
+   "text_hash": "9e48f6d13a8991dc",
+   "slow": false,
+   "bytes": 127477
+  },
+  "prompts/status_ask.mp3": {
+   "key": "status_ask",
+   "lang": "hi",
+   "text_hash": "12fd934b92fee1ab",
+   "slow": false,
+   "bytes": 87771
+  },
+  "prompts/status_not_understood.mp3": {
+   "key": "status_not_understood",
+   "lang": "hi",
+   "text_hash": "d9a28c765b1729da",
+   "slow": false,
+   "bytes": 66037
+  },
+  "prompts/tap_mic.mp3": {
+   "key": "tap_mic",
+   "lang": "hi",
+   "text_hash": "6769e99e82ba4bb4",
+   "slow": false,
+   "bytes": 50573
+  },
+  "prompts/tell.mp3": {
+   "key": "tell",
+   "lang": "hi",
+   "text_hash": "22c33b627397ac69",
+   "slow": false,
+   "bytes": 54752
+  },
+  "prompts/tell_queued.mp3": {
+   "key": "tell_queued",
+   "lang": "hi",
+   "text_hash": "ca91420f2c391fb9",
+   "slow": false,
+   "bytes": 32182
+  },
+  "prompts/thinking.mp3": {
+   "key": "thinking",
+   "lang": "hi",
+   "text_hash": "04ee5b7f13d6ecec",
+   "slow": false,
+   "bytes": 22151
+  },
+  "prompts/unsure.mp3": {
+   "key": "unsure",
+   "lang": "hi",
+   "text_hash": "d7dce4ebad99f4d1",
+   "slow": false,
+   "bytes": 87771
+  },
+  "tiles/another.no.mp3": {
+   "key": "tile.another.no",
+   "lang": "hi",
+   "text_hash": "d8f9502b994cfcc6",
+   "slow": false,
+   "bytes": 13374
+  },
+  "tiles/another.yes.mp3": {
+   "key": "tile.another.yes",
+   "lang": "hi",
+   "text_hash": "ffbf525b300042d9",
+   "slow": false,
+   "bytes": 27585
+  },
+  "tiles/bank_said.aadhaar.mp3": {
+   "key": "tile.bank_said.aadhaar",
+   "lang": "hi",
+   "text_hash": "8cab2890763518b9",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/bank_said.closed.mp3": {
+   "key": "tile.bank_said.closed",
+   "lang": "hi",
+   "text_hash": "d99c59e3e7e4fb84",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/bank_said.kyc.mp3": {
+   "key": "tile.bank_said.kyc",
+   "lang": "hi",
+   "text_hash": "1def6e4f0175c20b",
+   "slow": false,
+   "bytes": 20480
+  },
+  "tiles/bank_said.name.mp3": {
+   "key": "tile.bank_said.name",
+   "lang": "hi",
+   "text_hash": "9c785434446ec706",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/biometric_failed.both.mp3": {
+   "key": "tile.biometric_failed.both",
+   "lang": "hi",
+   "text_hash": "8897844b7c2bb9cf",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/biometric_failed.face.mp3": {
+   "key": "tile.biometric_failed.face",
+   "lang": "hi",
+   "text_hash": "829fab9ae1537008",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/biometric_failed.finger.mp3": {
+   "key": "tile.biometric_failed.finger",
+   "lang": "hi",
+   "text_hash": "0bcaaf4acdb882fe",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/biometric_failed.no.mp3": {
+   "key": "tile.biometric_failed.no",
+   "lang": "hi",
+   "text_hash": "cc6c0cae2cb57854",
+   "slow": false,
+   "bytes": 7941
+  },
+  "tiles/confirm_no.mp3": {
+   "key": "tile.confirm_no",
+   "lang": "hi",
+   "text_hash": "56174186856cc1d4",
+   "slow": false,
+   "bytes": 23405
+  },
+  "tiles/confirm_yes.mp3": {
+   "key": "tile.confirm_yes",
+   "lang": "hi",
+   "text_hash": "b33a7eb55c516a7f",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/fix.all.mp3": {
+   "key": "tile.fix.all",
+   "lang": "hi",
+   "text_hash": "ef8a80ee3e4be7ee",
+   "slow": false,
+   "bytes": 13374
+  },
+  "tiles/fix.scheme.mp3": {
+   "key": "tile.fix.scheme",
+   "lang": "hi",
+   "text_hash": "3fd726b2a6b913c4",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/fix.since.mp3": {
+   "key": "tile.fix.since",
+   "lang": "hi",
+   "text_hash": "7c331f4483ec5a81",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/kn/another.no.mp3": {
+   "key": "tile.another.no",
+   "lang": "kn",
+   "text_hash": "f50e67d33cc5f3ab",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/kn/another.yes.mp3": {
+   "key": "tile.another.yes",
+   "lang": "kn",
+   "text_hash": "d3a81e3fc6a657f1",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/kn/bank_said.aadhaar.mp3": {
+   "key": "tile.bank_said.aadhaar",
+   "lang": "kn",
+   "text_hash": "9df65a1438d11f1c",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/bank_said.closed.mp3": {
+   "key": "tile.bank_said.closed",
+   "lang": "kn",
+   "text_hash": "5e6cd52a3c87bca3",
+   "slow": false,
+   "bytes": 16718
+  },
+  "tiles/kn/bank_said.kyc.mp3": {
+   "key": "tile.bank_said.kyc",
+   "lang": "kn",
+   "text_hash": "a0a78b5c2d8391fb",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/kn/bank_said.name.mp3": {
+   "key": "tile.bank_said.name",
+   "lang": "kn",
+   "text_hash": "6e38b4a9e10d084b",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/biometric_failed.both.mp3": {
+   "key": "tile.biometric_failed.both",
+   "lang": "kn",
+   "text_hash": "6d21ca90d3d04be8",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/kn/biometric_failed.face.mp3": {
+   "key": "tile.biometric_failed.face",
+   "lang": "kn",
+   "text_hash": "ffa610e02b2cc773",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/kn/biometric_failed.finger.mp3": {
+   "key": "tile.biometric_failed.finger",
+   "lang": "kn",
+   "text_hash": "a7a59648f7ca522d",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/biometric_failed.no.mp3": {
+   "key": "tile.biometric_failed.no",
+   "lang": "kn",
+   "text_hash": "7906006cd36b1424",
+   "slow": false,
+   "bytes": 7941
+  },
+  "tiles/kn/confirm_no.mp3": {
+   "key": "tile.confirm_no",
+   "lang": "kn",
+   "text_hash": "4befdbc5c4da1ef9",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/confirm_yes.mp3": {
+   "key": "tile.confirm_yes",
+   "lang": "kn",
+   "text_hash": "21c23d768e43efdb",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/fix.all.mp3": {
+   "key": "tile.fix.all",
+   "lang": "kn",
+   "text_hash": "9644c530ebbb71a4",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/kn/fix.scheme.mp3": {
+   "key": "tile.fix.scheme",
+   "lang": "kn",
+   "text_hash": "b1e151a68777ca11",
+   "slow": false,
+   "bytes": 29257
+  },
+  "tiles/kn/fix.since.mp3": {
+   "key": "tile.fix.since",
+   "lang": "kn",
+   "text_hash": "06422bda1161f053",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/lpg_auth_done.no.mp3": {
+   "key": "tile.lpg_auth_done.no",
+   "lang": "kn",
+   "text_hash": "b01764fdc2847ca0",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/kn/lpg_auth_done.tried_failed.mp3": {
+   "key": "tile.lpg_auth_done.tried_failed",
+   "lang": "kn",
+   "text_hash": "c876f0b0d31ea853",
+   "slow": false,
+   "bytes": 26331
+  },
+  "tiles/kn/lpg_auth_done.yes.mp3": {
+   "key": "tile.lpg_auth_done.yes",
+   "lang": "kn",
+   "text_hash": "e724a1e5e1396736",
+   "slow": false,
+   "bytes": 25077
+  },
+  "tiles/kn/make_slip.mp3": {
+   "key": "tile.make_slip",
+   "lang": "kn",
+   "text_hash": "8d17d4707d780f62",
+   "slow": false,
+   "bytes": 13374
+  },
+  "tiles/kn/no.mp3": {
+   "key": "tile.no",
+   "lang": "kn",
+   "text_hash": "7906006cd36b1424",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/kn/oos.done.mp3": {
+   "key": "tile.oos.done",
+   "lang": "kn",
+   "text_hash": "f910e25c86bdf0bd",
+   "slow": false,
+   "bytes": 7941
+  },
+  "tiles/kn/oos.tell.mp3": {
+   "key": "tile.oos.tell",
+   "lang": "kn",
+   "text_hash": "9bb891091e108f56",
+   "slow": false,
+   "bytes": 30511
+  },
+  "tiles/kn/others_affected.no.mp3": {
+   "key": "tile.others_affected.no",
+   "lang": "kn",
+   "text_hash": "70d71d586569dcae",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/others_affected.yes.mp3": {
+   "key": "tile.others_affected.yes",
+   "lang": "kn",
+   "text_hash": "bca426df23d394c8",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/kn/replay.mp3": {
+   "key": "tile.replay",
+   "lang": "kn",
+   "text_hash": "f7a4c56048ad9998",
+   "slow": false,
+   "bytes": 16718
+  },
+  "tiles/kn/restart.mp3": {
+   "key": "tile.restart",
+   "lang": "kn",
+   "text_hash": "2b601e676288ae2d",
+   "slow": false,
+   "bytes": 20480
+  },
+  "tiles/kn/scheme.lpg.mp3": {
+   "key": "tile.scheme.lpg",
+   "lang": "kn",
+   "text_hash": "f70df1d93a5ce3d4",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/scheme.other.mp3": {
+   "key": "tile.scheme.other",
+   "lang": "kn",
+   "text_hash": "8c10959afdbfc920",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/kn/scheme.pension.mp3": {
+   "key": "tile.scheme.pension",
+   "lang": "kn",
+   "text_hash": "1aaddaea3853a09d",
+   "slow": false,
+   "bytes": 13374
+  },
+  "tiles/kn/scheme.pension_disability.mp3": {
+   "key": "tile.scheme.pension_disability",
+   "lang": "kn",
+   "text_hash": "3a5e1ec4dc10c3ec",
+   "slow": false,
+   "bytes": 20480
+  },
+  "tiles/kn/scheme.pension_oldage.mp3": {
+   "key": "tile.scheme.pension_oldage",
+   "lang": "kn",
+   "text_hash": "ac7b15d07d27f478",
+   "slow": false,
+   "bytes": 20480
+  },
+  "tiles/kn/scheme.pension_widow.mp3": {
+   "key": "tile.scheme.pension_widow",
+   "lang": "kn",
+   "text_hash": "ca90d096f1d42d0b",
+   "slow": false,
+   "bytes": 22151
+  },
+  "tiles/kn/scheme.pm_kisan.mp3": {
+   "key": "tile.scheme.pm_kisan",
+   "lang": "kn",
+   "text_hash": "1bad2f2e630a973e",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/kn/scheme.scholarship.mp3": {
+   "key": "tile.scheme.scholarship",
+   "lang": "kn",
+   "text_hash": "9f60a5927ec60673",
+   "slow": false,
+   "bytes": 23405
+  },
+  "tiles/kn/since.1.mp3": {
+   "key": "tile.since.1",
+   "lang": "kn",
+   "text_hash": "5c3be6d75421cee0",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/since.12.mp3": {
+   "key": "tile.since.12",
+   "lang": "kn",
+   "text_hash": "5c740e5ea4c4c8e3",
+   "slow": false,
+   "bytes": 26331
+  },
+  "tiles/kn/since.3.mp3": {
+   "key": "tile.since.3",
+   "lang": "kn",
+   "text_hash": "cf3335c4e1906c9a",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/since.6.mp3": {
+   "key": "tile.since.6",
+   "lang": "kn",
+   "text_hash": "6c3d3ded14d591a3",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/kn/state.bihar.mp3": {
+   "key": "tile.state.bihar",
+   "lang": "kn",
+   "text_hash": "d4df891e3af48402",
+   "slow": false,
+   "bytes": 9195
+  },
+  "tiles/kn/state.chhattisgarh.mp3": {
+   "key": "tile.state.chhattisgarh",
+   "lang": "kn",
+   "text_hash": "013de7d29b3a8c13",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/kn/state.jharkhand.mp3": {
+   "key": "tile.state.jharkhand",
+   "lang": "kn",
+   "text_hash": "f51dac779735e556",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/kn/state.karnataka.mp3": {
+   "key": "tile.state.karnataka",
+   "lang": "kn",
+   "text_hash": "619df5dd28895a6a",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/kn/state.madhya_pradesh.mp3": {
+   "key": "tile.state.madhya_pradesh",
+   "lang": "kn",
+   "text_hash": "0e9ddc0bd347c251",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/state.maharashtra.mp3": {
+   "key": "tile.state.maharashtra",
+   "lang": "kn",
+   "text_hash": "23465efad24cc630",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/state.odisha.mp3": {
+   "key": "tile.state.odisha",
+   "lang": "kn",
+   "text_hash": "e00c80ee2ad96336",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/kn/state.rajasthan.mp3": {
+   "key": "tile.state.rajasthan",
+   "lang": "kn",
+   "text_hash": "7e2792db200cb364",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/kn/state.uttar_pradesh.mp3": {
+   "key": "tile.state.uttar_pradesh",
+   "lang": "kn",
+   "text_hash": "0f13a942b39320a5",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/kn/state.west_bengal.mp3": {
+   "key": "tile.state.west_bengal",
+   "lang": "kn",
+   "text_hash": "e27d22bcd3221c51",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/status.no.mp3": {
+   "key": "tile.status.no",
+   "lang": "kn",
+   "text_hash": "7c8d7890ab8a75c2",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/symptom.credited_cant_withdraw.mp3": {
+   "key": "tile.symptom.credited_cant_withdraw",
+   "lang": "kn",
+   "text_hash": "88d6341c2ef9b88c",
+   "slow": false,
+   "bytes": 43467
+  },
+  "tiles/kn/symptom.lpg_booking_blocked.mp3": {
+   "key": "tile.symptom.lpg_booking_blocked",
+   "lang": "kn",
+   "text_hash": "82791c2a0bd26a5a",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/kn/symptom.lpg_full_price.mp3": {
+   "key": "tile.symptom.lpg_full_price",
+   "lang": "kn",
+   "text_hash": "97a76a7f5d987121",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/kn/symptom.lpg_subsidy_missing.mp3": {
+   "key": "tile.symptom.lpg_subsidy_missing",
+   "lang": "kn",
+   "text_hash": "7f86569c9a97d6eb",
+   "slow": false,
+   "bytes": 17554
+  },
+  "tiles/kn/symptom.never_started.mp3": {
+   "key": "tile.symptom.never_started",
+   "lang": "kn",
+   "text_hash": "c5e1c2fa344326a5",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/symptom.partial.mp3": {
+   "key": "tile.symptom.partial",
+   "lang": "kn",
+   "text_hash": "c881980eb97e86e0",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/kn/symptom.stopped.mp3": {
+   "key": "tile.symptom.stopped",
+   "lang": "kn",
+   "text_hash": "34c2f58aa7027581",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/kn/unknown.mp3": {
+   "key": "tile.unknown",
+   "lang": "kn",
+   "text_hash": "865cb0f67ed37d13",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/kn/yes.mp3": {
+   "key": "tile.yes",
+   "lang": "kn",
+   "text_hash": "6f23274462d0a352",
+   "slow": false,
+   "bytes": 6269
+  },
+  "tiles/lpg_auth_done.no.mp3": {
+   "key": "tile.lpg_auth_done.no",
+   "lang": "hi",
+   "text_hash": "78a749e6986a44f8",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/lpg_auth_done.tried_failed.mp3": {
+   "key": "tile.lpg_auth_done.tried_failed",
+   "lang": "hi",
+   "text_hash": "95ad48093f07c90c",
+   "slow": false,
+   "bytes": 32182
+  },
+  "tiles/lpg_auth_done.yes.mp3": {
+   "key": "tile.lpg_auth_done.yes",
+   "lang": "hi",
+   "text_hash": "2221cb86cfceb002",
+   "slow": false,
+   "bytes": 28003
+  },
+  "tiles/make_slip.mp3": {
+   "key": "tile.make_slip",
+   "lang": "hi",
+   "text_hash": "f1f42a3f36a451d2",
+   "slow": false,
+   "bytes": 17554
+  },
+  "tiles/no.mp3": {
+   "key": "tile.no",
+   "lang": "hi",
+   "text_hash": "cc6c0cae2cb57854",
+   "slow": false,
+   "bytes": 6269
+  },
+  "tiles/oos.done.mp3": {
+   "key": "tile.oos.done",
+   "lang": "hi",
+   "text_hash": "6ca256021f202793",
+   "slow": false,
+   "bytes": 9195
+  },
+  "tiles/oos.tell.mp3": {
+   "key": "tile.oos.tell",
+   "lang": "hi",
+   "text_hash": "6f6ecd769c4daaa6",
+   "slow": false,
+   "bytes": 25077
+  },
+  "tiles/others_affected.no.mp3": {
+   "key": "tile.others_affected.no",
+   "lang": "hi",
+   "text_hash": "38037e7cf932a201",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/others_affected.yes.mp3": {
+   "key": "tile.others_affected.yes",
+   "lang": "hi",
+   "text_hash": "c897ee14eeeae00d",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/replay.mp3": {
+   "key": "tile.replay",
+   "lang": "hi",
+   "text_hash": "9faa49a8ac1b52db",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/restart.mp3": {
+   "key": "tile.restart",
+   "lang": "hi",
+   "text_hash": "1be99722fdc6d263",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/scheme.lpg.mp3": {
+   "key": "tile.scheme.lpg",
+   "lang": "hi",
+   "text_hash": "e01382b0cb77953d",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/scheme.other.mp3": {
+   "key": "tile.scheme.other",
+   "lang": "hi",
+   "text_hash": "737503b58aa2d199",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/scheme.pension.mp3": {
+   "key": "tile.scheme.pension",
+   "lang": "hi",
+   "text_hash": "30ba3b161fa69a6e",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/scheme.pension_disability.mp3": {
+   "key": "tile.scheme.pension_disability",
+   "lang": "hi",
+   "text_hash": "94a1d3afc2e65be6",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/scheme.pension_oldage.mp3": {
+   "key": "tile.scheme.pension_oldage",
+   "lang": "hi",
+   "text_hash": "df20c5adeebda8f8",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/scheme.pension_widow.mp3": {
+   "key": "tile.scheme.pension_widow",
+   "lang": "hi",
+   "text_hash": "bc7f7f765fe8234f",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/scheme.pm_kisan.mp3": {
+   "key": "tile.scheme.pm_kisan",
+   "lang": "hi",
+   "text_hash": "35c6c15ab817b494",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/scheme.scholarship.mp3": {
+   "key": "tile.scheme.scholarship",
+   "lang": "hi",
+   "text_hash": "551f2b0c7877ab2c",
+   "slow": false,
+   "bytes": 25077
+  },
+  "tiles/since.1.mp3": {
+   "key": "tile.since.1",
+   "lang": "hi",
+   "text_hash": "10cfc3ea5df6b944",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/since.12.mp3": {
+   "key": "tile.since.12",
+   "lang": "hi",
+   "text_hash": "61725b81e50f67f6",
+   "slow": false,
+   "bytes": 26331
+  },
+  "tiles/since.3.mp3": {
+   "key": "tile.since.3",
+   "lang": "hi",
+   "text_hash": "c6cf0e62a2742bd2",
+   "slow": false,
+   "bytes": 19226
+  },
+  "tiles/since.6.mp3": {
+   "key": "tile.since.6",
+   "lang": "hi",
+   "text_hash": "796375b19e7a27fb",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/state.bihar.mp3": {
+   "key": "tile.state.bihar",
+   "lang": "hi",
+   "text_hash": "801a6e942070a4ec",
+   "slow": false,
+   "bytes": 16300
+  },
+  "tiles/state.chhattisgarh.mp3": {
+   "key": "tile.state.chhattisgarh",
+   "lang": "hi",
+   "text_hash": "ec640b292b44e857",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/state.jharkhand.mp3": {
+   "key": "tile.state.jharkhand",
+   "lang": "hi",
+   "text_hash": "0613aafe640e6332",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/state.karnataka.mp3": {
+   "key": "tile.state.karnataka",
+   "lang": "hi",
+   "text_hash": "d0deb37318998862",
+   "slow": false,
+   "bytes": 22151
+  },
+  "tiles/state.madhya_pradesh.mp3": {
+   "key": "tile.state.madhya_pradesh",
+   "lang": "hi",
+   "text_hash": "5cbfe2e5cf036de9",
+   "slow": false,
+   "bytes": 29257
+  },
+  "tiles/state.maharashtra.mp3": {
+   "key": "tile.state.maharashtra",
+   "lang": "hi",
+   "text_hash": "a69075cf92ca1ca1",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/state.odisha.mp3": {
+   "key": "tile.state.odisha",
+   "lang": "hi",
+   "text_hash": "99d4903cc7219992",
+   "slow": false,
+   "bytes": 12120
+  },
+  "tiles/state.rajasthan.mp3": {
+   "key": "tile.state.rajasthan",
+   "lang": "hi",
+   "text_hash": "4d6073283559b0ad",
+   "slow": false,
+   "bytes": 16718
+  },
+  "tiles/state.uttar_pradesh.mp3": {
+   "key": "tile.state.uttar_pradesh",
+   "lang": "hi",
+   "text_hash": "b090cdf3c1580d17",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/state.west_bengal.mp3": {
+   "key": "tile.state.west_bengal",
+   "lang": "hi",
+   "text_hash": "c82c6bbe1f6d45c3",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/status.no.mp3": {
+   "key": "tile.status.no",
+   "lang": "hi",
+   "text_hash": "0d793bdde4690df9",
+   "slow": false,
+   "bytes": 23823
+  },
+  "tiles/symptom.credited_cant_withdraw.mp3": {
+   "key": "tile.symptom.credited_cant_withdraw",
+   "lang": "hi",
+   "text_hash": "e627b7c82ae6075d",
+   "slow": false,
+   "bytes": 39288
+  },
+  "tiles/symptom.lpg_booking_blocked.mp3": {
+   "key": "tile.symptom.lpg_booking_blocked",
+   "lang": "hi",
+   "text_hash": "60fd50e1834cafcc",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/symptom.lpg_full_price.mp3": {
+   "key": "tile.symptom.lpg_full_price",
+   "lang": "hi",
+   "text_hash": "9bec0df4f134355d",
+   "slow": false,
+   "bytes": 20897
+  },
+  "tiles/symptom.lpg_subsidy_missing.mp3": {
+   "key": "tile.symptom.lpg_subsidy_missing",
+   "lang": "hi",
+   "text_hash": "02d21fba1d713c6c",
+   "slow": false,
+   "bytes": 17972
+  },
+  "tiles/symptom.never_started.mp3": {
+   "key": "tile.symptom.never_started",
+   "lang": "hi",
+   "text_hash": "ae0381e7f403b903",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/symptom.partial.mp3": {
+   "key": "tile.symptom.partial",
+   "lang": "hi",
+   "text_hash": "2846a4ed756e27a9",
+   "slow": false,
+   "bytes": 15046
+  },
+  "tiles/symptom.stopped.mp3": {
+   "key": "tile.symptom.stopped",
+   "lang": "hi",
+   "text_hash": "49de4f31ae21ff4d",
+   "slow": false,
+   "bytes": 13792
+  },
+  "tiles/unknown.mp3": {
+   "key": "tile.unknown",
+   "lang": "hi",
+   "text_hash": "fd42e137d1d5d9ba",
+   "slow": false,
+   "bytes": 10866
+  },
+  "tiles/yes.mp3": {
+   "key": "tile.yes",
+   "lang": "hi",
+   "text_hash": "263beb1f8b4f7b8f",
+   "slow": false,
+   "bytes": 7941
+  }
+ }
+}
