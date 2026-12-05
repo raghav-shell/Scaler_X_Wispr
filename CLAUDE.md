@@ -2,7 +2,7 @@
 
 You are building **Haq Saathi 2.0**, a voice-first assistant for India, for **Round 2 of the Scaler × Wispr Flow "Build for Bharat / India Runs on Voice" hackathon**. Team RE:SET: Kanishka Mangal, Sarvagya Sharma, Raghav Sharma.
 
-**Hard deadline: Mon 30 Nov 2026, 11:59 pm IST. Only one submission is allowed.** Aim to submit by ~20:00 IST Monday.
+**Status (6 Dec 2026): Round 2 submitted (30 Nov) and shortlisted. Next: Round 3 finale on 13 Dec 2026 (Scaler Bengaluru), same idea. Read `HANDOFF.md` first.**
 
 Read these before writing code. They are the source of truth:
 
